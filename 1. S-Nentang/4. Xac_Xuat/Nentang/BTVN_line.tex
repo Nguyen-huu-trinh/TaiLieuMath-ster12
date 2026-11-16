@@ -1,0 +1,96 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+
+\begin{document}
+
+\titlebox{Nền tảng}{Quy tắc đếm \\ và tổ hợp cơ bản}{Nền tảng: Quy tắc đếm và tổ hợp cơ bản}
+
+\vspace{-0.25cm}
+
+\questionShortAnswer{0}{1}{%
+    Từ các chữ số $0,1,2,3,4,5,6,7$, lập được bao nhiêu số chẵn có năm chữ số khác nhau, nhỏ hơn $50000$ và có chứa chữ số $0$?
+}
+\drawdashlinesfull
+
+
+\questionShortAnswer{0}{2}{%
+    Từ các chữ số $0,1,2,3,4,5,6$, lập được bao nhiêu số có năm chữ số khác nhau, lớn hơn $40000$ và chia hết cho $5$?
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{3}{%
+    Từ các chữ số $0,1,2,3,4,5,6,7$, lập được bao nhiêu số có năm chữ số khác nhau, có đúng hai chữ số lẻ và tổng các chữ số chia hết cho $3$?
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{4}{%
+    Có 6 học sinh nam và 5 học sinh nữ, trong đó An là nam, Bình là nữ. Chọn một đội 5 người không phân vai, có ít nhất 2 nam, ít nhất 2 nữ và có đúng một trong hai bạn An, Bình. Có bao nhiêu cách chọn?
+}
+\drawdashlinesfull
+
+
+\questionShortAnswer{0}{5}{%
+    Có 6 học sinh nam và 4 học sinh nữ. Chọn một nhóm trưởng, một thư ký và hai báo cáo viên phụ trách hai phần khác nhau, mỗi em giữ một vai trò. Nhóm trưởng phải là nam, thư ký phải là nữ và trong bốn người phải có ít nhất hai nữ. Có bao nhiêu cách chọn và phân vai?
+}
+
+\questionShortAnswer{0}{6}{%
+    Có 6 quyển sách khác nhau, gồm 2 quyển Toán và 4 quyển Văn. Xếp cả 6 quyển thành một hàng sao cho trong hai quyển ở hai đầu có đúng một quyển Toán. Có bao nhiêu cách xếp?
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{7}{%
+    Xếp 7 học sinh khác nhau, trong đó có An, Bình, Chi, thành một hàng. An phải đứng ở bên trái Bình, không nhất thiết đứng cạnh; Chi không được đứng ở hai đầu. Có bao nhiêu cách xếp?
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{8}{%
+    Có 14 thẻ ghi các số từ $1$ đến $14$. Chọn đồng thời 4 thẻ sao cho tổng bốn số bằng $30$ và có đúng hai số lẻ. Có bao nhiêu nhóm thẻ thỏa mãn?
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{9}{%
+    Từ các chữ số $0,1,2,3,4,5,6$, lập được bao nhiêu số chẵn có năm chữ số khác nhau, có đủ các chữ số $1,2,3$ và khi đọc từ trái sang phải thì $1$ đứng trước $2$, $2$ đứng trước $3$? Ba chữ số này không nhất thiết liên tiếp.
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{10}{%
+    Có 6 nam và 5 nữ, trong đó An là nam, Bình là nữ. Chọn một đội gồm đúng 2 nam, 2 nữ và có đúng một trong hai bạn An, Bình. Trong đội đó chọn một đội trưởng nam và một đội phó nữ; hai thành viên còn lại không phân vai. Có bao nhiêu cách chọn đội và phân vai?
+}
+\drawdashlinesfull
+
+% ========================================================================
+% BTVN: 10 CÂU KHÓ VÀ NÂNG CAO TRONG PHẠM VI KIẾN THỨC NỀN
+% ĐÁP ÁN VÀ KIỂM TRA - CHỈ HIỂN THỊ TRONG MÃ NGUỒN
+% ========================================================================
+
+% Câu 1: 1080.
+% Kiểm tra: Chia theo chu so cuoi; so cach theo cuoi 0,2,4,6: {0: 480, 2: 180, 4: 180, 6: 240}.
+
+% Câu 2: 300.
+% Kiểm tra: Cuoi 0: 3*A_5^3=180; cuoi 5: 2*A_5^3=120; tong 300.
+
+% Câu 3: 816.
+% Kiểm tra: Chon bo chu so: [(0, 1, 2, 3, 6), (0, 1, 2, 4, 5), (0, 1, 4, 6, 7), (0, 2, 3, 6, 7), (0, 2, 4, 5, 7), (0, 3, 4, 5, 6), (1, 2, 4, 5, 6), (2, 4, 5, 6, 7)]. Moi bo khong co 0 co 5!=120 cach; co 0 co 5!-4!=96 cach.
+
+% Câu 4: 180.
+% Kiểm tra: Chi An: C_5^1*C_4^3+C_5^2*C_4^2=80. Chi Binh: C_5^2*C_4^2+C_5^3*C_4^1=100; tong 180.
+
+% Câu 5: 864.
+% Kiểm tra: Chon truong va thu ky: 6*4. Hai vai bao cao vien: 1 nu 1 nam co 2*3*5=30; 2 nu co 3*2=6. Tong 24*36=864.
+
+% Câu 6: 384.
+% Kiểm tra: Chon dau dat sach Toan: 2; chon sach Toan: 2; sach Van dau kia:4; xep 4 sach giua:4!. Tong 384.
+
+% Câu 7: 1800.
+% Kiểm tra: Chon vi tri cho Chi:5; moi vi tri xep 6 ban con lai, mot nua An truoc Binh:6!/2. Tong 1800.
+
+% Câu 8: 47.
+% Kiểm tra: Chia theo tong cap chan. So nhom theo tong: {6: 1, 8: 1, 10: 4, 12: 4, 14: 9, 16: 9, 18: 9, 20: 4, 22: 4, 24: 1, 26: 1}.
+
+% Câu 9: 34.
+% Kiểm tra: Chia theo chu so cuoi. So cach: {0: 12, 4: 11, 6: 11}.
+
+% Câu 10: 280.
+% Kiểm tra: Chi An: 5*C_4^2=30 doi; chi Binh: C_5^2*4=40 doi. Moi doi co 2*2=4 cach phan vai. Tong 280.
+
+\end{document}
