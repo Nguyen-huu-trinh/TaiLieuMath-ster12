@@ -1,0 +1,161 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+
+\begin{document}
+
+\titlebox{Xác suất}{Phép thử lặp độc lập \\ và kỳ vọng}{Xác suất: Phép thử lặp độc lập và kỳ vọng}
+
+\begin{theorybox}
+\textbf{1. NHIỀU LẦN THỬ: ĐẾM THỨ TỰ THAY CHO VẼ CÂY DÀI}
+
+\noindent\textbf{Lặp độc lập:} thực hiện nhiều lần; kết quả lần trước không làm thay đổi xác suất ở lần sau. Trong các bài cùng một phép thử, xác suất trúng cũng giữ nguyên qua mỗi lần.
+\par\smallskip
+\noindent\textbf{Từ cây sang đếm:} 3 viên, trúng đúng 2 viên có ba đường:
+\[
+TTX,\quad TXT,\quad XTT\qquad(T:\text{ trúng};\ X:\text{ trượt}).
+\]
+\noindent Với 10 viên, cây có $2^{10}$ đường. Ta chỉ đếm những đường thỏa yêu cầu.
+\par\smallskip
+\noindent\textit{Ví dụ:} bắn 5 viên độc lập, mỗi viên trúng với xác suất $0{,}6$; cần trúng đúng 2 viên:
+\[
+\underbrace{\frac{5!}{2!\,3!}=C_5^2}_{\text{xếp 2 T và 3 X}}\qquad
+\underbrace{0{,}6^2\cdot0{,}4^3}_{\text{xác suất một thứ tự}}.
+\]
+\[
+P(\text{đúng 2 viên})=C_5^2\cdot0{,}6^2\cdot0{,}4^3.
+\]
+\noindent\textbf{Lưu ý:} chỉ nhân số thứ tự với xác suất một thứ tự khi các thứ tự có cùng xác suất. Nếu khác nhau, tính riêng rồi cộng.
+\end{theorybox}
+
+\questionLinesManual{4}{1}{%
+Một xạ thủ bắn 10 viên độc lập, mỗi viên trúng với xác suất $0{,}8$.
+\par\noindent a) Tính xác suất trúng đúng 7 viên.
+\par\noindent b) Tính xác suất trúng ít nhất 9 viên.
+}{}
+
+\questionLinesManual{4}{2}{%
+Ba người mỗi người bắn một viên độc lập vào bia. Xác suất trúng của từng người lần lượt là $0{,}8$; $0{,}6$; $0{,}5$. Tính xác suất có đúng 2 người bắn trúng.
+}{}
+\newpage
+\noindent\textbf{Vận dụng vào bài trắc nghiệm}
+\par\noindent Đổi điểm về số câu đúng trước khi đếm. Với câu có 4 phương án: đúng có 1 cách chọn; sai có 3 cách chọn.\par\noindent Nếu có nhóm còn 3 phương án và nhóm còn 4 phương án, xét số câu đúng trong từng nhóm rồi ghép các trường hợp.
+\medskip
+
+\questionLinesManual{7}{3}{%
+Bài thi có 12 câu, mỗi câu có 4 phương án và chỉ một phương án đúng. Trả lời đúng được 5 điểm, sai bị trừ 2 điểm. Học sinh chọn ngẫu nhiên độc lập một phương án ở mỗi câu và trả lời cả 12 câu. Tính xác suất tổng điểm không lớn hơn $4$, làm tròn đến hàng phần trăm.
+}{}
+
+\questionLinesManual{7}{4}{%
+Tiến làm bài gồm 20 câu trắc nghiệm, mỗi câu có 4 phương án và chỉ một phương án đúng; đúng mỗi câu được $0{,}5$ điểm, sai được $0$ điểm. Tiến chắc chắn đúng 15 câu. Trong 5 câu còn lại, có 2 câu Tiến đã loại được một phương án sai; 3 câu kia chưa loại được phương án nào. Tiến chọn đều ngẫu nhiên trong các phương án còn lại, độc lập giữa các câu. Tính xác suất Tiến được đúng $9$ điểm, làm tròn đến hàng phần trăm.
+}{}
+\newpage
+\noindent\textbf{Bài tập nâng cao}
+\medskip
+
+\questionLinesManual{7}{5}{%
+Phần Đúng/Sai có 4 câu, mỗi câu có 4 ý. Trong mỗi câu, trả lời đúng $0,1,2,3,4$ ý thì lần lượt được $0$; $0{,}1$; $0{,}25$; $0{,}5$; $1$ điểm. Thí sinh chọn Đúng hoặc Sai với xác suất như nhau cho từng ý, độc lập ở tất cả 16 ý. Tính xác suất tổng điểm của phần này bằng đúng $2$, làm tròn đến hàng phần trăm.
+}{}
+
+\questionLinesManual{7}{6}{%
+Mỗi ly trà sữa được tặng ngẫu nhiên một thẻ thuộc 4 loại $A,B,C,D$, các loại có xác suất như nhau và độc lập giữa các ly. Nam mua từng ly cho đến khi có đủ cả 4 loại thẻ. Tính xác suất Nam có đủ 4 loại thẻ lần đầu ngay sau khi mua ly thứ 5, làm tròn đến hàng phần trăm.
+}{}
+\newpage
+\begin{theorybox}
+\textbf{2. KỲ VỌNG: TRUNG BÌNH NHẬN ĐƯỢC BAO NHIÊU?}
+
+\noindent\textit{Ví dụ:} một lượt chơi nhận $100$ nghìn với xác suất $1/4$, nhận $0$ đồng với xác suất $3/4$. Gọi $X$ là tiền thưởng (nghìn đồng):
+\[
+\begin{array}{c|cc}
+X&0&100\\\hline
+P&3/4&1/4
+\end{array}
+\qquad E(X)=0\cdot\frac34+100\cdot\frac14=25.
+\]
+\noindent Chơi nhiều lượt, tiền thưởng trung bình mỗi lượt khoảng $25$ nghìn. Nếu phí chơi là $30$ nghìn/lượt, lỗ trung bình $5$ nghìn/lượt.
+\par\smallskip
+\noindent\textbf{Cách làm:} ghi các giá trị có thể nhận và xác suất tương ứng; lấy từng giá trị nhân xác suất rồi cộng.
+\par\noindent Bảng xác suất phải có đủ các kết quả; tổng các xác suất bằng $1$. Kỳ vọng không phải kết quả chắc chắn của một lần.
+\end{theorybox}
+
+
+
+% Biên soạn từ câu 9.
+\questionLinesManual{0}{7}{%
+Hộp có 8 sản phẩm loại I và 6 sản phẩm loại II. Chọn ngẫu nhiên đồng thời 3 sản phẩm. Gọi $X$ là số sản phẩm loại I được chọn.
+\par\noindent a) Điền bảng phân phối xác suất của $X$.
+\par\noindent b) Tính $E(X)$, làm tròn đến hàng phần trăm.
+}{}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$X$&$0$&$1$&$2$&$3$\\\hline
+$P$&\rule{2.4cm}{0pt}&\rule{2.4cm}{0pt}&\rule{2.4cm}{0pt}&\rule{2.4cm}{0pt}\\\hline
+\end{tabular}
+\end{center}
+\drawdashlines{9}
+
+
+\newpage
+\noindent\textbf{Vận dụng: chọn phương án có kỳ vọng lớn nhất}
+\par\noindent Tính kỳ vọng cho từng lựa chọn rồi so sánh.
+\medskip
+
+
+
+% Biên soạn từ câu 10; làm rõ cửa thu hồi có vị trí ngẫu nhiên đều.
+\questionLinesManual{0}{8}{%
+Có 6 cánh cửa, trong đó 5 cửa mỗi cửa có $120$ USD, một cửa có ``người thu hồi''. Vị trí cửa thu hồi được chọn ngẫu nhiên đều và bạn không biết trước. Bạn chọn trước $k$ cửa, $k\in\{0,1,\ldots,6\}$, rồi mở đồng thời. Nếu không gặp người thu hồi, bạn nhận toàn bộ tiền sau các cửa đã mở; nếu gặp, bạn nhận $0$ USD.
+\par\noindent a) Với mỗi $k$, tính xác suất không gặp người thu hồi và số tiền nhận được khi đó.
+\par\noindent b) Điền kỳ vọng số tiền nhận vào bảng; nên chọn bao nhiêu cửa để kỳ vọng lớn nhất? Giá trị lớn nhất là bao nhiêu USD?
+}{}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$k$&$0$&$1$&$2$&$3$&$4$&$5$&$6$\\\hline
+$E$ (USD)&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}&\rule{1.15cm}{0pt}\\\hline
+\end{tabular}
+\end{center}
+\drawdashlines{9}
+
+
+
+
+% ========================================================================
+% ĐÁP ÁN VÀ GHI CHÚ GIÁO VIÊN - KHÔNG IN RA PDF
+% ========================================================================
+% Câu 1: a) C_10^7*0,8^7*0,2^3=0,201326592.
+%        b) C_10^9*0,8^9*0,2+0,8^10=0,3758096384.
+% Câu 2: 0,8*0,6*0,5+0,8*0,4*0,5+0,2*0,6*0,5=0,46.
+% Câu 3: Gọi x là số câu đúng. Điểm=5x-2(12-x)=7x-24.
+%        Điểm<=4 -> x=0,1,2,3,4.
+%        Số cách tương ứng: 3^12; C_12^1*3^11; C_12^2*3^10;
+%        C_12^3*3^9; C_12^4*3^8. Cộng rồi chia 4^12.
+%        P=7066197/8388608 ~0,84. Không cần ký hiệu tổng.
+% Câu 4: Tiến cần đúng thêm 3 câu. Nhóm A có 2 câu, mỗi câu 3 phương án;
+%        nhóm B có 3 câu, mỗi câu 4 phương án. Tổng cách: 3^2*4^3=576.
+%        A đúng 0, B đúng 3: 2^2=4 cách.
+%        A đúng 1, B đúng 2: (C_2^1*2)*(C_3^2*3)=36 cách.
+%        A đúng 2, B đúng 1: 1*(C_3^1*3^2)=27 cách.
+%        P=(4+36+27)/576=67/576 ~0,12.
+% Câu 5: Một câu có 16 cách chọn Đ/S, số cách đạt điểm
+%        (0;0,1;0,25;0,5;1) tương ứng (1;4;6;4;1).
+%        Các bộ tổng 2, phân tách bằng dấu chấm phẩy:
+%        (1;1;0;0): 4!/(2!*2!)=6 thứ tự, mỗi thứ tự 1 cách.
+%        (1;0,5;0,5;0): 4!/2!=12 thứ tự, mỗi thứ tự 4^2 cách.
+%        (1;0,5;0,25;0,25): 12 thứ tự, mỗi thứ tự 4*6^2 cách.
+%        (0,5;0,5;0,5;0,5): 1 thứ tự, 4^4 cách.
+%        P=(6+12*16+12*144+256)/16^4=1091/32768 ~0,03.
+% Câu 6: 4 thẻ đầu đúng 3 loại: kiểu AABC, không phải đủ 4 loại.
+%        Chọn loại thiếu:4; chọn loại lặp:3; xếp 4 thẻ đầu:4!/2!=12;
+%        thẻ thứ 5 phải là loại thiếu, có 1 cách.
+%        P=4*3*12/4^5=9/64 ~0,14.
+% Câu 7: Tổng cách chọn C_14^3=364.
+%        X=0,1,2,3 có số cách 20,120,168,56.
+%        E=(0*20+1*120+2*168+3*56)/364=12/7 ~1,71.
+% Câu 8: Chọn k cửa. P(không gặp thu hồi)=(6-k)/6.
+%         E=120k*(6-k)/6; k=0..6 -> 0,100,160,180,160,100,0.
+%         Chọn 3 cửa, kỳ vọng lớn nhất 180 USD.
+
+\end{document}
