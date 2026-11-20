@@ -1,0 +1,89 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+
+\begin{document}
+\titlebox{Xác suất}{Phép thử lặp độc lập \\ và kỳ vọng}{Xác suất: Phép thử lặp độc lập và kỳ vọng}
+\questionShortAnswer{0}{1}{%
+Có bao nhiêu cách sắp xếp tất cả các chữ cái của dãy $AABBBCCCC$ thành một hàng sao cho hai chữ $A$ không đứng cạnh nhau? Các chữ cái giống nhau không phân biệt.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{2}{%
+Tung một con xúc xắc cân đối 8 lần độc lập. Tính xác suất mặt 6 chấm xuất hiện đúng 3 lần, làm tròn kết quả đến hàng phần trăm.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{3}{%
+Mỗi sản phẩm được tạo ra có xác suất bị lỗi là $0{,}15$, độc lập giữa các sản phẩm. Kiểm tra 6 sản phẩm. Tính xác suất có ít nhất 2 sản phẩm bị lỗi, làm tròn kết quả đến hàng phần trăm.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{4}{%
+Bài kiểm tra có 10 câu trắc nghiệm, mỗi câu có 4 phương án và chỉ một phương án đúng. Đúng mỗi câu được 3 điểm, sai bị trừ 1 điểm. Một học sinh trả lời cả 10 câu bằng cách chọn đều ngẫu nhiên và độc lập một phương án ở mỗi câu. Xác suất học sinh đạt ít nhất 18 điểm là $a\%$. Tính $a$, làm tròn đến hàng phần trăm.
+}
+
+
+\drawdashlinesfull
+\questionShortAnswer{0}{5}{%
+Một vận động viên thực hiện 5 lần ném độc lập. Trong 3 lần đầu, xác suất thành công của mỗi lần là $0{,}7$; trong 2 lần cuối, xác suất này là $0{,}9$. Tính xác suất vận động viên thành công đúng 4 lần, làm tròn kết quả đến hàng phần trăm.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{6}{%
+Tung một đồng xu cân đối 8 lần độc lập. Tính xác suất xuất hiện đúng 3 lần mặt ngửa và không có hai lần mặt ngửa nào liên tiếp, làm tròn kết quả đến hàng phần trăm.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{7}{%
+Mỗi gói bánh có một hình thuộc ba loại $A,B,C$, các loại có xác suất như nhau và độc lập giữa các gói. Lan mở từng gói bánh. Tính xác suất đến gói thứ 4 Lan mới có đủ cả ba loại hình, làm tròn kết quả đến hàng phần trăm.
+}
+
+
+\drawdashlinesfull
+\questionShortAnswer{0}{8}{%
+Tung một con xúc xắc cân đối hai lần độc lập. Gọi $X$ là số lần xuất hiện mặt 6 chấm. Tính $E(X)$, làm tròn đến hàng phần trăm.
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{9}{%
+Một trò chơi thu phí 25 nghìn đồng mỗi lượt. Người chơi tung một con xúc xắc cân đối: ra mặt 6 chấm nhận thưởng 90 nghìn đồng, ra mặt 5 chấm nhận thưởng 30 nghìn đồng, các mặt còn lại không nhận thưởng. Gọi $X$ là tiền lãi của một lượt, bằng tiền thưởng trừ phí chơi (đơn vị: nghìn đồng). Tính $E(X)$ (nghìn đồng).
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{10}{%
+Người chơi chọn mua trước từ 1 đến 4 lượt thử, giá mỗi lượt là 12 nghìn đồng. Mỗi lượt thành công với xác suất $0{,}5$, độc lập giữa các lượt. Nếu có ít nhất một lượt thành công thì nhận một phần thưởng duy nhất trị giá 60 nghìn đồng; nếu tất cả đều thất bại thì không nhận thưởng. Phí của toàn bộ số lượt đã mua đều phải trả. Kỳ vọng tiền lãi lớn nhất có thể đạt được bằng bao nhiêu nghìn đồng?
+}
+\drawdashlinesfull
+
+% ==================================================================
+% ĐÁP ÁN VÀ HƯỚNG GIẢI - CHỈ HIỂN THỊ TRONG MÃ NGUỒN
+% Câu 1: 980 cách. Tổng 9!/(2!*3!*4!)=1260.
+%        Hai A liền nhau: coi AA là một khối, 8!/(3!*4!)=280; trừ được 980.
+% Câu 2: Chọn 3 vị trí ra 6, còn lại 5 lần không ra 6:
+%        C_8^3*(1/6)^3*(5/6)^5.
+% Câu 3: Lấy 1 trừ xác suất 0 lỗi và 1 lỗi:
+%        1-0,85^6-6*0,15*0,85^5.
+% Câu 4: x câu đúng -> 3x-(10-x)>=18 -> x>=7.
+%        P=[C_10^7*3^3+C_10^8*3^2+C_10^9*3+1]/4^10.
+% Câu 5: 3 lần đầu đúng 3, 2 lần cuối đúng 1;
+%        hoặc 3 lần đầu đúng 2, 2 lần cuối đúng 2.
+%        P=0,7^3*2*0,9*0,1+3*0,7^2*0,3*0,9^2=0,41895.
+% Câu 6: Xếp 5 mặt sấp trước, tạo 6 khe; chọn 3 khe đặt 3 mặt ngửa.
+%        P=C_6^3/2^8=5/64.
+% Câu 7: Ba gói đầu đúng 2 loại, kiểu AAB; gói 4 là loại thiếu.
+%        Chọn loại thiếu 3 cách, loại lặp 2 cách, xếp 3 gói đầu 3 cách.
+%        P=3*2*3/3^4=2/9.
+% Câu 8: X=0,1,2; P=25/36,10/36,1/36; E=1/3 ~0,33.
+% Câu 9: X=-25,5,65; P=4/6,1/6,1/6.
+%        E=(-25)*4/6+5/6+65/6=-5 nghìn đồng (lỗ trung bình).
+% Câu 10: Mua n lượt: P(có thưởng)=1-(1/2)^n.
+%         Lãi khi có thưởng=60-12n; khi không có thưởng=-12n.
+%         E=60*[1-(1/2)^n]-12n.
+%         n=1,2,3,4 -> E=18;21;16,5;8,25 nghìn đồng.
+%         Chọn 2 lượt, kỳ vọng lãi lớn nhất 21 nghìn đồng.
+% Giá trị câu 2: 21875/209952; xấp xỉ 0.10419048; làm tròn 0.10.
+% Giá trị câu 3: 2861001/12800000; xấp xỉ 0.22351570; làm tròn 0.22.
+% Câu 4 điền a=100*(919/262144) ~0,35 (phần trăm).
+% Giá trị câu 5: 8379/20000; xấp xỉ 0.41895000; làm tròn 0.42.
+% Giá trị câu 6: 5/64; xấp xỉ 0.07812500; làm tròn 0.08.
+% Giá trị câu 7: 2/9; xấp xỉ 0.22222222; làm tròn 0.22.
+
+% ĐÁP ÁN ĐIỀN Ô (mỗi câu một số):
+% 1: 980; 2: 0,10; 3: 0,22; 4: 0,35; 5: 0,42;
+% 6: 0,08; 7: 0,22; 8: 0,33; 9: -5; 10: 21.
+% Câu 4 hỏi giá trị phần trăm a; các câu 2,3,5,6,7 hỏi xác suất thập phân.
+
+\end{document}
