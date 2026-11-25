@@ -1,0 +1,354 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+
+% ==========================================
+% BẮT ĐẦU NỘI DUNG TÀI LIỆU
+% ==========================================
+\begin{document}
+
+% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
+\titlebox{KTDK}{Đề kiểm tra định kì lần 10}{Kiểm tra định kì}
+
+\textit{\textbf{Phần I: Thí sinh trả lời từ câu 1 đến câu 12, mỗi câu thí sinh chỉ chọn một phương án}}
+
+\vspace{0.5cm}
+
+% --- CÂU 1 ---
+\questionLinesManual{0}{1}{Biết \( F(x) \) là một nguyên hàm của hàm số \( f(x) \) trên \( K \). Khẳng định nào dưới đây đúng?}{%
+    \begin{tasks}(2)
+        \task \( F(x) = f(x) \), \( \forall x \in K \).
+        \task \( F'(x) = f(x) \), \( \forall x \in K \).
+        \task \( F'(x) = f'(x) \), \( \forall x \in K \).
+        \task \( f'(x) = F(x) \), \( \forall x \in K \).
+    \end{tasks}
+}
+
+% --- CÂU 2 ---
+\questionLinesManual{0}{2}{Nếu \( \displaystyle\int_0^2 f(x)\,\mathrm{d}x = 2 \) thì \( \displaystyle\int_0^2 \left[4x - f(x)\right]\mathrm{d}x \) bằng}{%
+    \begin{tasks}(4)
+        \task $4$.
+        \task $6$.
+        \task $10$.
+        \task $12$.
+    \end{tasks}
+}
+
+% --- CÂU 3 ---
+\questionLinesManual{0}{3}{Cho hàm số \( y = f(x) \) xác định và liên tục trên đoạn \( [a; b] \). Diện tích hình phẳng giới hạn bởi đồ thị hàm số \( y = f(x) \), trục hoành và hai đường thẳng \( x = a \), \( x = b \) được tính theo công thức nào dưới đây?}{%
+    \begin{tasks}(4)
+        \task \( \displaystyle\int_b^a |f(x)|\,\mathrm{d}x \).
+        \task \( \left|\displaystyle\int_a^b f(x)\,\mathrm{d}x\right| \).
+        \task \( \displaystyle\int_a^b |f(x)|\,\mathrm{d}x \).
+        \task \( \displaystyle\int_a^b f(x)\,\mathrm{d}x \).
+    \end{tasks}
+}
+
+% --- CÂU 4 ---
+\questionLinesManual{0}{4}{Cho hàm số \( f(x) \) có \( f(2) = -1 \), \( f(3) = 5 \) và có đạo hàm \( f'(x) \) liên tục trên đoạn \( [2; 3] \). Khi đó, \( \displaystyle\int_2^3 f'(x)\,\mathrm{d}x \) bằng}{%
+    \begin{tasks}(4)
+        \task $4$.
+        \task $7$.
+        \task $9$.
+        \task $6$.
+    \end{tasks}
+}
+
+% --- CÂU 5 ---
+\questionLinesManual{0}{5}{Thể tích khối tròn xoay do hình \( (H) \) giới hạn bởi đồ thị hàm số \( y = f(x) \), trục \( Ox \) và hai đường thẳng \( x = 0 \), \( x = 4 \) quay quanh trục \( Ox \) là:}{%
+    \begin{tasks}(2)
+        \task \( V = \pi\displaystyle\int_4^0 f^2(x)\,\mathrm{d}x \).
+        \task \( V = \pi\displaystyle\int_0^4 |f(x)|\,\mathrm{d}x \).
+        \task \( V = \pi\displaystyle\int_0^4 f(x)\,\mathrm{d}x \).
+        \task \( V = \pi\displaystyle\int_0^4 f^2(x)\,\mathrm{d}x \).
+    \end{tasks}
+}
+
+% --- CÂU 6 ---
+\questionLinesManual{0}{6}{Họ nguyên hàm của hàm số \( f(x) = x(4x^2 + 2) \) là}{%
+    \begin{tasks}(2)
+        \task \( F(x) = \dfrac{x^2}{2}\left(\dfrac{4x^3}{3} + 2x\right) + C \).
+        \task \( F(x) = x^4 + 2x^2 + C \).
+        \task \( F(x) = 4x^4 + x^2 + C \).
+        \task \( F(x) = x^4 + x^2 + C \).
+    \end{tasks}
+}
+
+% --- CÂU 7 ---
+\questionLinesManual{0}{7}{Diện tích hình phẳng giới hạn bởi đồ thị hàm số \( y = x^3 - 3x^2 \), trục hoành và hai đường thẳng \( x = -2 \); \( x = 3 \) bằng}{%
+    \begin{tasks}(4)
+        \task \( \dfrac{27}{4} \).
+        \task \( \dfrac{11}{4} \).
+        \task \( \dfrac{75}{4} \).
+        \task $12$.
+    \end{tasks}
+}
+
+% --- CÂU 8 ---
+\questionLinesManual{0}{8}{Một vật chuyển động với vận tốc \( v(t) = 1 - 2\sin 2t\ (\text{m/s}) \). Quãng đường vật di chuyển trong khoảng thời gian từ \( t = 0 \) (giây) đến thời điểm \( t = \dfrac{3\pi}{4} \) (giây) được tính theo công thức:}{%
+    \begin{tasks}(2)
+        \task \( s(t) = \displaystyle\int_0^{\frac{3\pi}{4}} (1 - 2\sin 2t)\,\mathrm{d}t \).
+        \task \( s(t) = \displaystyle\int_0^{\frac{3\pi}{4}} (1 - 2\sin 2t)^2\,\mathrm{d}t \).
+        \task \( s(t) = \left|\displaystyle\int_0^{\frac{3\pi}{4}} (1 - 2\sin 2t)\,\mathrm{d}t\right| \).
+        \task \( s(t) = v\left(\dfrac{3\pi}{4}\right) - v(0) \).
+    \end{tasks}
+}
+
+% --- CÂU 9 ---
+\questionLinesManual{0}{9}{Mệnh đề nào sau đây sai?}{%
+    \begin{tasks}(2)
+        \task \( \displaystyle\int_a^b f(x)\,\mathrm{d}x = \int_a^c f(x)\,\mathrm{d}x + \int_c^b f(x)\,\mathrm{d}x \).
+        \task \( \displaystyle\int_a^b \left[f(x) - g(x)\right]\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x - \int_a^b g(x)\,\mathrm{d}x \).
+        \task \( \displaystyle\int_a^b f(x)\cdot g(x)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x \cdot \int_a^b g(x)\,\mathrm{d}x \).
+        \task \( \displaystyle\int_a^b f(x)\,\mathrm{d}x = -\int_b^a f(x)\,\mathrm{d}x \).
+    \end{tasks}
+}
+
+% --- CÂU 10 ---
+\questionLinesManual{0}{10}{Biết \( \displaystyle\int_1^2 \dfrac{x - 1}{x + 3}\,\mathrm{d}x = 1 + 4\ln\dfrac{a}{b} \) với \( a, b \in \mathbb{Z} \) và \( \dfrac{a}{b} \) là phân số tối giản thì \( 2a + b \) bằng}{%
+    \begin{tasks}(4)
+        \task $0$.
+        \task $13$.
+        \task $14$.
+        \task $-20$.
+    \end{tasks}
+}
+
+% --- CÂU 11 ---
+\questionLinesManual{0}{11}{Cho hàm số \( f(x) = \begin{cases} x + 2 & \text{khi } -3 \le x \le -1 \\ x^2 & \text{khi } x \ge -1 \end{cases} \) thì \( \displaystyle\int_{-3}^3 f(x)\,\mathrm{d}x \) bằng}{%
+    \begin{tasks}(4)
+        \task \( \dfrac{31}{3} \).
+        \task \( \dfrac{28}{3} \).
+        \task \( \dfrac{22}{3} \).
+        \task \( \dfrac{26}{3} \).
+    \end{tasks}
+}
+
+% --- CÂU 12 ---
+\questionLinesManual{0}{12}{Cho hai hàm số \( f(x) = ax^3 + bx^2 + cx - 4 \) và \( g(x) = dx^2 + ex + 2 \), \( (a, b, c, d, e \in \mathbb{R}) \). Biết rằng đồ thị hàm số \( y = f(x) \) và \( y = g(x) \) cắt nhau tại $3$ điểm có hoành độ lần lượt là $-3$; $-1$; $2$. Hình phẳng giới hạn bởi đồ thị hai hàm số đã cho có diện tích bằng}{%
+    \begin{tasks}(4)
+        \task \( \dfrac{316}{15} \).
+        \task \( \dfrac{191}{9} \).
+        \task \( \dfrac{253}{12} \).
+        \task \( \dfrac{97}{6} \).
+    \end{tasks}
+}
+
+\textit{\textbf{Phần II: Thí sinh trả lời từ câu 13 đến câu 16; trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}}
+
+\vspace{0.3cm}
+
+% --- CÂU 13 (Câu 1 Phần II) ---
+\questionTrueFalse{0}{13}{Cho hàm số \( f(x) = -4x + 3 \).}{
+    \textbf{a)} & Nếu \( F(x) \) là một nguyên hàm của \( f(x) \) thì \( F'(2) = -5 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & \( F(x) = -2x^2 + 3x \) là một nguyên hàm của \( f(x) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Nếu \( G(x) \) là một nguyên hàm của \( f(x) \) và \( G(1) = 2 \) thì \( G(2) = -1 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Nếu \( F(x) \) là một nguyên hàm của \( f(x) \) thì \( F(-x) \) là một nguyên hàm của \( f(-x) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+% --- CÂU 3 ---
+\questionTrueFalse{0}{14}{Cho hàm số \( f(x) = x^3 + ax^2 + bx \), với \( a, b \) là các số thực. Biết hàm số \( y = f'(x) \) có đồ thị như hình vẽ bên dưới. Gọi \( (D) \) là hình phẳng giới hạn bởi đồ thị hàm số \( y = f'(x) \) và trục hoành.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6, >=stealth]
+    % 1. Tô họa tiết tổ ong (honeycomb) cho miền (D)
+    \path[pattern=sixpointed stars, pattern color=blue!55!purple] 
+        (0,0) -- plot[domain=0:1.3333, samples=60] (\x, {3*\x*\x - 4*\x}) -- (1.3333,0) -- cycle;
+
+    % 2. Hệ trục tọa độ Ox, Oy
+    \draw[->, line width=0.6pt] (-0.3, 0) -- (2.1, 0) node[above left] {\small $x$};
+    \draw[->, line width=0.6pt] (0, -1.7) -- (0, 0.5) node[below right] {\small $y$};
+    \node[below left, font=\small] at (0, 0) {$O$};
+
+    % 3. Đồ thị parabol y = f'(x) = 3x^2 - 4x màu đỏ
+    \draw[red!85!black, very thick, samples=100, domain=-0.12:1.45] 
+        plot (\x, {3*\x*\x - 4*\x}) node[right=2pt, red!85!black] {$y = f'(x)$};
+
+    % 4. Đoạn thẳng biên trên trục hoành từ 0 đến 4/3
+    \draw[blue!70!black, line width=0.7pt] (0, 0) -- (1.3333, 0);
+
+    % 5. Các điểm giao và nhãn
+    \fill (0, 0) circle (1.2pt);
+    \fill (1.3333, 0) circle (1.2pt);
+    \node[below right, font=\small] at (1.3333, 0) {$\dfrac{4}{3}$};
+    \node[fill=white, inner sep=1.5pt, rounded corners=2pt, font=\bfseries] at (0.67, -0.65) {$(D)$};
+\end{tikzpicture}
+\end{center}
+}{
+    \textbf{a)} & \( f'(0) = 0 \) và \( f'\left(\dfrac{4}{3}\right) = 0 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & \( f'(x) = 3x^2 - 4x \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Diện tích của hình phẳng \( (D) \) là \( \dfrac{32}{27} \) (đvdt).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Khi quay hình phẳng \( (D) \) quanh trục hoành \( Ox \) ta được khối tròn xoay có thể tích là \( \dfrac{512\pi}{405} \) (đvtt).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+% --- CÂU 15 (Câu 3 Phần II) ---
+\questionTrueFalse{0}{15}{Một cánh cổng của tòa nhà có dạng parabol gồm hai phần: Phần làm cửa lối vào là hình chữ nhật \( ABCD \), còn lại là phần tường trang trí. Biết rằng chiều cao cổng là \( IO = 9\text{ m} \), \( EF = 6\text{ m} \), \( AB = 4\text{ m} \). \( S_1 \) là diện tích phần cánh cửa của lối vào hình chữ nhật, \( S_2 \) là diện tích phần tường trang trí.
+\begin{center}
+\begin{tikzpicture}[scale=0.5, >=stealth]
+    % Phần hình chữ nhật cửa vào tô màu vàng
+    \fill[yellow!85!orange] (-2, 0) rectangle (2, 5);
+    \draw[orange!80!red, line width=1pt] (-2, 0) rectangle (2, 5);
+    % Đường parabol cổng y = -x^2 + 9
+    \draw[blue!60!black, very thick, samples=100, domain=-3:3] plot (\x, {-\x*\x + 9});
+    % Nền đáy EF và trục đối xứng IO
+    \draw[blue!60!black, very thick] (-3.3, 0) -- (3.3, 0);
+    \draw[red!70!black, dashed, thick] (0, 0) -- (0, 9);
+    % Các đường kích thước
+    \draw[red!70!black, dashed, line width=0.5pt] (-3.7, 9) -- (0, 9);
+    \draw[red!70!black, dashed, line width=0.5pt] (-3.7, 0) -- (-3, 0);
+    \draw[red!70!black, <->, line width=0.6pt] (-3.5, 0) -- (-3.5, 9) node[midway, left, font=\small] {$9\text{ m}$};
+    \draw[red!70!black, dashed, line width=0.5pt] (-3, 0) -- (-3, -0.7);
+    \draw[red!70!black, dashed, line width=0.5pt] (3, 0) -- (3, -0.7);
+    \draw[red!70!black, <->, line width=0.6pt] (-3, -0.9) -- (3, -0.9) node[midway, below, font=\small] {$6\text{ m}$};
+    % Các điểm mốc và nhãn
+    \foreach \pt/\lbl/\pos in {
+        (0,9)/I/above,
+        (-2,5)/D/above left,
+        (2,5)/C/above right,
+        (-3,0)/E/below,
+        (-2,0)/A/below,
+        (0,0)/O/below,
+        (2,0)/B/below,
+        (3,0)/F/below%
+    } {
+        \fill[yellow!90!black, draw=black] \pt circle (1.8pt);
+        \node[\pos, font=\small] at \pt {$\lbl$};
+    }
+\end{tikzpicture}
+\end{center}}{
+    \textbf{a)} & Giả sử parabol có phương trình là \( y = f(x) \) thì diện tích cánh cổng là \( S = \displaystyle\int_{-3}^3 f(x)\,\mathrm{d}x \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Diện tích phần cửa vào là \( S_1 = 4\sqrt{5}\ (\text{m}^2) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Diện tích phần tường trang trí là \( S_2 = 16\ (\text{m}^2) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Giả sử phần tường trang trí hai bên cửa vào cần ốp kính cường lực. Khi đó diện tích kính cần dùng là \( \dfrac{16}{3}\ (\text{m}^2) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+
+% --- CÂU 16 (Câu 4 Phần II) ---
+\questionTrueFalse{0}{16}{Một chất điểm \( A \) xuất phát từ \( O \), chuyển động thẳng với vận tốc biến thiên theo thời gian bởi quy luật \( v(t) = \dfrac{1}{100}t^2 + \dfrac{13}{30}t\ (\text{m/s}) \), trong đó \( t \) (giây) là khoảng thời gian tính từ lúc \( A \) bắt đầu chuyển động. Từ trạng thái nghỉ, một chất điểm \( B \) cũng xuất phát từ \( O \), chuyển động thẳng cùng hướng với \( A \) nhưng chậm hơn $10$ giây so với \( A \) và có gia tốc bằng \( a\ (\text{m/s}^2) \) (\( a \) là hằng số). Sau khi \( B \) xuất phát được $15$ giây thì đuổi kịp \( A \).}{
+    \textbf{a)} & \( v_B(t) = at \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Quãng đường chất điểm \( A \) đi được trong $25$ giây là \( \dfrac{375}{2}\text{ m} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Quãng đường chất điểm \( B \) đi được trong $15$ giây là \( \dfrac{225a}{2}\text{ m} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Vận tốc của \( B \) tại thời điểm đuổi kịp \( A \) là \( 25\ (\text{m/s}) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\textit{\textbf{Phần III: Thí sinh trả lời từ câu 17 đến câu 22.}}
+
+\vspace{0.3cm}
+
+% --- CÂU 17 (Câu 1 Phần III) ---
+\questionShortAnswer{0}{17}{Biết \( \displaystyle\int_1^2 \dfrac{\mathrm{d}x}{(x + 1)(2x + 1)} = a\ln 2 + b\ln 3 + c\ln 5 \), \( (a, b, c \in \mathbb{Q}) \). Tính giá trị \( a + b + c \).}
+
+% --- CÂU 18 (Câu 2 Phần III) ---
+\questionShortAnswer{0}{18}{Cho hàm số \( f(x) = \begin{cases} 2x + 5 & \text{khi } x \ge 1 \\ 3x^2 + 4 & \text{khi } x < 1 \end{cases} \). Giả sử \( F(x) \) là nguyên hàm của \( f(x) \) trên \( \mathbb{R} \) thỏa mãn \( F(0) = 2 \). Tính giá trị của \( F(-1) + 2F(2) \).}
+
+% --- CÂU 19 (Câu 3 Phần III) ---
+\questionShortAnswer{0}{19}{Trong đợt hội trại ``Khi tôi 18'' được tổ chức tại trường THPT $X$, Đoàn trường có thực hiện một dự án ảnh trưng bày trên một pano có dạng parabol như hình vẽ dưới đây:
+\begin{center}
+\begin{tikzpicture}[scale=0.75, >=stealth]
+    % Hình chữ nhật ABCD kẻ sọc xanh
+    \fill[pattern=north east lines, pattern color=green!50!black] (-1.15, 0) rectangle (1.15, 2.67);
+    \draw[line width=0.7pt] (-1.15, 0) rectangle (1.15, 2.67);
+
+    % Đường parabol y = -x^2 + 4
+    \draw[blue!80!black, very thick, samples=100, domain=-2:2] plot (\x, {-\x*\x + 4});
+    \draw[dashed, line width=0.6pt] (-2, 0) -- (2, 0);
+
+    % Kích thước 4m chiều cao và 4m chiều ngang
+    \draw[<->, line width=0.5pt] (-2.4, 0) -- (-2.4, 4) node[midway, left, font=\small] {$4\text{ m}$};
+    \draw[<->, line width=0.5pt] (-2, -0.6) -- (2, -0.6) node[midway, below, font=\small] {$4\text{ m}$};
+
+    % Nhãn đỉnh và điểm mốc
+    \node[above left, font=\small] at (-1.15, 2.67) {$A$};
+    \node[above right, font=\small] at (1.15, 2.67) {$B$};
+    \node[below right, font=\small] at (1.15, 0) {$C$};
+    \node[below left, font=\small] at (-1.15, 0) {$D$};
+
+    \foreach \pt in {(-1.15,2.67), (1.15,2.67), (1.15,0), (-1.15,0)} {
+        \fill[red!70!black] \pt circle (1.8pt);
+    }
+\end{tikzpicture}
+\end{center}
+Biết rằng Đoàn trường sẽ yêu cầu các lớp gửi hình dự thi và dán lên khu vực hình chữ nhật \( ABCD \), phần còn lại sẽ được trang trí hoa văn cho phù hợp. Hỏi diện tích phần trang trí hoa văn bé nhất là bao nhiêu mét vuông? (làm tròn đến hàng phần trăm).}
+
+% --- CÂU 20 (Câu 4 Phần III) ---
+\questionShortAnswer{0}{20}{Cho hình \( (H) \) giới hạn bởi đồ thị hàm số \( y = \dfrac{\sqrt{3}}{9}x^3 \), cung tròn có phương trình \( y = \sqrt{4 - x^2} \) (với \( 0 \le x \le 2 \)) và trục hoành (phần tô đậm trong hình vẽ).
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+    % Vùng tô đậm giới hạn bởi trục hoành, y = sqrt(3)/9 x^3 và y = sqrt(4-x^2)
+    \fill[black!85] (0,0) -- plot[domain=0:1.732, samples=60] (\x, {0.19245*\x*\x*\x})
+        -- plot[domain=1.732:2, samples=40] (\x, {sqrt(4 - \x*\x)}) -- (2,0) -- cycle;
+
+    % Hệ trục tọa độ Ox, Oy
+    \draw[->, line width=0.6pt] (-2.2, 0) -- (2.7, 0) node[below] {$x$};
+    \draw[->, line width=0.6pt] (0, -1.8) -- (0, 2.6) node[left] {$y$};
+    \node[below left, font=\small] at (0, 0) {$O$};
+
+    % Đồ thị y = sqrt(3)/9 x^3
+    \draw[gray!80!black, thick, samples=100, domain=-2.05:2.25] plot (\x, {0.19245*\x*\x*\x});
+
+    % Cung tròn y = sqrt(4 - x^2) trên [0; 2]
+    \draw[gray!80!black, thick, samples=100, domain=0:2] plot (\x, {sqrt(4 - \x*\x)});
+
+    % Nhãn mốc tọa độ
+    \node[left, font=\small] at (0, 2) {$2$};
+    \node[below, font=\small] at (2, 0) {$2$};
+\end{tikzpicture}
+\end{center}
+Biết thể tích của khối tròn xoay tạo thành khi quay \( (H) \) quanh trục hoành là \( V = \left(-\dfrac{a}{b}\sqrt{3} + \dfrac{c}{d}\right)\pi \), trong đó \( a, b, c, d \in \mathbb{N}^* \) và \( \dfrac{a}{b}, \dfrac{c}{d} \) là các phân số tối giản. Tính \( P = a + b + c + d \).}
+
+% --- CÂU 21 (Câu 5 Phần III) ---
+\questionShortAnswer{0}{21}{Một ô tô bắt đầu chuyển động nhanh dần đều với vận tốc \( v_1(t) = 7t\ (\text{m/s}) \). Đi được $5\text{ (s)}$, người lái xe phát hiện chướng ngại vật và phanh gấp, ô tô tiếp tục chuyển động chậm dần đều với gia tốc \( a = -70\ (\text{m/s}^2) \). Tính quãng đường \( S\ (\text{m}) \) đi được của ô tô từ lúc bắt đầu chuyển bánh cho đến khi dừng hẳn (Kết quả làm tròn đến hàng phần chục).}
+
+% --- CÂU 22 (Câu 6 Phần III) ---
+\questionShortAnswer{0}{22}{Trong chương trình nông thôn mới, tại một xã \( Y \) có xây một cây cầu bằng bê tông như hình vẽ. Tính thể tích khối bê tông để đổ đủ cây cầu.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Cau22.png}
+\end{figure}}
+
+\end{document}
+
+% ==========================================
+% ĐÁP ÁN CHI TIẾT ĐỀ ÔN TẬP SỐ 01
+% ==========================================
+% PHẦN I:
+% 1. B   2. B   3. C   4. D   5. D   6. D
+% 7. C   8. A   9. C  10. B  11. B  12. C
+%
+% PHẦN II:
+% Câu 13 (Câu 1): a) Đ   b) Đ   c) Đ   d) S
+% Câu 14 (Câu 2): a) Đ   b) Đ   c) Đ   d) Đ
+% Câu 15 (Câu 3): a) Đ   b) S   c) Đ   d) Đ
+% Câu 16 (Câu 4): a) Đ   b) Đ   c) Đ   d) Đ
+%
+% PHẦN III:
+% Câu 17 (Câu 1): 0
+% Câu 18 (Câu 2): 27
+% Câu 19 (Câu 3): 4,51
+% Câu 20 (Câu 4): 46
+% Câu 21 (Câu 5): 96,3
+% Câu 22 (Câu 6): 40

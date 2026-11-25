@@ -1,0 +1,426 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+
+% ==========================================
+% BẮT ĐẦU NỘI DUNG TÀI LIỆU
+% ==========================================
+\begin{document}
+
+\titlebox{KTDK}{Đề kiểm tra định kì số 4}{Chương I. Hàm số}
+
+\textit{\textbf{Phần I:} Thí sinh trả lời từ câu 1 đến câu 12, mỗi câu thí sinh chỉ chọn một phương án.}
+
+\vspace{0.3cm}
+
+\questionLinesManual{0}{1}{Hàm số \( y = f(x) \) có đồ thị là đường cong trong hình vẽ bên. Hàm số \( y = f(x) \) đạt cực tiểu tại điểm nào dưới đây?
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.85]
+    \clip (-1.2,-2.6) rectangle (3.4,2.8);
+    \draw[->] (-1.2,0) -- (3.2,0) node[below] {\small $x$};
+    \draw[->] (0,-2.6) -- (0,2.6) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    
+    % Đồ thị y = x^3 - 3x^2 + 2
+    \draw[thick, samples=100, domain=-1:3.2] plot (\x, {\x*\x*\x - 3*\x*\x + 2});
+    \draw[dashed] (2,0) -- (2,-2) -- (0,-2);
+    
+    \node[left] at (0,2) {\small $2$};
+    \node[above] at (2,0) {\small $2$};
+    \node[left] at (0,-2) {\small $-2$};
+    \fill (0,2) circle (1.5pt) (2,0) circle (1.5pt) (0,-2) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task \( x = 2 \).
+\task \( x = 0 \).
+\task \( x = -2 \).
+\task \( x = 4 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{2}{Cho hàm số \( y = \dfrac{3x - 1}{x - 2} \). Mệnh đề nào dưới đây là đúng?}{%
+\begin{tasks}(1)
+\task Hàm số nghịch biến trên \( \mathbb{R} \).
+\task Hàm số đồng biến trên các khoảng \( (-\infty; 2) \) và \( (2; +\infty) \).
+\task Hàm số nghịch biến trên các khoảng \( (-\infty; 2) \) và \( (2; +\infty) \).
+\task Hàm số đồng biến trên \( \mathbb{R} \setminus \{2\} \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{3}{Bảng biến thiên ở hình bên là của một trong bốn hàm số sau đây. Hỏi đó là hàm số nào?
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=3]
+{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.2}
+{$-\infty$, $0$, $2$, $+\infty$}
+\tkzTabLine{ , +, 0, -, 0, + }
+\tkzTabVar{-/$-\infty$, +/$5$, -/$1$, +/$+\infty$}
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task \( y = -x^3 - 2x^2 + 5 \).
+\task \( y = x^3 - 3x^2 + 5 \).
+\task \( y = -x^3 - 3x + 5 \).
+\task \( y = x^3 + 3x^2 + 5 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{4}{Cho hàm số \( y = \dfrac{ax - b}{x + c} \) (\( a, b, c \in \mathbb{R} \)) có đồ thị như hình vẽ bên. Giá trị của biểu thức \( 2a + b - 3c \) bằng
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.8]
+    \clip (-2.2,-2.5) rectangle (4,4.4);
+    \draw[->] (-2.2,0) -- (3.8,0) node[below] {\small $x$};
+    \draw[->] (0,-2.5) -- (0,4.2) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    
+    % Tiệm cận đứng x = 1, tiệm cận ngang y = 1
+    \draw[dashed] (1,-2.5) -- (1,4.2);
+    \draw[dashed] (-2.2,1) -- (3.8,1);
+    
+    % Đồ thị y = (x - 2)/(x - 1)
+    \draw[thick, samples=100, domain=-2.2:0.8] plot (\x, {(\x - 2)/(\x - 1)});
+    \draw[thick, samples=100, domain=1.2:3.8] plot (\x, {(\x - 2)/(\x - 1)});
+    
+    \node[below left] at (1,0) {\small $1$};
+    \node[below] at (2,0) {\small $2$};
+    \node[left] at (0,1) {\small $1$};
+    \node[left] at (0,2) {\small $2$};
+    \fill (1,0) circle (1.5pt) (0,1) circle (1.5pt) (0,2) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task $-3$.
+\task $4$.
+\task $7$.
+\task $-5$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{5}{Cho hàm số \( f(x) \) liên tục trên đoạn \( [-1; 5] \) và có đồ thị như hình vẽ bên. Gọi \( M \) và \( m \) lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên \( [-1; 5] \). Giá trị của \( M + m \) bằng
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.85]
+    % 1. Hệ trục tọa độ Ox, Oy
+    \draw[->] (-1.5, 0) -- (6.3, 0) node[below] {$x$};
+    \draw[->] (0, -2.8) -- (0, 3.8) node[left] {$y$};
+    \node[below right] at (0, 0) {$O$};
+
+    % 2. Đường cong đồ thị mượt đi qua đúng các điểm cực trị và mốc tọa độ[cite: 211]
+    % Cực đại (0, 1), cực tiểu (2, -2), qua (3, 1), cực đại (4, 3), qua (5, 1)[cite: 211]
+    \draw[line width=0.65pt, smooth] plot coordinates {
+        (-1.1, -2.75)
+        (-1, -2)
+        (-0.5, 0.25)
+        (0, 1)
+        (1, -0.5)
+        (2, -2)
+        (2.6, -0.4)
+        (3, 1)
+        (3.5, 2.35)
+        (4, 3)
+        (4.5, 2.35)
+        (5, 1)
+        (5.5, -0.7)
+        (6, -2.75)
+    };
+
+    % 3. Các đường dóng nét đứt[cite: 211]
+    \draw[dashed, line width=0.5pt] (-1, 0) -- (-1, -2) -- (2, -2) -- (2, 0);
+    \draw[dashed, line width=0.5pt] (0, 1) -- (5, 1) -- (5, 0);
+    \draw[dashed, line width=0.5pt] (3, 0) -- (3, 1);
+    \draw[dashed, line width=0.5pt] (0, 3) -- (4, 3) -- (4, 0);
+
+    % 4. Nhãn tọa độ trên các trục[cite: 211]
+    \node[above] at (-1, 0) {$-1$};
+    \node[above] at (2, 0) {$2$};
+    \node[below] at (3, 0) {$3$};
+    \node[below] at (4, 0) {$4$};
+    \node[below] at (5, 0) {$5$};
+
+    \node[above right] at (0, -2) {$-2$};
+    \node[above right] at (0, 1) {$1$};
+    \node[above right] at (0, 3) {$3$};
+
+    % 5. Các điểm mốc chấm tròn nhỏ[cite: 211]
+    \foreach \pt in {
+        (-1,0), (0,0), (2,0), (3,0), (4,0), (5,0),
+        (0,-2), (0,1), (0,3),
+        (-1,-2), (2,-2), (3,1), (4,3), (5,1)
+    } {
+        \fill \pt circle (1.2pt);
+    }
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task $5$.
+\task $6$.
+\task $3$.
+\task $1$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{6}{Cho hàm số \( y = f(x) \) có đồ thị là đường cong \( (C) \) và các giới hạn \( \lim\limits_{x \to 2^+} f(x) = 1 \), \( \lim\limits_{x \to 2^-} f(x) = 1 \), \( \lim\limits_{x \to +\infty} f(x) = 2 \), \( \lim\limits_{x \to -\infty} f(x) = 2 \). Hỏi mệnh đề nào sau đây đúng?}{%
+\begin{tasks}(1)
+\task Đường thẳng \( y = 2 \) là tiệm cận ngang của \( (C) \).
+\task Đường thẳng \( y = 1 \) là tiệm cận ngang của \( (C) \).
+\task Đường thẳng \( x = 2 \) là tiệm cận ngang của \( (C) \).
+\task Đường thẳng \( x = 2 \) là tiệm cận đứng của \( (C) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{7}{Hàm số nào có đồ thị nhận đường thẳng \( x = 2 \) làm đường tiệm cận đứng?}{%
+\begin{tasks}(4)
+\task \( y = x - 2 + \dfrac{1}{x + 1} \).
+\task \( y = \dfrac{1}{x + 1} \).
+\task \( y = \dfrac{2}{x + 2} \).
+\task \( y = \dfrac{5x}{2 - x} \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{8}{Cho hàm số \( y = f(x) \) xác định và liên tục trên \( \mathbb{R} \). Biết rằng hàm số \( f(x) \) có đạo hàm \( f'(x) \) và hàm số \( y = f'(x) \) có đồ thị như hình vẽ. Mệnh đề nào sau đây đúng?
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.8]
+    \clip (-2,-0.5) rectangle (2.2,2.7);
+    \draw[->] (-2,0) -- (2,0) node[below] {\small $x$};
+    \draw[->] (0,-0.5) -- (0,2.5) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    \node[below] at (-1,0) {\small $-1$};
+    \node[below] at (1,0) {\small $1$};
+    \node[above right] at (0,1) {\small $1$};
+    \draw[thick, samples=100, domain=-1.7:1.7] plot (\x, {(\x*\x - 1)^2});
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(2)
+\task Hàm số \( f(x) \) không có cực trị.
+\task Đồ thị hàm số \( f(x) \) có đúng $2$ điểm cực tiểu.
+\task Đồ thị hàm số \( f(x) \) có đúng một cực đại.
+\task Hàm số \( f(x) \) có $3$ cực trị.
+\end{tasks}
+}
+
+\questionLinesManual{0}{9}{Tiệm cận xiên của đồ thị hàm số \( y = \dfrac{x^2 + 2x - 2}{x + 2} \) là}{%
+\begin{tasks}(4)
+\task \( y = -2 \).
+\task \( y = 1 \).
+\task \( y = x + 2 \).
+\task \( y = x \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{10}{Hàm số nào dưới đây không có cực trị?}{%
+\begin{tasks}(4)
+\task \( y = x^2 + 1 \).
+\task \( y = x^3 - 6x + 2 \).
+\task \( y = \dfrac{x - 2}{x + 2} \).
+\task \( y = -x^3 + 3x^2 + 2 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{11}{Tích GTLN và GTNN của hàm số \( f(x) = x + \dfrac{4}{x} \) trên đoạn \( [1; 3] \) bằng}{%
+\begin{tasks}(4)
+\task \( \dfrac{65}{3} \).
+\task \( \dfrac{52}{3} \).
+\task $20$.
+\task $6$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{12}{Cho hàm số \( y = f(x) \) có bảng biến thiên bên dưới
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=2.5]
+{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.2}
+{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+\tkzTabLine{ , +, 0, -, d, -, 0, + }
+\tkzTabVar{-/$-\infty$, +/$-4$, -D+/$-\infty$/$+\infty$, -/$4$, +/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Khẳng định nào sau đây là khẳng định sai?}{%
+\begin{tasks}(2)
+\task Hàm số có hai điểm cực trị.
+\task Tọa độ điểm cực đại của đồ thị hàm số là \( (-2; -4) \).
+\task Hàm số nghịch biến trên khoảng \( (-2; 2) \).
+\task Hàm số đồng biến trên khoảng \( (3; +\infty) \).
+\end{tasks}
+}
+
+\textit{\textbf{Phần II:} Thí sinh trả lời từ câu 13 đến câu 16; trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}
+
+\vspace{0.3cm}
+
+\questionTrueFalse{0}{13}{Cho hàm số \( y = \dfrac{2x + m}{x - 1} \). Các khẳng định sau đúng hay sai?}{
+    \textbf{a)} & Tập xác định của hàm số đã cho là \( \mathcal{D} = \mathbb{R} \setminus \{1\} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & \( y' = \dfrac{m - 2}{(x - 1)^2} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Đồ thị hàm số có tâm đối xứng là điểm \( I(1; 2) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Có $2$ giá trị nguyên âm của \( m \) để hàm số nghịch biến trên từng khoảng xác định.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{14}{Tại một cơ sở sản xuất nước tinh khiết, nhân viên phụ trách sản xuất cho biết, nếu mỗi ngày cơ sở này sản xuất $x\ (\text{m}^3)$ nước tinh khiết thì phải chi phí các khoản sau: $5$ triệu đồng chi phí cố định; $0{,}15$ triệu đồng cho mỗi mét khối sản phẩm; $0{,}0005x^2$ chi phí bảo dưỡng máy móc. Biết công suất tối đa mỗi ngày của cơ sở này là $200\text{ m}^3$. Gọi $C(x)$ là chi phí sản xuất $x\ (\text{m}^3)$ sản phẩm mỗi ngày và $\overline{C}(x)$ là chi phí trung bình mỗi mét khối sản phẩm. Khi đó:}{
+    \textbf{a)} & $C(x) = 0{,}0005x^2 + 0{,}15x + 5$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Chi phí sản xuất $100\text{ m}^3$ nước tinh khiết là $20$ triệu đồng[cite: 213].
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & $\overline{C}(x) = 0{,}0005x + 0{,}15 + \dfrac{5}{x}$[cite: 213].
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Chi phí trung bình giảm xuống khi sản lượng nước tinh khiết trong ngày không vượt quá $100\text{ m}^3$[cite: 213].
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{15}{Cho hàm số \( f(x) \) có đạo hàm \( f'(x) = x(x - 4)^3 \) với mọi \( x \) thuộc \( \mathbb{R} \). Các mệnh đề sau đúng hay sai?}{
+    \textbf{a)} & Hàm số \( f(x) \) đồng biến trên khoảng \( (-3; 0) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Hàm số \( f(x) \) nghịch biến trên khoảng \( (-2; 1) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & \( f(1) > f(3) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & \( f(4) < f(6) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{16}{Một cơ sở sản xuất xà phòng thủ công đang bán mỗi bánh xà phòng với giá $30\,000$ đồng và mỗi tháng cơ sở bán được trung bình $5000$ bánh xà phòng. Cơ sở đang có kế hoạch tăng giá bán để có lợi nhuận tốt hơn. Sau khi tham khảo thị trường, người quản lý thấy rằng nếu từ mức giá $30\,000$ đồng mà cứ tăng giá lên $1000$ đồng thì mỗi tháng sẽ bán ít hơn $100$ bánh. Biết vốn sản xuất một bánh xà phòng không thay đổi là $18\,000$ đồng. Xét tính đúng sai của các khẳng định sau:}{
+    \textbf{a)} & Để đạt lợi nhuận lớn nhất thì mỗi bánh xà phòng cần tăng thêm $20\,000$ đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Để đạt lợi nhuận lớn nhất thì mỗi bánh xà phòng cần bán với giá $49\,000$ đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Để đạt lợi nhuận lớn nhất thì sau khi tăng giá mỗi bánh xà phòng lãi $31\,000$ đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Để đạt lợi nhuận lớn nhất thì số bánh xà phòng bán ra giảm $2000$ bánh.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\textit{\textbf{Phần III:} Thí sinh trả lời từ câu 17 đến câu 22.}
+
+\vspace{0.3cm}
+
+\questionShortAnswer{0}{17}{Giả sử sự lây lan của một loại virus ở một địa phương có thể được mô hình hoá bằng hàm số $N(t) = -t^3 + 12t^2$, $0 \le t \le 12$, trong đó $N(t)$ là số người bị nhiễm bệnh (đơn vị là trăm người) và $t$ là thời gian (đơn vị là tuần). Gọi $(a; b)$ là khoảng thời gian dài nhất mà số người bị nhiễm bệnh tăng lên. Tính giá trị $P = 2a^2 - 3b^2$.}
+
+\questionShortAnswer{0}{18}{Bạn An có một đoạn dây dài $20\text{ m}$, bạn chia đoạn dây thành hai phần. Phần đầu uốn thành một tam giác đều, phần còn lại uốn thành một hình vuông. Hỏi độ dài phần đầu bằng bao nhiêu để tổng diện tích hai hình trên là nhỏ nhất (Kết quả làm tròn đến chữ số thập phân thứ nhất)[cite: 211]?
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    % Đoạn dây ban đầu có điểm chia ở giữa
+    \draw[line width=0.6pt] (0, 2.2) -- (6.5, 2.2);
+    \fill (3.25, 2.2) circle (2pt);
+
+    % Hình tam giác đều (nét đứt)
+    \draw[dashed, line width=0.6pt] (0.5, 0) -- (2.5, 0) -- (1.5, 1.732) -- cycle;
+
+    % Hình vuông (nét đứt)
+    \draw[dashed, line width=0.6pt] (4.0, 0) rectangle (5.7, 1.7);
+\end{tikzpicture}
+\end{center}}
+
+\questionShortAnswer{0}{19}{Hằng ngày mực nước của một con kênh lên xuống theo thủy triều. Độ sâu \( h\text{ (m)} \) của mực nước trong kênh tại thời điểm \( t\text{ (h)} \), với \( 0 \le t \le 24 \) trong ngày được xác định bởi công thức \( h(t) = 2\sin\left(\dfrac{\pi}{6} - \dfrac{\pi}{12}t\right) + 5 \). Gọi \( (a; b) \) là khoảng thời gian trong ngày mà độ sâu của mực nước trong kênh tăng dần. Tính giá trị của \( T = 2a + b \).}
+
+\questionShortAnswer{0}{20}{Giả sử chi phí cho xuất bản \( x \) cuốn tạp chí (gồm: lương cán bộ, công nhân viên, giấy in,...) được cho bởi công thức: \( C(x) = 0,0001x^2 - 0,2x + 10000 \) trong đó \( C(x) \) được tính theo đơn vị là vạn đồng ($1$ vạn đồng = $10\,000$ đồng). Chi phí phát hành cho mỗi cuốn là $4$ nghìn đồng. Tỉ số \( M(x) = \dfrac{T(x)}{x} \) được gọi là chi phí trung bình cho một cuốn tạp chí khi xuất bản \( x \) cuốn và tổng chi phí \( T(x) \) (xuất bản và phát hành) cho \( x \) cuốn tạp chí. Biết rằng nhu cầu hiện tại xuất bản không quá $30\,000$ cuốn. Khi đó chi phí trung bình thấp nhất cho một cuốn tạp chí là bao nhiêu (đơn vị: vạn đồng)?}
+
+\questionShortAnswer{0}{21}{Đường ray của tàu lượn siêu tốc là một dạng đường cong Spline được thiết kế với độ cong thay đổi linh hoạt, thú vị và đáp ứng được một số tiêu chí về an toàn. Một phần đường ray tàu lượn siêu tốc có dạng đồ thị hàm số bậc ba: \( y = f(x) = ax^3 + bx^2 + cx + d \), (\( a \ne 0 \)). Trục \( Ox \) mô tả quãng đường tàu di chuyển theo chiều ngang (tính bằng mét), trục \( Oy \) mô tả chiều cao của đường ray (tính bằng mét) tại mỗi vị trí \( x \). Chiều cao xuất phát là \( 50\text{ (m)} \). Tàu xuống dưới mặt đất lần thứ nhất từ vị trí \( x = 20\text{ (m)} \), tàu lên khỏi mặt đất ở vị trí \( x = 50\text{ (m)} \) và sau đó xuống dưới mặt đất lần thứ hai ở vị trí \( x = 100\text{ (m)} \).
+
+Xét đồ thị của hàm số đã cho khi \( x \in [0; 100] \) như hình vẽ bên. Biết điểm cao nhất của đường ray khi tàu lên khỏi mặt đất và tọa độ điểm thấp nhất của đường ray khi tàu xuống dưới mặt đất lần lượt có hoành độ là \( p \) và \( q \). Tính \( 3q + p \).
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.06]
+    \draw[->] (-5,0) -- (108,0) node[below] {\small $x$};
+    \draw[->] (0,-15) -- (0,58) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    
+    % y = -0.0005*(x-20)*(x-50)*(x-100)
+    \draw[blue, thick, samples=100, domain=0:104] plot (\x, {-0.0005*(\x-20)*(\x-50)*(\x-100)});
+    
+    \foreach \x in {10,20,30,40,50,60,70,80,90,100} {
+        \draw (\x,-1.2) -- (\x,1.2);
+        \node[below] at (\x,-1) {\tiny $\x$};
+    }
+    \foreach \y in {-10,10,20,30,40,50} {
+        \draw (-1.2,\y) -- (1.2,\y);
+        \node[left] at (-1,\y) {\tiny $\y$};
+    }
+\end{tikzpicture}
+\end{center}
+}
+
+\questionShortAnswer{0}{22}{Từ một tấm bìa hình chữ nhật có chiều rộng $10\text{ cm}$ và chiều dài $80\text{ cm}$ như hình a, người ta cắt ở bốn góc bốn hình vuông có cạnh \( x \) với \( 1 \le x \le 4 \) và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như hình b. Tìm \( x \) để thể tích chiếc hộp là lớn nhất (kết quả làm tròn đến hàng phần mười).
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % --- HÌNH a): TẤM BÌA HÌNH CHỮ NHẬT CẮT 4 GÓC ---
+    % Kích thước tổng: rộng 4.5, cao 3.0; góc cắt vuông cạnh 0.9
+    \draw[line width=0.6pt] (0, 0) rectangle (4.5, 3.0);
+
+    % 4 hình vuông cắt ở 4 góc (nét liền)
+    \draw[line width=0.6pt] (0, 0) rectangle (0.9, 0.9);
+    \draw[line width=0.6pt] (3.6, 0) rectangle (4.5, 0.9);
+    \draw[line width=0.6pt] (0, 2.1) rectangle (0.9, 3.0);
+    \draw[line width=0.6pt] (3.6, 2.1) rectangle (4.5, 3.0);
+
+    % Phần đáy hộp ở giữa (nét đứt)
+    \draw[dashed, line width=0.6pt] (0.9, 0.9) rectangle (3.6, 2.1);
+
+    % Nhãn kích thước x ở 4 góc[cite: 212]
+    \node[above, font=\small] at (0.45, 3.0) {$x$};
+    \node[above, font=\small] at (4.05, 3.0) {$x$};
+    \node[below, font=\small] at (0.45, 0) {$x$};
+    \node[below, font=\small] at (4.05, 0) {$x$};
+
+    \node[left, font=\small] at (0, 2.55) {$x$};
+    \node[left, font=\small] at (0, 0.45) {$x$};
+    \node[right, font=\small] at (4.5, 2.55) {$x$};
+    \node[right, font=\small] at (4.5, 0.45) {$x$};
+
+    % Mũi tên kích thước tổng 10cm và 80cm[cite: 212]
+    \draw[<->, line width=0.5pt] (-0.8, 0) -- (-0.8, 3.0) node[midway, above, rotate=90, font=\small] {$10\text{cm}$};
+    \draw[<->, line width=0.5pt] (0, -0.7) -- (4.5, -0.7) node[midway, above, font=\small] {$80\text{cm}$};
+
+    % Nhãn hình a)[cite: 212]
+    \node[below, font=\small] at (2.25, -1.0) {a)};
+
+    % --- HÌNH b): HÌNH HỘP CHỮ NHẬT KHÔNG NẮP ---
+    \begin{scope}[shift={(6.5, -0.4)}]
+        % Các đỉnh mặt trước
+        \coordinate (A) at (0, 0);
+        \coordinate (B) at (2.5, 0);
+        \coordinate (C) at (2.5, 1.1);
+        \coordinate (D) at (0, 1.1);
+
+        % Các đỉnh mặt sau (tịnh tiến theo vectơ (0.7, 0.5))
+        \coordinate (A') at (0.7, 0.5);
+        \coordinate (B') at (3.2, 0.5);
+        \coordinate (C') at (3.2, 1.6);
+        \coordinate (D') at (0.7, 1.6);
+
+        % Nét khuất[cite: 212]
+        \draw[dashed, line width=0.6pt] (A) -- (A') -- (B');
+        \draw[dashed, line width=0.6pt] (A') -- (D');
+
+        % Nét thấy[cite: 212]
+        \draw[line width=0.6pt] (A) -- (B) -- (C) -- (D) -- cycle;
+        \draw[line width=0.6pt] (B) -- (B') -- (C') -- (C);
+        \draw[line width=0.6pt] (D) -- (D') -- (C');
+
+        % Nhãn hình b)[cite: 212]
+        \node[below, font=\small] at (1.6, -0.6) {b)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+}
+\end{document}
+
+% Phần I:
+% 1.A | 2.C | 3.B | 4.D | 5.D | 6.A | 7.D | 8.A | 9.D | 10.C | 11.B | 12.C
+% Phần II:
+% Câu 13: a) Đ  | b) S  | c) Đ  | d) S
+% Câu 14: a) Đ  | b) S  | c) Đ  | d) Đ
+% Câu 15: a) S  | b) S  | c) Đ  | d) Đ
+% Câu 16: a) S  | b) Đ  | c) Đ  | d) S
+% Phần III:
+% Câu 17: -192  | Câu 18: 11.3  | Câu 19: 32  | Câu 20: 2,2  | Câu 21: 180  | Câu 22: 2,4
+%

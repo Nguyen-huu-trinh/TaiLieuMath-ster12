@@ -1,0 +1,361 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+
+% ==========================================
+% BẮT ĐẦU NỘI DUNG TÀI LIỆU
+% ==========================================
+\begin{document}
+
+\titlebox{KTDK}{Đề kiểm tra định kì số 5}{Chương I. Hàm số}
+
+\textit{\textbf{Phần I: Thí sinh trả lời từ câu 1 đến câu 12, mỗi câu thí sinh chỉ chọn một phương án.}}
+
+\vspace{0.3cm}
+
+\questionLinesManual{0}{1}{Cho hàm số \( y = f(x) \) có \( f'(x) = (x + 1)^2(x - 1)^3(2 - x) \), \( \forall x \in \mathbb{R} \). Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?}{%
+\begin{tasks}(4)
+\task \( (1; 2) \).
+\task \( (-\infty; -1) \).
+\task \( (-1; 1) \).
+\task \( (2; +\infty) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{2}{Cho hàm số \( y = -\dfrac{1}{4}x^4 + \dfrac{1}{2}x^2 - 3 \). Khẳng định nào sau đây đúng?}{%
+\begin{tasks}(2)
+\task Hàm số đạt cực tiểu tại \( x = -3 \).
+\task Hàm số đạt cực tiểu tại \( x = 0 \).
+\task Hàm số đạt cực đại tại \( x = 0 \).
+\task Hàm số đạt cực tiểu tại \( x = -1 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{3}{Cho hàm số có bảng biến thiên như hình dưới đây
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=2.5]
+{$x$ / 1, $y'$ / 1}
+{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+\tkzTabLine{ , +, 0, -, d, -, 0, +, }
+
+\end{tikzpicture}
+\end{center}
+Khẳng định nào sau đây là đúng}{%
+\begin{tasks}(2)
+\task Hàm số nghịch biến trên khoảng \( (-\infty; -2) \).
+\task Hàm số nghịch biến trên khoảng \( (-2; 2) \).
+\task Hàm số đồng biến trên khoảng \( (-2; +\infty) \).
+\task Hàm số nghịch biến trên khoảng \( (-2; 0) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{4}{Cho hàm số \( y = f(x) \) xác định, liên tục trên đoạn \( [-2; 2] \) và có đồ thị là đường cong trong hình vẽ bên dưới. Gọi \( M \) và \( m \) lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên đoạn \( [-2; 2] \). Giá trị của \( M - m \) bằng
+\begin{center}
+\begin{tikzpicture}[>=stealth, xscale=0.95, yscale=0.65]
+    % 1. Hệ trục tọa độ Ox, Oy
+    \draw[->, line width=0.6pt] (-2.8, 0) -- (2.8, 0) node[below] {$x$};
+    \draw[->, line width=0.6pt] (0, -4.6) -- (0, 4.7) node[left] {$y$};
+    \node[above right=1pt] at (0, 0) {$O$};
+
+    % 2. Vẽ đồ thị chính xác của hàm số y = x^3 - 3x
+    % Tại x = ±2.1958 thì y = ±4, ta co nhẹ trục hoành của hàm hoặc dùng biến đổi để khớp đúng x = ±2 tại y = ±4
+    \draw[line width=0.7pt, samples=150, domain=-2:2] 
+        plot (\x, {(1.0979*\x)^3 - 3*(1.0979*\x)});
+
+    % 3. Các đường dóng nét đứt
+    \draw[dashed, line width=0.5pt] (-2, 0) -- (-2, -4) -- (0, -4);
+    \draw[dashed, line width=0.5pt] (-1, 0) -- (-1, 2) -- (0, 2);
+    \draw[dashed, line width=0.5pt] (1, 0) -- (1, -2) -- (0, -2);
+    \draw[dashed, line width=0.5pt] (2, 0) -- (2, 4) -- (0, 4);
+
+    % 4. Nhãn tọa độ trên trục hoành và trục tung
+    \node[above] at (-2, 0) {$-2$};
+    \node[below] at (-1, 0) {$-1$};
+    \node[above] at (1, 0) {$1$};
+    \node[below] at (2, 0) {$2$};
+
+    \node[right] at (0, -4) {$-4$};
+    \node[left] at (0, -2) {$-2$};
+    \node[right] at (0, 2) {$2$};
+    \node[left] at (0, 4) {$4$};
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task $0$.
+\task $8$.
+\task $4$.
+\task $2$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{5}{Đường tiệm cận đứng của đồ thị hàm số \( y = \dfrac{3x + 1}{x - 2} \) là đường thẳng}{%
+\begin{tasks}(4)
+\task \( x = -2 \).
+\task \( x = 2 \).
+\task \( y = 3 \).
+\task \( y = -\dfrac{1}{2} \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{6}{Đường cong bên là đồ thị của một trong bốn hàm số đã cho sau đây. Hỏi đó là hàm số nào?
+\begin{center}
+\begin{tikzpicture}[>=stealth, xscale=0.95, yscale=0.95]
+    % 1. Hệ trục tọa độ Ox, Oy
+    \draw[->, line width=0.6pt] (-2.5, 0) -- (2.8, 0) node[below] {$x$};
+    \draw[->, line width=0.6pt] (0, -1.2) -- (0, 5.0) node[left] {$y$};
+    \node[below left=1pt] at (0, 0) {$O$};
+
+    % 2. Đồ thị hàm số y = -x^3 + 3x + 2
+    \draw[line width=1.1pt, samples=150, domain=-2.05:2.05] 
+        plot (\x, {-\x^3 + 3*\x + 2});
+
+    % 3. Các đường dóng nét đứt
+    \draw[dashed, line width=0.5pt] (-2, 0) -- (-2, 4) -- (1, 4) -- (1, 0);
+
+    % 4. Nhãn tọa độ trên trục hoành và trục tung
+    \node[below] at (-2, 0) {$-2$};
+    \node[below] at (1, 0) {$1$};
+    \node[below right] at (2, 0) {$2$};
+    \node[below left] at (0, 4) {$4$};
+
+    % Điểm gốc O
+    \fill (0, 0) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(2)
+\task \( y = x^3 + 3x - 2 \).
+\task \( y = x^3 - 3x + 2 \).
+\task \( y = -x^3 + 3x + 2 \).
+\task \( y = -x^3 - 3x - 2 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{7}{Đường cong trong hình vẽ bên là đồ thị của một trong bốn hàm số sau. Hỏi đó là đồ thị của hàm số nào?
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.75]
+    \clip (-2.5,-2.5) rectangle (4,3.7);
+    \draw[->] (-2.5,0) -- (3.8,0) node[below] {\small $x$};
+    \draw[->] (0,-2.5) -- (0,3.5) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    
+    \draw[dashed] (1,-2.5) -- (1,3.5);
+    \draw[dashed] (-2.5,1) -- (3.8,1);
+    
+    % Đồ thị y = (x - 2)/(x - 1)
+    \draw[thick, samples=100, domain=-2.5:0.7] plot (\x, {(\x - 2)/(\x - 1)});
+    \draw[thick, samples=100, domain=1.2:3.8] plot (\x, {(\x - 2)/(\x - 1)});
+    
+    \node[below left] at (1,0) {\small $1$};
+    \node[below] at (2,0) {\small $2$};
+    \node[left] at (0,1) {\small $1$};
+    \node[left] at (0,2) {\small $2$};
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task \( y = \dfrac{x - 2}{x + 1} \).
+\task \( y = \dfrac{x + 2}{x - 2} \).
+\task \( y = \dfrac{x - 2}{x - 1} \).
+\task \( y = \dfrac{x + 2}{x - 1} \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{8}{Cho hàm số \( y = f(x) \) có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=3]
+{$x$ / 1, $y'$ / 1, $y$ / 2.2}
+{$-\infty$, $0$, $3$, $+\infty$}
+\tkzTabLine{ , +, 0, -, 0, + }
+\tkzTabVar{-/$-\infty$, +/$2$, -/$-4$, +/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Giá trị cực tiểu của hàm số đã cho bằng}{%
+\begin{tasks}(4)
+\task $2$.
+\task $3$.
+\task $-4$.
+\task $0$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{9}{Cho hàm số \( y = f(x) \) xác định trên \( \mathbb{R} \setminus \{\pm 1\} \) liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình vẽ.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=2.5]
+{$x$ / 1, $y'$ / 1, $y$ / 2.2}
+{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+\tkzTabLine{ , -, d, -, 0, +, d, + }
+\tkzTabVar{+/$-2$, -D+/$-\infty$/$+\infty$, -/$1$, +D-/$+\infty$/$-\infty$, +/$-2$}
+\end{tikzpicture}
+\end{center}
+Số đường tiệm cận của đồ thị hàm số là}{%
+\begin{tasks}(4)
+\task $1$.
+\task $2$.
+\task $3$.
+\task $4$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{10}{Giá trị lớn nhất của hàm số \( y = \dfrac{x^2 - 3x + 3}{x - 1} \) trên đoạn \( \left[-2; \dfrac{1}{2}\right] \) bằng}{%
+\begin{tasks}(4)
+\task $4$.
+\task $-3$.
+\task $-\dfrac{7}{2}$.
+\task $-\dfrac{13}{3}$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{11}{Đồ thị của hàm số \( y = -x^3 + 3x^2 + 5 \) có hai điểm cực trị \( A \) và \( B \). Tính diện tích \( S \) của tam giác \( OAB \) với \( O \) là gốc tọa độ.}{%
+\begin{tasks}(4)
+\task \( S = 9 \).
+\task \( S = \dfrac{10}{3} \).
+\task \( S = 5 \).
+\task \( S = 10 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{12}{Đường tiệm cận xiên của đồ thị hàm số \( y = \dfrac{2x^2 - 3x}{x + 5} \) đi qua điểm nào sau đây?}{%
+\begin{tasks}(4)
+\task \( (5; 3) \).
+\task \( (-4; -5) \).
+\task \( (6; -1) \).
+\task \( (2; -10) \).
+\end{tasks}
+}
+
+\textit{\textbf{Phần II: Thí sinh trả lời từ câu 13 đến câu 16; trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}}
+
+\vspace{0.3cm}
+
+\questionTrueFalse{0}{13}{Cho hàm số \( f(x) = 2\cos x + x \).}{
+    \textbf{a)} & \( f(0) = 2 \); \( f\left(\dfrac{\pi}{2}\right) = \dfrac{\pi}{2} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Đạo hàm của hàm số đã cho là \( f'(x) = 2\sin x + 1 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Nghiệm của phương trình \( f'(x) = 0 \) trên đoạn \( \left[0; \dfrac{\pi}{2}\right] \) là \( \dfrac{\pi}{6} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Giá trị lớn nhất của \( f(x) \) trên đoạn \( \left[0; \dfrac{\pi}{2}\right] \) là \( \sqrt{3} + \dfrac{\pi}{6} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+% --- CÂU 4 ---
+\questionTrueFalse{0}{14}{Một nhà máy sản xuất một loại sản phẩm độc quyền ước tính hàm lợi nhuận khi sản xuất ra $x$ (sản phẩm) là $f(x) = -\dfrac{1}{3}x^3 + 14x^2 + 60x - 54$ (triệu đồng).}{
+    \textbf{a)} & Lợi nhuận khi sản xuất ra $1$ sản phẩm là $243$ triệu đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Lợi nhuận thu được khi sản xuất $48$ sản phẩm là $1782$ triệu đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Khi sản xuất từ $20$ đến $40$ sản phẩm thì lợi nhuận luôn tăng dần.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Lợi nhuận tối đa nhà máy nhận được trong mô hình sản xuất như trên là $5346$ triệu đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{15}{Một cơ sở sản xuất khăn mặt đang bán với giá $30\,000$ đồng một chiếc và trung bình mỗi tháng bán được $3000$ chiếc. Cơ sở đang có kế hoạch tăng giá bán để có lợi nhuận tốt hơn. Sau khi tham khảo thị trường, người quản lý thấy rằng nếu từ mức giá $30\,000$ đồng mà cứ tăng giá thêm $1000$ đồng mỗi chiếc thì mỗi tháng sẽ bán ít hơn $100$ chiếc. Biết vốn sản xuất một chiếc khăn không thay đổi là $18\,000$ đồng. Khi đó:}{
+    \textbf{a)} & Nếu cơ sở bán mỗi chiếc khăn giá $32\,000$ đồng thì trung bình mỗi tháng bán được $3200$ chiếc.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Sau khi cơ sở tăng giá mỗi chiếc khăn lên $x$ (nghìn đồng) thì số khăn bán ra trong một tháng là $3000 - 100x$ chiếc.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Sau khi cơ sở tăng giá mỗi chiếc khăn lên $x$ (nghìn đồng) thì tổng số lợi nhuận một tháng của cơ sở được tính theo công thức $f(x) = -100x^2 + 1800x + 36000$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & Để đạt lợi nhuận lớn nhất thì số khăn bán ra giảm $800$ chiếc.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{16}{Người ta muốn xây một bể bơi có dạng hình hộp chữ nhật, thể tích $1800\text{ m}^3$ và chiều sâu $2\text{ m}$ (hình bên). Biết rằng chi phí xây mỗi đơn vị diện tích của đáy bể gấp hai lần so với thành bể. Gọi \( x\text{ (m)} \) và \( y\text{ (m)} \) là hai kích thước của mặt đáy.
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.8]
+    \draw[thick] (0,0) -- (3.5,0) -- (4.5,0.8) -- (4.5,2.0) -- (1.0,2.0) -- (0,1.2) -- cycle;
+    \draw[thick] (0,1.2) -- (3.5,1.2) -- (4.5,2.0);
+    \draw[thick] (3.5,0) -- (3.5,1.2);
+    \draw[dashed] (1.0,2.0) -- (1.0,0.8) -- (0,0);
+    \draw[dashed] (1.0,0.8) -- (4.5,0.8);
+    \node[below] at (1.75,0) {\small $x$};
+    \node[below right] at (4.0,0.4) {\small $y$};
+    \node[right] at (4.5,1.4) {\small $2$};
+\end{tikzpicture}
+\end{center}
+}{
+    \textbf{a)} & Thể tích bể bơi được tính theo công thức \( V = 2x^2y \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Mối liên hệ giữa \( x \) và \( y \) là \( y = \dfrac{900}{x} \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Tổng diện tích mặt bên của bể tính theo \( x, y \) là \( S = 4(x + y) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Để tổng chi phí xây dựng (bao gồm mặt đáy và mặt bên) nhỏ nhất thì cần chọn chiều dài là $40\text{ m}$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\textit{\textbf{Phần III: Thí sinh trả lời từ câu 17 đến câu 22.}}
+
+\vspace{0.3cm}
+
+\questionShortAnswer{0}{17}{Một chất điểm chuyển động theo phương trình $s(t) = -t^3 + 6t^2 + t + 3$, trong đó $t$ tính bằng giây kể từ lúc chất điểm bắt đầu chuyển động và $s$ tính bằng mét. Tính quãng đường chất điểm đi được kể từ lúc bắt đầu chuyển động đến khi chất điểm có vận tốc tức thời lớn nhất.}
+
+\questionShortAnswer{0}{18}{Có hai xã $A, B$ cùng ở một bên bờ sông, khoảng cách từ hai xã đó đến bờ sông lần lượt là $AA' = 500\text{ m}$, $BB' = 600\text{ m}$ và người ta đo được $A'B' = 2\,200\text{ m}$ (Hình vẽ). Các kĩ sư muốn xây một trạm cung cấp nước sạch nằm bên bờ sông cho dân hai xã. Để tiết kiệm chi phí, các kĩ sư cần phải chọn vị trí $M$ của trạm cung cấp nước sạch đó trên đoạn $A'B'$ sao cho tổng khoảng cách từ hai xã đến vị trí $M$ là nhỏ nhất. Hãy tìm giá trị nhỏ nhất của tổng khoảng cách đó.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, >=stealth]
+    % Phần nước sông màu xanh nhạt
+    \fill[cyan!65] (-1.2, -0.7) rectangle (6.7, 0);
+
+    % Định nghĩa tọa độ các điểm
+    \coordinate (A') at (0, 0);
+    \coordinate (B') at (5.5, 0);
+    \coordinate (M) at (1.6, 0);
+    \coordinate (A) at (0, 1.8);
+    \coordinate (B) at (5.5, 2.2);
+
+    % Các đoạn thẳng chính
+    \draw[line width=0.65pt] (A) -- (A');
+    \draw[line width=0.65pt] (B) -- (B');
+    \draw[line width=0.65pt] (A) -- (M) -- (B);
+
+    % Mũi tên nét đứt chỉ khoảng cách A'B' = 2200(m)
+    \draw[<->, dashed, line width=0.55pt] (0, 0.6) -- (5.5, 0.6) node[midway, above, font=\small] {$2\,200\text{ (m)}$};
+
+    % Nhãn kích thước dọc
+    \node[left, font=\small] at (0, 0.9) {$500\text{ (m)}$};
+    \node[right, font=\small] at (5.5, 1.1) {$600\text{ (m)}$};
+
+    % Nhãn các điểm và chấm tròn
+    \node[above, font=\small] at (A) {$A$};
+    \node[above, font=\small] at (B) {$B$};
+    \node[below, font=\small] at (A') {$A'$};
+    \node[below, font=\small] at (M) {$M$};
+    \node[below, font=\small] at (B') {$B'$};
+
+    \foreach \pt in {A, B, A', M, B'} {
+        \fill (\pt) circle (1.4pt);
+    }
+\end{tikzpicture}
+\end{center}}
+
+\questionShortAnswer{0}{19}{Một ông nông dân \( A \) có $2400\text{ m}$ lưới B-40. Ông \( A \) muốn rào lại mảnh đất hình chữ nhật tiếp giáp với một con sông, ông không cần rào cho phía giáp bờ sông. Ông \( A \) có thể rào được mảnh đất với diện tích lớn nhất là \( a \) triệu \( \text{m}^2 \). Giá trị của \( a \) (làm tròn kết quả đến hàng phần trăm) bằng bao nhiêu?}
+
+\questionShortAnswer{0}{20}{Một chất điểm chuyển động theo phương trình \( s(t) = -\dfrac{1}{3}t^3 + 18t^2 - 35t + 10 \), trong đó \( t \) tính bằng giây, \( s \) tính bằng mét. Trong $40$ giây đầu tiên, chất điểm đó có vận tốc tức thời giảm trong khoảng thời gian \( (a; b) \). Tính giá trị biểu thức \( P = a + 9b \).}
+
+\questionShortAnswer{0}{21}{Số lượng sản phẩm của công ty bán được trong \( x \) tháng được tính bởi công thức \( S(x) = 300\left(2 + \dfrac{4}{x + 2}\right) \) với \( x \ge 1 \). Xem \( y = S(x) \) là một hàm số xác định trên \( [1; +\infty) \). Khi đó tiệm cận ngang của đồ thị hàm số có dạng \( y = m \), \( m \in \mathbb{R} \). Giá trị của \( m \) là?}
+
+\questionShortAnswer{0}{22}{Một nhà xưởng chế tạo linh kiện điện tử nhận được đơn đặt hàng sản xuất $31\,250$ bo mạch chủ. Nhà xưởng có một số máy phay, mỗi máy có khả năng sản xuất $10$ bo mạch trong một giờ. Chi phí thiết lập mỗi máy để hoạt động là $3$ triệu đồng. Sau khi thiết lập, quá trình sản xuất sẽ diễn ra tự động và chỉ cần có người giám sát. Chi phí trả cho người giám sát là $600$ nghìn đồng mỗi giờ. Nhà xưởng cần sử dụng bao nhiêu máy phay để chi phí hoạt động đạt mức thấp nhất?}
+
+\end{document}
+
+% Phần I:
+% 1.A | 2.C | 3.D | 4.B | 5.B | 6.B | 7.C | 8.C | 9.C | 10.D | 11.C | 12.B
+% Phần II:
+% Câu 13: a) Đ  | b) S  | c) Đ  | d) Đ
+% Câu 14: a) Đ  | b) S  | c) S  | d) Đ
+% Câu 15: a) S  | b) Đ  | c) Đ  | d) S
+% Câu 16: a) S  | b) Đ  | c) Đ  | d) S
+% Phần III:
+% Câu 17: 8  | Câu 18: 2460  | Câu 19: 0,72 (7,2 nếu tính theo trăm nghìn m2)  | Câu 20: 378  | Câu 21: 600  | Câu 22: 25

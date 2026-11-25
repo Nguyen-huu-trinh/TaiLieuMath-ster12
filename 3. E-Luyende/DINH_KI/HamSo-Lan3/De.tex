@@ -1,0 +1,337 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+
+% ==========================================
+% BẮT ĐẦU NỘI DUNG TÀI LIỆU
+% ==========================================
+\begin{document}
+
+\titlebox{KTDK}{Kiểm tra định kỳ lần 3}{Chương I. Hàm số}
+
+\textit{\textbf{Phần I: Thí sinh trả lời từ câu 1 đến câu 12, mỗi câu thí sinh chỉ chọn một phương án.}}
+
+\vspace{0.3cm}
+
+\questionLinesManual{0}{1}{Cho hàm số \( y = -x^3 + 3x^2 - 3x + 2 \). Khẳng định nào sau đây đúng?}{%
+\begin{tasks}(1)
+\task Hàm số đồng biến trên \( \mathbb{R} \).
+\task Hàm số nghịch biến trên \( \mathbb{R} \).
+\task Hàm số đồng biến trên khoảng \( (-\infty; 1) \) và nghịch biến trên khoảng \( (1; +\infty) \).
+\task Hàm số nghịch biến trên khoảng \( (-\infty; 1) \) và đồng biến trên khoảng \( (1; +\infty) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{2}{Cho hàm số \( y = f(x) \) có đồ thị như hình bên. Hàm số đã cho đồng biến trên khoảng nào trong các khoảng dưới đây?
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.8]
+    \draw[->] (-2.8,0) -- (3,0) node[below] {\small $x$};
+    \draw[->] (0,-3.8) -- (0,2.2) node[right] {\small $y$};
+    \node[below right] at (0,0) {\small $O$};
+    
+    % Đồ thị y = x^3 - 3x - 1
+    \draw[thick, samples=100, domain=-2.1:2.15] plot (\x, {\x*\x*\x - 3*\x - 1});
+    
+    % Đường dóng và nhãn
+    \draw[dashed] (-2,0) -- (-2,-3) -- (1,-3) -- (1,0);
+    \draw[dashed] (-1,0) -- (-1,1) -- (2,1) -- (2,0);
+    
+    \node[above] at (-2,0) {\small $-2$};
+    \node[below] at (-1,0) {\small $-1$};
+    \node[above] at (1,0) {\small $1$};
+    \node[below] at (2,0) {\small $2$};
+    \node[above left] at (0,1) {\small $1$};
+    \node[above left] at (0,-3) {\small $-3$};
+    
+    \fill (-2,0) circle (1.5pt) (-1,0) circle (1.5pt) (1,0) circle (1.5pt) (2,0) circle (1.5pt) (0,1) circle (1.5pt) (0,-3) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task \( (0; 2) \).
+\task \( (1; +\infty) \).
+\task \( (-\infty; 1) \).
+\task \( (-2; 1) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{3}{Đồ thị hàm số \( y = \dfrac{3x - 1}{x + 2} \) có đường tiệm cận đứng là:}{%
+\begin{tasks}(4)
+\task \( x = -2 \).
+\task \( y = -2 \).
+\task \( y = 3 \).
+\task \( x = 3 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{4}{Hàm số nào sau đây không có điểm cực trị?}{%
+\begin{tasks}(4)
+\task \( y = x^2 \).
+\task \( y = x^3 \).
+\task \( y = x^4 \).
+\task \( y = -x^2 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{5}{Cho hàm số \( y = f(x) \) có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=3]
+{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.2}
+{$-\infty$, $-7$, $-4$, $+\infty$}
+\tkzTabLine{ , +, 0, -, 0, + }
+\tkzTabVar{-/$-\infty$, +/$-3$, -/$-6$, +/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Điểm cực đại của hàm số đã cho là}{%
+\begin{tasks}(4)
+\task \( x = -7 \).
+\task \( x = -4 \).
+\task \( x = -3 \).
+\task \( x = -6 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{6}{Giá trị lớn nhất của hàm số \( y = f(x) = x^4 - 2x^2 + 15 \) trên đoạn \( [-3; 2] \) là}{%
+\begin{tasks}(4)
+\task $54$.
+\task $78$.
+\task $48$.
+\task $6$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{7}{Cho hàm số \( y = f(x) \) xác định và liên tục trên \( \mathbb{R} \) có đồ thị bên dưới. Gọi \( M \) và \( m \) lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên đoạn \( [1; 3] \). Giá trị của \( M + m \) bằng
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.75]
+    \clip (-2,-5) rectangle (4,1.7);
+    \draw[->] (-2,0) -- (3.8,0) node[below] {\small $x$};
+    \draw[->] (0,-4.8) -- (0,1.5) node[right] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    
+    % Đồ thị y = -x^3 + 3x^2 - 4
+    \draw[thick, samples=100, domain=-1.5:3.1] plot (\x, {-\x*\x*\x + 3*\x*\x - 4});
+    
+    \draw[dashed] (1,0) -- (1,-2) -- (0,-2);
+    \draw[dashed] (3,0) -- (3,-4) -- (0,-4);
+    
+    \node[below] at (-1,0) {\small $-1$};
+    \node[above] at (1,0) {\small $1$};
+    \node[above] at (2,0) {\small $2$};
+    \node[above] at (3,0) {\small $3$};
+    \node[left] at (0,-2) {\small $-2$};
+    \node[left] at (0,-4) {\small $-4$};
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task $4$.
+\task $-6$.
+\task $-2$.
+\task $-4$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{8}{Cho hàm số \( y = f(x) \) có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5, espcl=3]
+{$x$ / 1, $y'$ / 1, $y$ / 2.2}
+{$-\infty$, $0$, $3$, $+\infty$}
+\tkzTabLine{ , -, d, -, 0, + }
+\tkzTabVar{+/$1$, -D+/$-\infty$/$2$, -/$-3$, +/$3$}
+\end{tikzpicture}
+\end{center}
+Hỏi đồ thị của hàm số đã cho có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?}{%
+\begin{tasks}(4)
+\task $4$.
+\task $1$.
+\task $2$.
+\task $3$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{9}{Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x(x - 1)^3(x + 2)^4 \). Số điểm cực trị của hàm số đã cho là}{%
+\begin{tasks}(4)
+\task $0$.
+\task $1$.
+\task $2$.
+\task $3$.
+\end{tasks}
+}
+
+\questionLinesManual{0}{10}{Cho hàm số \( y = f(x) \) liên tục và nghịch biến trên \( [1; 3] \). Khẳng định nào sau đây đúng?}{%
+\begin{tasks}(1)
+\task Giá trị lớn nhất của hàm số \( y = f(x) \) trên \( [1; 3] \) là \( f(3) \).
+\task Giá trị nhỏ nhất của hàm số \( y = f(x) \) trên \( [1; 3] \) là \( f(2) \).
+\task Giá trị lớn nhất của hàm số \( y = f(x) \) trên \( [1; 3] \) là \( f(1) \).
+\task Giá trị nhỏ nhất của hàm số \( y = f(x) \) trên \( [1; 3] \) là \( f(1) \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{11}{Hàm số nào dưới đây nghịch biến trên \( \mathbb{R} \)?}{%
+\begin{tasks}(4)
+\task \( y = x^2 \).
+\task \( y = \dfrac{2x + 1}{x - 1} \).
+\task \( y = -x^3 - 2x \).
+\task \( y = x^3 \).
+\end{tasks}
+}
+
+\questionLinesManual{0}{12}{Cho hàm số \( y = ax^3 + bx^2 + cx + d \) (\( a, b, c, d \in \mathbb{R} \)) có đồ thị như hình vẽ bên. Số điểm cực trị của hàm số đã cho là
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=1]
+    \draw[->] (-1.8,0) -- (2.2,0) node[below] {\small $x$};
+    \draw[->] (0,-1) -- (0,2.2) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    \fill (0,0) circle (1.5pt);
+    \draw[thick, samples=100, domain=-1.2:1.6] plot (\x, {1.2*\x*\x*\x - 0.6*\x*\x - 1.2*\x + 0.6});
+\end{tikzpicture}
+\end{center}
+}{%
+\begin{tasks}(4)
+\task $2$.
+\task $3$.
+\task $0$.
+\task $1$.
+\end{tasks}
+}
+
+\textit{\textbf{Phần II: Thí sinh trả lời từ câu 13 đến câu 16; trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}}
+
+\vspace{0.3cm}
+
+
+\questionTrueFalse{0}{13}{Một người chèo thuyền từ điểm $A$ trên bờ một con sông thẳng, rộng $3\text{ km}$ và muốn đến điểm $B$, cách bờ đối diện $8\text{ km}$ về phía hạ lưu, càng nhanh càng tốt (Hình bên dưới). Người ấy có thể chèo thuyền qua sông đến điểm $C$ rồi chạy bộ đến $B$, hoặc anh ta có thể chèo thẳng đến $B$, hoặc có thể chèo thuyền đến điểm $D$ nào đó giữa $C$ và $B$ rồi chạy bộ đến $B$. Biết rằng tốc độ chèo thuyền của người này là $6\text{ km/h}$ và tốc độ chạy bộ là $8\text{ km/h}$. Biết tốc độ dòng nước là không đáng kể so với tốc độ chèo thuyền của người đàn ông. Gọi $x\text{ (km)}$ là độ dài quãng đường $CD$. Khi đó:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65, >=stealth]
+    % Các nét đứt biểu thị mặt nước sông
+    \foreach \y in {-0.4, -0.15, ..., 6.6} {
+        \draw[cyan!75, dashed, line width=0.5pt] (0, \y) -- (3, \y);
+    }
+
+    % Các điểm mốc A, C, D, B
+    \coordinate (A) at (0, 6);
+    \coordinate (C) at (3, 6);
+    \coordinate (D) at (3, 2.5);
+    \coordinate (B) at (3, 0);
+
+    % Các mũi tên đường đi
+    \draw[->, thick] (A) -- (C);
+    \draw[->, thick] (A) -- (D);
+    \draw[->, thick] (A) -- (B);
+
+    % Ký hiệu kích thước
+    \draw[<->, line width=0.5pt] (0, 6.3) -- (3, 6.3) node[midway, above, font=\small] {$3\text{ km}$};
+    \draw[<->, line width=0.5pt] (3.8, 0) -- (3.8, 6) node[midway, right, rotate=90, anchor=north, font=\small] {$8\text{ km}$};
+
+    % Nhãn điểm
+    \node[left, font=\small] at (A) {$A$};
+    \node[right, font=\small] at (C) {$C$};
+    \node[right, font=\small] at (D) {$D$};
+    \node[right, font=\small] at (B) {$B$};
+\end{tikzpicture}
+\end{center}
+}{
+    \textbf{a)} & $8 - x\text{ (km)}$ là độ dài quãng đường $BD$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Thời gian chèo thuyền trên quãng đường $AD$ là $\dfrac{\sqrt{x^2 + 9}}{3}\text{ (giờ)}$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Tổng thời gian di chuyển từ $A$ đến $B$ là $\dfrac{\sqrt{x^2 + 9}}{3} + \dfrac{8 - x}{8}$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & $1$ giờ $30$ phút là khoảng thời gian ngắn nhất người này có thể đi từ $A$ đến $B$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{14}{Cho hàm số \( y = f(x) \) liên tục trên \( \mathbb{R} \) và có đồ thị của đạo hàm \( y = f'(x) \) trên \( \mathbb{R} \) là một parabol đi qua \( O \) và cắt trục hoành tại \( A(1; 0) \) như hình vẽ.
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=1.1]
+    \draw[->] (-1.2,0) -- (2.2,0) node[below] {\small $x$};
+    \draw[->] (0,-1.0) -- (0,2.2) node[left] {\small $y$};
+    \node[below left] at (0,0) {\small $O$};
+    \node[below right] at (1,0) {\small $1$};
+    \draw[thick, samples=100, domain=-0.65:1.65] plot (\x, {2*\x*(\x - 1)}) node[right] {\small $y = f'(x)$};
+\end{tikzpicture}
+\end{center}
+}{
+    \textbf{a)} & \( f'(x) = 0 \) khi \( x = 0 \) hoặc \( x = 1 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Hàm số \( y = f(x) \) nghịch biến trên \( (0; 1) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Hàm số \( y = f(x) \) có $2$ điểm cực trị.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & \( f\left(\dfrac{1}{2}\right) > f(1) \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{15}{Nhà máy $A$ chuyên sản xuất một loại sản phẩm cung cấp cho nhà máy $B$. Hai nhà máy thoả thuận rằng, hằng tháng $A$ cung cấp cho $B$ số lượng sản phẩm theo đơn đặt hàng của $B$ (tối đa $100$ tấn sản phẩm). Nếu số lượng đặt hàng là $x$ tấn sản phẩm thì giá bán cho mỗi tấn sản phẩm là $P(x) = 45 - 0{,}001x^2$ (triệu đồng). Chi phí để $A$ sản xuất $x$ tấn sản phẩm trong một tháng là $C(x) = 100 + 30x$ (triệu đồng) (gồm $100$ triệu đồng chi phí cố định và $30$ triệu đồng cho mỗi tấn sản phẩm).}{
+    \textbf{a)} & Chi phí để $A$ sản xuất $10$ tấn sản phẩm trong một tháng là $400$ triệu đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{b)} & Số tiền $A$ thu được khi bán $10$ tấn sản phẩm cho $B$ là $600$ triệu đồng.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{c)} & Lợi nhuận mà $A$ thu được khi bán $x$ tấn sản phẩm ($0 \le x \le 100$) cho $B$ là $-0{,}001x^3 + 15x - 100$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    
+    \textbf{d)} & $A$ bán cho $B$ khoảng $70{,}7$ tấn sản phẩm mỗi tháng thì thu được lợi nhuận lớn nhất.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\questionTrueFalse{0}{16}{Trong $9$ giây đầu tiên, một chất điểm chuyển động theo phương trình \( s(t) = -t^3 + 9t^2 + 21t + 1 \), trong đó \( t \) tính bằng giây và \( s \) tính bằng mét.}{
+    \textbf{a)} & Vận tốc tức thời của chuyển động tại thời điểm \( t \) (giây) là \( v(t) = -3t^2 + 18t + 21 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{b)} & Đạo hàm của hàm số \( v(t) \) là \( v'(t) = -6t^2 + 18 \).
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{c)} & Phương trình \( v'(t) = 0 \) vô nghiệm.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \textbf{d)} & Trong khoảng thời gian $9$ giây đầu tiên, vận tốc của vật đạt giá trị lớn nhất bằng $48\text{ m/s}$.
+    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+}
+
+\textit{\textbf{Phần III: Thí sinh trả lời từ câu 17 đến câu 22.}}
+
+\vspace{0.3cm}
+
+\questionShortAnswer{0}{17}{Người quản lí của một khu chung cư có $100$ căn hộ cho thuê nhận thấy rằng tất cả các căn hộ sẽ có người thuê nếu giá thuê một căn hộ là $6$ triệu đồng một tháng. Một cuộc khảo sát thị trường cho thấy, trung bình cứ mỗi lần tăng giá thuê căn hộ thêm $100$ nghìn đồng/tháng thì chung cư sẽ có thêm một căn hộ bị bỏ trống. Người quản lí nên đặt giá thuê mỗi căn hộ là bao nhiêu (triệu đồng) để doanh thu một tháng là lớn nhất?}
+
+\questionShortAnswer{0}{18}{Người ta bơm xăng vào bình xăng của một xe ô tô. Biết rằng thể tích \( V \) (lít) của lượng xăng trong bình xăng tính theo thời gian \( t \) (phút) được cho bởi công thức \( V(t) = 300(t^2 - t^3) + 4 \) với \( 0 \le t \le 0,5 \). Khi xăng chảy vào bình xăng gọi \( V'(t) \) là tốc độ tăng thể tích tại thời điểm \( t \) với \( 0 \le t \le 0,5 \). Ở thời điểm \( t = \dfrac{1}{a} \) (phút) có tốc độ tăng thể tích là lớn nhất. Tìm giá trị của \( a \).}
+
+\questionShortAnswer{0}{19}{Người ta thống kê được chi phí sửa chữa, vận hành máy móc trong một năm của một xưởng sản xuất được tính bởi công thức \( f(x) = \dfrac{1350x - 1500}{30x + 5} \) (triệu đồng). Biết \( x \) là số năm kể từ lúc máy móc vận hành lần đầu tiên, số năm càng nhiều thì chi phí càng cao. Khi số năm \( x \) đủ lớn thì chi phí vận hành máy móc trong một năm gần bằng bao nhiêu triệu đồng?}
+
+\questionShortAnswer{0}{20}{Một bể chứa $2\text{ m}^3$ nước tinh khiết. Người ta bơm vào bể đó nước muối có nồng độ không đổi với tốc độ $20\text{ lít/phút}$. Biết rằng nồng độ muối trong bể sau $t$ phút (được tính bằng tỉ số của khối lượng muối trong bể và thể tích nước trong bể, đơn vị: $\text{gam/lít}$) là một hàm số $f(t)$. Biết rằng tiệm cận ngang của đồ thị hàm số $f(t)$ là $y = 10$. Nồng độ muối ($\text{gam/lít}$) trong bể sau khi bơm được $1$ giờ là bao nhiêu?}
+
+\questionShortAnswer{0}{21}{Nhà máy \( A \) chuyên sản xuất một loại sản phẩm cho nhà máy \( B \). Hai nhà máy thỏa thuận rằng, hằng tháng \( A \) cung cấp cho \( B \) số lượng sản phẩm theo đơn đặt hàng của \( B \) (tối đa $100$ tấn sản phẩm). Nếu số lượng đặt hàng là \( x \) tấn sản phẩm thì giá bán cho mỗi tấn sản phẩm là \( P(x) = 90 - 0,01x^2 \) (triệu đồng). Chi phí để \( A \) sản xuất \( x \) tấn sản phẩm trong một tháng là \( C(x) = \dfrac{1}{2}(200 + 27x) \) (triệu đồng), thuế giá trị gia tăng mà nhà máy \( A \) phải đóng cho nhà nước là $10\%$ tổng doanh thu mỗi tháng. Nhà máy \( A \) bán cho \( B \) bao nhiêu tấn sản phẩm để lợi nhuận thu được là lớn nhất (sau khi đã trừ thuế giá trị gia tăng)?}
+
+\questionShortAnswer{0}{22}{Một người nông dân đang đứng ở góc \( A \) của một cánh đồng hình chữ nhật \( ABCD \) có chiều rộng \( AD = 2\text{ km} \) và chiều dài \( AB = 6\text{ km} \). Người đó muốn đi đến góc đối diện \( C \). Người nông dân có thể đi bộ trên cánh đồng cỏ với tốc độ \( 4\text{ km/h} \) và đi bộ dọc theo cạnh \( CD \) với tốc độ \( 8\text{ km/h} \). Để đến \( C \) nhanh nhất, người đó nên đi theo đường thẳng từ \( A \) đến một điểm \( E \) nào đó nằm trên cạnh \( CD \), sau đó đi bộ dọc theo đường từ \( E \) đến \( C \). Hỏi điểm \( E \) phải cách điểm \( D \) bao xa để tổng thời gian di chuyển là ngắn nhất? (Kết quả được làm tròn đến hàng phần trăm).
+\begin{center}
+\begin{tikzpicture}[>=latex, scale=0.9]
+    \fill[gray!35] (0,0) rectangle (6,2);
+    \draw[thick] (0,0) rectangle (6,2);
+    \draw[thick] (0,2) -- (1.8,0);
+    \node[left] at (0,2) {$A$};
+    \node[right] at (6,2) {$B$};
+    \node[right] at (6,0) {$C$};
+    \node[left] at (0,0) {$D$};
+    \node[below] at (1.8,0) {$E$};
+    \node[below] at (0.9,0) {$x$};
+    \node[left] at (0,1) {$2\text{ km}$};
+    \node[above] at (3,2) {$6\text{ km}$};
+\end{tikzpicture}
+\end{center}
+}
+
+\end{document}
+
+% Phần I:
+% 1.B | 2.D | 3.A | 4.B | 5.A | 6.B | 7.B | 8.D | 9.C | 10.C | 11.C | 12.A
+% Phần II:
+% Câu 13: a) Đ  | b) S  | c) S  | d) S
+% Câu 14: a) Đ  | b) Đ  | c) Đ  | d) S
+% Câu 15: a) Đ  | b) S  | c) Đ  | d) Đ
+% Câu 16: a) Đ  | b) S  | c) S  | d) Đ
+% Phần III:
+% Câu 17: 8  | Câu 18: 3  | Câu 19: 45  | Câu 20: 3.75  | Câu 21: 50  | Câu 22: 1,18 
