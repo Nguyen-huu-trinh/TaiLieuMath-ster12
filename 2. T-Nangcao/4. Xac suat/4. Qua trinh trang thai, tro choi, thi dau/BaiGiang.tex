@@ -1,0 +1,215 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+
+% Kẻ kín phần còn lại của trang; mỗi câu bắt đầu ở trang mới.
+\renewcommand{\drawdashlinesfull}{%
+    \par\noindent
+    \begin{tikzpicture}[remember picture,overlay]
+        \path let \p1=(0,0), \p2=(current page.south) in
+            \pgfextra{%
+                \pgfmathsetmacro{\availableHeight}{\y1-\y2-2.0cm}%
+                \pgfmathtruncatemacro{\numLines}{max(0,int(\availableHeight/0.85cm))}%
+                \xdef\totalLines{\numLines}%
+            };
+        \ifnum\totalLines>0
+            \foreach \i in {1,...,\totalLines}{%
+                \draw[black!25,line width=0.4pt]
+                    (0,-{\i*0.85cm})--(\linewidth-4pt,-{\i*0.85cm});%
+            }
+        \fi
+    \end{tikzpicture}%
+    \par\vfill\newpage
+}
+
+\begin{document}
+\titlebox{Xác suất}{Quá trình trạng thái \\ Trò chơi và thi đấu}{Xác suất: Trạng thái, trò chơi và thi đấu}
+
+\begin{theorybox}
+\textbf{4.1. XÁC SUẤT QUA NHIỀU BƯỚC}
+
+\noindent\textbf{Hướng suy nghĩ}
+\par\noindent 1. Hiện tại có những tình huống nào? Sau một bước có thể chuyển đi đâu?
+\par\noindent 2. Muốn đến kết quả đề hỏi, có thể đi từ những tình huống nào? Tính từng đường rồi cộng.
+\par\noindent 3. Ít bước: vẽ cây. Nhiều bước: cộng các đường đến cùng tình huống, lấy kết quả bước trước để tính bước sau.
+\par\smallskip
+\noindent\textbf{Lưu ý:} đã kết thúc thì dừng nhánh; chỉ tính tiếp các nhánh còn đang diễn ra.
+\end{theorybox}
+
+\questionLinesManual{0}{1}{%
+Bạn Anh ăn sáng bằng xôi hoặc bún. Nếu hôm nay ăn xôi thì xác suất hôm sau ăn bún là $0{,}7$. Quy luật chuyển món không đổi theo ngày. Thứ ba Anh ăn xôi; xác suất thứ năm Anh ăn bún là $0{,}63$. Tính xác suất hôm sau ăn xôi khi hôm nay ăn bún.
+}{}
+\begin{center}
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+\node (r) at (0,0) {Xôi};
+\node (a) at (4,1.2) {Xôi};\node (b) at (4,-1.2) {Bún};
+\node (c) at (9,1.9) {Xôi};\node (d) at (9,.5) {Bún};
+\node (e) at (9,-.5) {Xôi};\node (f) at (9,-1.9) {Bún};
+\node[font=\bfseries\small] at (0,2.7) {Thứ ba};
+\node[font=\bfseries\small] at (4,2.7) {Thứ tư};
+\node[font=\bfseries\small] at (9,2.7) {Thứ năm};
+\draw[->,deepblue] (r)--node[above,sloped] {$0{,}3$}(a);
+\draw[->,deepblue] (r)--node[below,sloped] {$0{,}7$}(b);
+\draw[->] (a)--node[above,sloped] {$0{,}3$}(c);
+\draw[->,orange,thick] (a)--node[below,sloped] {$0{,}7$}(d);
+\draw[->] (b)--node[above,sloped] {$x$}(e);
+\draw[->,orange,thick] (b)--node[below,sloped] {$1-x$}(f);
+\end{tikzpicture}
+\end{center}
+\noindent\textit{Gợi ý:} thứ ba đến thứ năm có mấy lần chuyển món?
+\drawdashlinesfull
+
+\questionLinesManual{0}{2}{%
+Ông Hùng đi làm bằng xe máy hoặc xe buýt. Mỗi ngày, xác suất trễ giờ khi đi xe máy là $0{,}05$, khi đi xe buýt là $0{,}10$; các xác suất này không phụ thuộc vào những ngày trước khi đã biết phương tiện của ngày đó. Nếu hôm trước không trễ, ông giữ phương tiện; nếu trễ, ông đổi sang phương tiện còn lại. Ngày 1 tháng 6, xác suất ông đi xe máy là $0{,}6$; ông đi làm đủ 30 ngày.
+\par\noindent a) Tính xác suất ông đi xe máy ngày 3 tháng 6.
+\par\noindent b) Mở rộng: gọi $p$ là xác suất ông đi xe máy ngày 30 tháng 6. Tính $10^4p$, làm tròn đến hàng đơn vị.
+}{}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+Ngày&1&2&3&4&5&30\\\hline
+$P$(xe máy)&$0{,}6$&\rule{1.5cm}{0pt}&\rule{1.5cm}{0pt}&\rule{1.5cm}{0pt}&\rule{1.5cm}{0pt}&\rule{1.5cm}{0pt}\\\hline
+\end{tabular}
+\end{center}
+\noindent\textit{Gợi ý:} muốn đến ``xe máy'' ngày sau, hôm trước có thể đang đi phương tiện nào?
+\drawdashlinesfull
+
+\questionLinesManual{0}{3}{%
+Một kỳ thủ khởi đầu với 2 điểm. Sau mỗi ván, thắng được cộng 1 điểm, hòa giữ nguyên điểm, thua bị trừ 1 điểm. Trận đấu dừng ngay khi đạt 3 điểm (thắng chung cuộc) hoặc 0 điểm (thua chung cuộc). Các ván độc lập, xác suất thắng, hòa, thua lần lượt là $1/4$, $1/4$, $1/2$. Gọi $p$ là xác suất kỳ thủ thắng chung cuộc đúng ở ván thứ 6. Tính $4096p$.
+}{}
+\begin{center}
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+\node[draw,rounded corners] (z) at (0,0) {0: dừng};
+\node[draw=deepblue,circle] (a) at (3,0) {1};
+\node[draw=deepblue,circle] (b) at (6.8,0) {2};
+\node[draw,rounded corners] (t) at (10,0) {3: dừng};
+\draw[->] (a)--node[above] {$1/2$}(z);
+\draw[->] (b)--node[above] {$1/4$}(t);
+\draw[->,deepblue] (a) to[bend left=22] node[above] {$1/4$} (b);
+\draw[->,deepblue] (b) to[bend left=22] node[below] {$1/2$} (a);
+\draw[->] (a) edge[loop above] node[above] {$1/4$} (a);
+\draw[->] (b) edge[loop above] node[above] {$1/4$} (b);
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}\hline
+Sau ván&$P$(1 điểm, chưa dừng)&$P$(2 điểm, chưa dừng)\\\hline
+0&$0$&$1$\\\hline
+1&\rule{4.2cm}{0pt}&\rule{4.2cm}{0pt}\\\hline
+2&&\\\hline
+3&&\\\hline
+4&&\\\hline
+5&&\\\hline
+\end{tabular}
+\end{center}
+\noindent\textit{Gợi ý:} muốn thắng đúng ván 6, sau ván 5 phải còn đang chơi và có mấy điểm?
+
+\noindent\textbf{Cách lập bảng:} mỗi hàng là một số ván đã chơi; mỗi cột là số điểm còn đang chơi. Mỗi ô mới bằng tổng xác suất các đường đi vào ô đó từ hàng trước.
+\drawdashlinesfull
+
+\begin{theorybox}
+\textbf{4.2. THI ĐẤU VÀ GIẢI ĐẤU}
+
+\noindent\textbf{Hướng suy nghĩ}
+\par\noindent 1. Cần thêm bao nhiêu ván thắng, hoặc qua những vòng nào để vô địch?
+\par\noindent 2. Chia theo lúc trận đấu kết thúc hoặc đối thủ có thể gặp.
+\par\noindent 3. Tìm diễn biến hợp lệ, tính từng trường hợp rồi cộng.
+\par\smallskip
+\noindent\textbf{Thắng trước đủ số ván:} giữ ván cuối là ván thắng quyết định; chỉ xếp các ván trước.
+\par\noindent\textbf{Đấu loại trực tiếp:} xét ai có thể thắng ở nhánh kia để trở thành đối thủ của mình.
+\end{theorybox}
+\questionLinesManual{0}{4}{%
+An và Bình thi đấu bóng bàn, ai thắng trước 3 séc thì thắng chung cuộc. Các séc độc lập, không có hòa; xác suất An thắng mỗi séc là $0{,}4$.
+\par\noindent a) Tính xác suất An thắng chung cuộc, làm tròn đến hàng phần trăm.
+\par\noindent b) Ở một trận khác, A và B thi đấu đến khi một người thắng đủ 5 ván. Các ván độc lập; A thắng mỗi ván với xác suất $0{,}55$. Hiện A dẫn $4$--$2$. Tính xác suất A thắng chung cuộc, làm tròn đến hàng phần trăm.
+}{}
+\noindent\textit{Mở rộng:} nếu phải thắng trước 10 ván, hãy lập xác suất cho các tỉ số $10$--$0$, $10$--$1$, $10$--$2$, rồi tìm quy luật để cộng bằng chức năng $\Sigma$ của máy tính.
+\drawdashlinesfull
+
+\questionLinesManual{0}{5}{%
+Hai đội A và B, mỗi đội có 7 người xếp theo một thứ tự cố định. Hai người đầu tiên thi đấu; người thua bị loại, người thắng đấu tiếp với người kế tiếp của đội kia. Mỗi trận có đúng một người thắng. Cuộc thi dừng ngay khi một đội bị loại hết. Có bao nhiêu cách diễn ra cuộc thi? Hai cách được coi là khác nhau nếu dãy đội có người bị loại theo từng trận khác nhau.
+\par\noindent\textit{Gợi ý:} ghi A hoặc B là đội bị loại một người ở mỗi trận. Chia theo đội thắng chung cuộc, cố định trận cuối rồi xếp các trận trước đó.
+}{}
+\drawdashlinesfull
+
+\questionLinesManual{0}{6}{%
+Bốn tay vợt An, Bình, Công, Duy được chia ngẫu nhiên thành hai cặp bán kết; hai người thắng vào chung kết. An, Bình, Công ngang sức: khi hai người trong nhóm này gặp nhau, mỗi người thắng với xác suất $1/2$. Khi Duy gặp bất kỳ người nào trong ba người còn lại, Duy thắng với xác suất $0{,}7$. Kết quả mỗi trận chỉ phụ thuộc vào hai người thi đấu và độc lập với các trận trước. Tính xác suất Bình vô địch.
+}{}
+\drawdashlinesfull
+
+\begin{theorybox}
+\textbf{4.3. TRÒ CHƠI DỪNG VÀ QUY TRÌNH XỬ LÝ}
+
+\noindent\textbf{Bốn câu hỏi trước khi tính}
+\par\noindent 1. \textbf{Đang thế nào?} Cần ghi phòng đang đứng, sỏi và thẻ còn lại, đèn đang bật hay hàng còn trong kho?
+\par\noindent 2. \textbf{Bước sau ra sao?} Chia các khả năng, ghi xác suất và cập nhật tình hình sau mỗi khả năng.
+\par\noindent 3. \textbf{Khi nào dừng?} Đánh dấu thành công, thất bại; nhánh đã dừng không đi tiếp.
+\par\noindent 4. \textbf{Đề hỏi kết quả nào?} Gom các diễn biến thỏa yêu cầu; kiểm tra đủ và không tính trùng.
+\par\smallskip
+\noindent\textbf{Chọn cách tính sau khi phân tích:} cây khi ít nhánh; bảng khi nhiều đường đến cùng tình huống; phương trình khi có đường quay lại; đếm thứ tự khi mô tả được các dãy hợp lệ.
+\end{theorybox}
+\questionLinesManual{0}{7}{%
+Một người bắt đầu ở Phòng 1 trong sơ đồ dưới đây. Mỗi đoạn nối là một lối đi hai chiều. Tại mỗi phòng, người đó chọn đều ngẫu nhiên một trong các lối đang nối với phòng để đi tiếp, kể cả lối vừa đi vào. Trò chơi dừng ngay khi vào Kho báu hoặc Bẫy. Tính xác suất người đó tìm được Kho báu, làm tròn đến hàng phần trăm.
+}{}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},line width=.9pt]
+\node[draw=deepblue,rounded corners,minimum width=2cm,minimum height=.8cm] (a) at (0,1.6) {Phòng 1};
+\node[draw=deepblue,rounded corners,minimum width=2cm,minimum height=.8cm] (b) at (5,1.6) {Phòng 2};
+\node[draw=deepblue,rounded corners,minimum width=2cm,minimum height=.8cm] (c) at (0,-1.6) {Phòng 3};
+\node[draw=deepblue,rounded corners,minimum width=2cm,minimum height=.8cm] (d) at (5,-1.6) {Phòng 4};
+\node[draw,fill=green!8,rounded corners,minimum height=.8cm] (k) at (-3.1,1.6) {Kho báu};
+\node[draw,fill=red!8,rounded corners,minimum height=.8cm] (t) at (8.1,-1.6) {Bẫy};
+\draw (k)--(a)--(b)--(d)--(c)--(a);
+\draw (d)--(t);
+\end{tikzpicture}
+\end{center}
+\noindent\textit{Gợi ý:} gọi $x_i$ là xác suất tìm được Kho báu khi bắt đầu ở Phòng $i$. Chỉ xét một bước đi tiếp theo để liên hệ các $x_i$; đến Kho báu tính là $1$, đến Bẫy tính là $0$.
+\drawdashlinesfull
+
+\questionLinesManual{0}{8}{%
+Có 5 viên sỏi trên bàn. Hộp có 10 thẻ: 5 thẻ ghi số 1, 5 thẻ ghi số 2. Hải và Linh luân phiên bốc ngẫu nhiên một thẻ, không hoàn lại; Hải đi trước. Số trên thẻ là số sỏi người đó phải lấy. Lấy đúng viên sỏi cuối cùng thì thắng; bốc số lớn hơn số sỏi còn lại thì thua ngay. Xác suất Hải thắng là $a/b$ tối giản. Tính $a+b$.
+}{}
+\noindent\textit{Lưu ý:} ghi số sỏi, số thẻ từng loại còn lại và người đến lượt. Chia theo lượt kết thúc; Hải thắng khi tự lấy hết sỏi hoặc Linh bốc quá số sỏi. Chỉ giữ diễn biến chưa dừng ở các lượt trước.
+\drawdashlinesfull
+
+\questionLinesManual{0}{9}{%
+Ban đầu bốn đèn $A,B,C,D$ đều tắt. Mỗi lần thả bóng, bóng đi qua đúng một trong bốn vị trí với xác suất $1/4$ cho mỗi vị trí, độc lập giữa các lần. Bóng qua vị trí nào thì đèn ở đó đổi trạng thái: tắt thành bật, bật thành tắt. Trò chơi dừng ngay khi cả bốn đèn đều bật. Xác suất trò chơi kết thúc đúng ở lần thả thứ 6 là $a/b$ tối giản. Tính $a+b$.
+}{}
+\noindent\textit{Lưu ý:} đèn bật khi số lần bóng đi qua là lẻ. Xét số lần xuất hiện của từng đèn trong 6 lượt, đếm thứ tự rồi loại các dãy đã đủ bốn đèn trước lượt 6.
+\drawdashlinesfull
+
+\questionLinesManual{0}{10}{%
+Kho có 8 thùng thuốc A và 6 thùng thuốc B. Hệ thống xét lần lượt các đơn hàng độc lập; mỗi đơn thuộc đúng một trong ba loại:
+\par\noindent Loại 1, xác suất $1/2$: cần 2 thùng A.
+\par\noindent Loại 2, xác suất $1/3$: cần 1 thùng A và 1 thùng B.
+\par\noindent Loại 3, xác suất $1/6$: cần 2 thùng B.
+\par\noindent Nếu đáp ứng đủ trọn đơn thì hệ thống xuất thuốc và xét đơn tiếp theo. Gặp đơn không đủ thuốc để đáp ứng thì từ chối và dừng ngay. Luôn có đơn đang chờ. Tính xác suất kho xuất hết cả A lẫn B trước khi dừng, làm tròn đến hàng phần mười.
+}{}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|}\hline
+Số đơn loại 1&Số đơn loại 2&Số đơn loại 3&Số thứ tự các đơn\\\hline
+\rule{2.6cm}{0pt}&\rule{2.6cm}{0pt}&\rule{2.6cm}{0pt}&\rule{3cm}{0pt}\\\hline
+&&&\\\hline
+&&&\\\hline
+&&&\\\hline
+\end{tabular}
+\end{center}
+\noindent\textit{Gợi ý:} mỗi đơn xuất tổng cộng mấy thùng? Gọi $x,y,z$ là số đơn từng loại; lập điều kiện dùng đúng 8 thùng A và 6 thùng B, đếm thứ tự rồi kiểm tra có đơn nào bị từ chối sớm không.
+\drawdashlinesfull
+
+% ĐÁP ÁN
+% Câu 1: 0,4.
+% Câu 2: a) 0,6185; b) 6661.
+% Câu 3: 41.
+% Câu 4: a) 0,32; b) 0,91.
+% Câu 5: 3432.
+% Câu 6: 0,17.
+% Câu 7: 0,67.
+% Câu 8: 209.
+% Câu 9: 35.
+% Câu 10: 0,1.
+
+
+\end{document}
