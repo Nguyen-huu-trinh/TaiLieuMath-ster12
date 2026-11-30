@@ -1,31 +1,46 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tối ưu diện tích, thể tích vật thể}{Hàm số: Tối ưu diện tích, thể tích vật thể}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{BTDD min Max diện tích thể tích}{Hàm số: Min Max DT-TT}
-
-\questionTrueFalse{0}{1}{Ông An cần xây dựng một bể chứa nước có dạng hình hộp chữ nhật không có nắp đậy để phục vụ cho việc tưới cây trong vườn. Do các điều kiện về diện tích vườn, ông An cần bể có thể tích là \( 24m^3 \), đáy bể có chiều dài gấp hai lần chiều rộng và chiều rộng không quá \( 4m \), biết rằng chi phí vật liệu xây dựng mỗi mét vuông diện tích bề mặt là \( 600\,000 \) đồng. Gọi \( x \, (m) \) là chiều rộng của bể, ta có \( 0 < x \leq 4 \). Khi đó:}{
-    \textbf{a)} & Chiều cao của bể là \( \dfrac{12}{x^2} \, (m) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Tổng diện tích các mặt cần xây là \( 2x^2 + \dfrac{36}{x} \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Để tổng chi phí vật liệu xây dựng là thấp nhất thì chiều cao của bể nước là \( h = \dfrac{2\sqrt[3]{18}}{3} \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Ông An dự tính với ngân sách \( 24,5 \) triệu đồng thì sẽ đủ để ông có thể xây dựng bể chứa nước như mong muốn.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+% Nguồn: 2-BaiGiang-6. 
+\questionTrueFalse{0}{1}{%
+Một bạn trâu muốn gò một cái thùng bằng tôn dạng hình hộp chữ nhật không nắp có đáy là hình vuông và đựng đầy được 256 lít nước. Gọi độ dài cạnh đáy của thùng là \( x \, (dm) \), chiều cao của thùng là \( h \, (dm) \).
+\begin{center}\resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,0)--(4,0)--(5.4,1.1)--(5.4,3.5)--(1.4,3.5)--(0,2.4)--cycle (0,2.4)--(4,2.4)--(5.4,3.5) (4,0)--(4,2.4);\draw[dashed] (0,0)--(1.4,1.1)--(5.4,1.1) (1.4,1.1)--(1.4,3.5);\node[below] at (2,0) {$x$};\node[right] at (4.7,.55) {$x$};\node[left] at (0,1.2) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}{%
+\textbf{a)} & Thể tích của thùng là \( V = x^2 h \, (dm^3) \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tổng diện tích xung quanh và diện tích đáy của thùng là  
+    \(S(x) = x^2 + \dfrac{1024}{x} \, (dm^2).\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Đạo hàm của hàm số \( S(x) \) là  
+    \(S'(x) = 2x + \dfrac{1024}{x^2}.\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Để gò được cái thùng mà tốn ít nguyên liệu nhất thì độ dài cạnh đáy của thùng là \( 7 \, (dm) \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 9 ---
-\questionTrueFalse{0}{2}{Một tấm nhôm hình vuông cạnh 240 cm. Người ta cắt ở bốn góc của tấm nhôm đó bốn hình vuông bằng nhau, mỗi hình vuông có cạnh bằng \( x \) (cm), rồi gấp tấm nhôm lại như hình vẽ dưới đây để được một cái hộp không nắp.
+% Nguồn: 2-BTDD-1. 
+\questionTrueFalse{0}{2}{%
+Ông An cần xây dựng một bể chứa nước có dạng hình hộp chữ nhật không có nắp đậy để phục vụ cho việc tưới cây trong vườn. Do các điều kiện về diện tích vườn, ông An cần bể có thể tích là \( 24m^3 \), đáy bể có chiều dài gấp hai lần chiều rộng và chiều rộng không quá \( 4m \), biết rằng chi phí vật liệu xây dựng mỗi mét vuông diện tích bề mặt là \( 600\,000 \) đồng. Gọi \( x \, (m) \) là chiều rộng của bể, ta có \( 0 < x \leq 4 \). Khi đó:
+\begin{center}\resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,0)--(4,0)--(5.4,1.1)--(5.4,3.5)--(1.4,3.5)--(0,2.4)--cycle (0,2.4)--(4,2.4)--(5.4,3.5) (4,0)--(4,2.4);\draw[dashed] (0,0)--(1.4,1.1)--(5.4,1.1) (1.4,1.1)--(1.4,3.5);\node[below] at (2,0) {$2x$};\node[right] at (4.7,.55) {$x$};\node[left] at (0,1.2) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}{%
+\textbf{a)} & Chiều cao của bể là \( \dfrac{12}{x^2} \, (m) \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tổng diện tích các mặt cần xây là \( 2x^2 + \dfrac{36}{x} \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Để tổng chi phí vật liệu xây dựng là thấp nhất thì chiều cao của bể nước là \( h = \dfrac{2\sqrt[3]{18}}{3} \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Ông An dự tính với ngân sách \( 24,5 \) triệu đồng thì sẽ đủ để ông có thể xây dựng bể chứa nước như mong muốn. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+
+% Nguồn: 2-BTDD-2. 
+\questionTrueFalse{0}{3}{%
+Một tấm nhôm hình vuông cạnh 240 cm. Người ta cắt ở bốn góc của tấm nhôm đó bốn hình vuông bằng nhau, mỗi hình vuông có cạnh bằng \( x \) (cm), rồi gấp tấm nhôm lại như hình vẽ dưới đây để được một cái hộp không nắp.
 \begin{center}
+\resizebox{!}{2.65cm}{%
 \begin{tikzpicture}[scale=0.35, >=stealth]
     % --- HÌNH 1: MẢNH CÁC TẤM BÌA PHẲNG ---
     % Khai báo kích thước tổng thể và cạnh cắt x
@@ -50,8 +65,10 @@
     
     % Kí hiệu kích thước cạnh 12cm
     \draw[<->] (\a + 0.8, 0) -- (\a + 0.8, \a) node[midway, right] {$240\,cm$};
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \quad \quad \quad
+\resizebox{!}{2.65cm}{%
 \begin{tikzpicture}[scale=0.35, >=stealth]
     % --- HÌNH 2: HÌNH HỘP CHỮ NHẬT 3D KHÔNG NẮP ---
     % Định nghĩa các điểm tọa độ mặt đáy
@@ -79,40 +96,142 @@
     \draw[thick] (B1) -- (C1) -- (C);
     \draw[thick] (A1) -- (D1) -- (C1);
     
-\end{tikzpicture}
-\end{center}
+\end{tikzpicture}%
 }
-{
-    \textbf{a)} & Thể tích khối hộp nhận được khi tính theo \( x \) là  
-    \(V = x(240 - 2x)^2.\)
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Khi \( x = 20 \, cm \) thì thể tích của khối hộp nhận được là \( 8 \, m^3 \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Để hộp nhận được có thể tích lớn nhất thì \( x = 60 \, cm \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Hộp nhận được có thể tích lớn nhất là \( 1024 \, dm^3 \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+\end{center}
+
+}{%
+\textbf{a)} & Thể tích khối hộp nhận được khi tính theo \( x \) là  
+    \(V = x(240 - 2x)^2.\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Khi \( x = 20 \, cm \) thì thể tích của khối hộp nhận được là \( 8 \, m^3 \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Để hộp nhận được có thể tích lớn nhất thì \( x = 60 \, cm \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Hộp nhận được có thể tích lớn nhất là \( 1024 \, dm^3 \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 24 ---
-\questionShortAnswer{0}{3}{Một người nông dân có 18 000 000 đồng để làm một hàng rào hình chữ \( E \) dọc theo một con sông bao quanh hai khu đất trồng rau có dạng hai hình chữ nhật bằng nhau (hình vẽ). Đối với mặt hàng rào song song với bờ sông thì chi phí nguyên vật liệu là 60 000 đồng/mét, còn đối với ba mặt hàng rào song song nhau thì chi phí nguyên vật liệu là 20 000 đồng/mét, mặt giáp với bờ sông không phải rào. Tìm diện tích lớn nhất của hai khu đất thu được sau khi làm hàng rào (đơn vị: ha).
+% Nguồn: 2-BTVN-3. 
+\questionTrueFalse{0}{4}{%
+Anh M chế tạo một bể cá có dạng khối hộp chữ nhật không nắp có thể tích 0,15 \( m^3 \), chiều cao \( h = 0,6m \), chiều rộng \( x \), chiều dài \( y \) (với \( x, y > 0 \)). Anh M dùng loại kính để làm các mặt bên có giá 60 000 đồng/\( m^2 \) và loại kính để làm đáy có giá 100 000 đồng/\( m^2 \)). Mọi chi phí khác xem như không đáng kể. Khi đó:
+\begin{center}\resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,0)--(4,0)--(5.4,1.1)--(5.4,3.5)--(1.4,3.5)--(0,2.4)--cycle (0,2.4)--(4,2.4)--(5.4,3.5) (4,0)--(4,2.4);\draw[dashed] (0,0)--(1.4,1.1)--(5.4,1.1) (1.4,1.1)--(1.4,3.5);\node[below] at (2,0) {$y$};\node[right] at (4.7,.55) {$x$};\node[left] at (0,1.2) {$0{,}6\,\mathrm{m}$};
+\end{tikzpicture}%
+}\end{center}
+}{%
+\textbf{a)} & Biểu thức biểu diễn \( y \) theo \( x \) là \( y = \dfrac{0,25}{x} \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Chi phí để làm các mặt xung quanh là  
+    \(f(x) = 72000\left(x + \dfrac{0,25}{x}\right) \quad (\text{đơn vị: nghìn đồng}).\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Với hàm số \( f(x) \) tìm được ở câu b, khi đó:  
+    \(f'(x) = 0 \Leftrightarrow x = 0,5.\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Chi phí thấp nhất để làm bể cá là 72 000 đồng. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+
+% Nguồn: 2-BaiGiang-2. 
+\questionShortAnswer{0}{5}{%
+Bạn Trân Đầu có một mảnh đất rộng và muốn dành ra một khu đất hình chữ nhật có diện tích 288 m$^2$ để trồng vài loại cây mới. Bạn dự kiến rào quanh ba cạnh của khu đất hình chữ nhật này bằng lưới thép, cạnh còn lại (chiều dài) sẽ tận dụng bức tường có sẵn (hình vẽ). Do điều kiện địa lí, chiều rộng khu đất không vượt quá 18 m, hỏi chiều dài của khu đất này bằng bao nhiêu mét để tổng chiều dài lưới thép cần dùng là ngắn nhất (nghĩa là chi phí rào lưới thép thấp nhất)?
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.8]
+   \begin{scope}[xshift=0cm, yshift=0cm]
+        \node[anchor=south west, inner sep=0] at (0,0) {
+            \includegraphics[width=.43\linewidth,height=3.6cm,keepaspectratio]{../images/NongTrai.png}
+        };
+    \end{scope}
+\end{tikzpicture}%
+}
+\end{center}
+}
+
+% Nguồn: 2-BaiGiang-4. 
+\questionShortAnswer{0}{6}{%
+Anh 10 dự định sử dụng hết \( 6 \, m^2 \) kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Hỏi anh 10 có thể làm được bể cá có dung tích lớn nhất bằng bao nhiêu \( m^3 \) (kết quả làm tròn đến hàng phần trăm)?
+\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,0)--(4,0)--(5.4,1.1)--(5.4,3.5)--(1.4,3.5)--(0,2.4)--cycle (0,2.4)--(4,2.4)--(5.4,3.5) (4,0)--(4,2.4);\draw[dashed] (0,0)--(1.4,1.1)--(5.4,1.1) (1.4,1.1)--(1.4,3.5);\node[below] at (2,0) {$2x$};\node[right] at (4.7,.55) {$x$};\node[left] at (0,1.2) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}
+
+% Nguồn: 2-BTDD-3. 
+\questionShortAnswer{0}{7}{%
+Một người nông dân có 18 000 000 đồng để làm một hàng rào hình chữ \( E \) dọc theo một con sông bao quanh hai khu đất trồng rau có dạng hai hình chữ nhật bằng nhau (hình vẽ). Đối với mặt hàng rào song song với bờ sông thì chi phí nguyên vật liệu là 60 000 đồng/mét, còn đối với ba mặt hàng rào song song nhau thì chi phí nguyên vật liệu là 20 000 đồng/mét, mặt giáp với bờ sông không phải rào. Tìm diện tích lớn nhất của hai khu đất thu được sau khi làm hàng rào (đơn vị: ha).
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=latex, scale=0.8]
     \begin{scope}[xshift=0cm, yshift=0cm]
         \node[anchor=south west, inner sep=0] at (0,0) {
-            \includegraphics[width=5cm]{../images/HangRao.png}
+            \includegraphics[width=.43\linewidth,height=3.6cm,keepaspectratio]{../images/HangRao.png}
         };
     \end{scope}
+\end{tikzpicture}%
+}
+\end{center}
+}
+
+% Nguồn: 2-BTDD-4. 
+\questionShortAnswer{0}{8}{%
+Anh Tú dự định làm một cái thùng đựng nước hình trụ bằng nhôm có nắp đậy có thể tích \( 30 \, m^3 \). Chi phí làm mỗi \( m^2 \) đáy là 200 000 đồng, mỗi \( m^2 \) nắp là 100 000 đồng và mỗi \( m^2 \) mặt xung quanh là 150 000 đồng. Để chi phí làm thùng là thấp nhất thì anh Tú nên làm chiếc thùng với chiều cao là bao nhiêu mét? (Xem độ dài của tấm nhôm là không đáng kể, kết quả làm tròn đến hàng phần trăm).
+\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,3) ellipse (1.4cm and .35cm);\draw[thick] (-1.4,0)--(-1.4,3) (1.4,0)--(1.4,3);\draw[thick] (0,0) ellipse (1.4cm and .35cm);\draw (0,0)--(1.4,0);\node[above] at (.7,0) {$r$};\node[right] at (1.4,1.5) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}
+
+% Nguồn: 2-BTVN-10. 
+\questionShortAnswer{0}{9}{%
+Một nhóm bạn đi picnic muốn cắm trại qua đêm. Biết trại cắm là một hình chóp đỉnh \( S \) cách đều các chân trại \( A, B, C \) một đoạn bằng \( 4m \). Biết đáy trại là một tam giác vuông tại \( A \) và \( AB = 2m \). Nhóm muốn cắm trại sao cho thể tích của trại là lớn nhất cho không gian thoải mái. Khi đó độ dài \( AC \) bằng bao nhiêu mét (kết quả làm tròn đến hàng phần trăm)?
+\begin{center}
+\begin{tikzpicture}[scale=1,>=stealth,every node/.style={font=\small}]
+    % Hình chiếu song song: C ở phía sau, ngoài đường bao SAB.
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3.5,0);
+    \coordinate (C) at (-1.8,1.4);
+    \coordinate (H) at ($(B)!0.5!(C)$);
+    \coordinate (S) at ($(H)+(0,3.1)$);
+    % Các cạnh nhìn thấy của hình chóp.
+    \draw[thick] (C)--(A)--(B)--(S)--cycle (A)--(S);
+    % BC là cạnh khuất; SH là đường cao nằm trong hình chóp.
+    \draw[dashed] (B)--(C) (S)--(H);
+    % Dấu vuông tại A theo hai phương của mặt phẳng đáy.
+    \coordinate (U) at ($(A)!0.23cm!(B)$);
+    \coordinate (V) at ($(A)!0.23cm!(C)$);
+    \draw[thin] (U)--($(U)+(V)-(A)$)--(V);
+    % Dấu vuông SH với đường BC trong mặt phẳng (SBC).
+    \coordinate (K) at ($(H)!0.22cm!(S)$);
+    \coordinate (L) at ($(H)!0.22cm!(B)$);
+    \draw[thin,dashed] (K)--($(K)+(L)-(H)$)--(L);
+    \fill (H) circle (1.3pt);
+    \node[below left] at (A) {$A$};
+    \node[below right] at (B) {$B$};
+    \node[left] at (C) {$C$};
+    \node[above] at (S) {$S$};
+    \node[below left,fill=white,inner sep=1pt] at (H) {$H$};
+    \path (A)--(B) node[midway,below=5pt] {$2\,\mathrm{m}$};
 \end{tikzpicture}
-\end{center}}
+\par\small $H$ là trung điểm $BC$, $SH\perp(ABC)$.
+\end{center}
+}
+
+% Nguồn: 2-BTVN-11. 
+\questionShortAnswer{0}{10}{%
+Ông Dương muốn làm một cái phễu hình nón có thể tích bằng \( 9\pi\sqrt{2} \). Ông Dương muốn dùng tôn để làm phần mặt xung quanh của phễu. Hỏi bán kính đáy của cái phễu bằng bao nhiêu để diện tích tôn mà ông Dương cần dùng là nhỏ nhất?
+}
 
 
-% --- CÂU 13 ---
-\questionShortAnswer{0}{4}{Anh Tú dự định làm một cái thùng đựng nước hình trụ bằng nhôm có nắp đậy có thể tích \( 30 \, m^3 \). Chi phí làm mỗi \( m^2 \) đáy là 200 000 đồng, mỗi \( m^2 \) nắp là 100 000 đồng và mỗi \( m^2 \) mặt xung quanh là 150 000 đồng. Để chi phí làm thùng là thấp nhất thì anh Tú nên làm chiếc thùng với chiều cao là bao nhiêu mét? (Xem độ dài của tấm nhôm là không đáng kể, kết quả làm tròn đến hàng phần trăm).}
-
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: ĐĐSS.
+% Câu 2: ĐSĐS.
+% Câu 3: ĐSSĐ.
+% Câu 4: ĐSĐS.
+% Câu 5: 24.
+% Câu 6: 1,33.
+% Câu 7: 2,25.
+% Câu 8: 3,37.
+% Câu 9: 5,48.
+% Câu 10: 3.
 
 \end{document}

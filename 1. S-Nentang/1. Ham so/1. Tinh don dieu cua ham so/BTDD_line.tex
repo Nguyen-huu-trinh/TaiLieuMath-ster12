@@ -1,27 +1,24 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tính đơn điệu của hàm số}{Hàm số: Tính đơn điệu}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Kiểm tra tính đơn điệu}{Hàm số: Tính đơn điệu}
-
-\questionLinesManual{5}{1}{ Cho hàm số \( f(x) \) có bảng biến thiên như sau:
+\questionLinesManual{2}{1}{%
+Cho hàm số \( f(x) \) có bảng biến thiên như sau:
 
 \begin{center}
 \begin{tikzpicture}
-\tkzTabInit[color, lgt=1.5, espcl=3]  % <--- espcl là khoảng cách cột (tăng số này để bảng rộng hơn)
+\tkzTabInit[color, lgt=1.5, espcl=3]  
 {$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2}
 {$-\infty$, $-1$, $0$, $1$, $+\infty$}
-\tkzTabLine{ , -, 0, +, 0, -,0,+ }
+\tkzTabLine{ , -, 0, +, 0, -,0, + }
 \tkzTabVar{+/$+\infty$, -/$-1$, +/$0$, -/$-1$, +/$+\infty$}
 \end{tikzpicture}
 \end{center}
 
-Hàm số đã cho đồng biến trên khoảng nào dưới đây?}{%
+Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+}{%
 \begin{tasks}(4)
 \task \((-\infty; -1)\)
 \task \((0; 1)\)
@@ -30,7 +27,8 @@ Hàm số đã cho đồng biến trên khoảng nào dưới đây?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{2}{Cho hàm số \( y = f(x) \) có bảng xét dấu đạo hàm như sau:
+\questionLinesManual{2}{2}{%
+Cho hàm số \( y = f(x) \) có tập xác định $\mathbb{R}\setminus\{0\}$ và bảng xét dấu đạo hàm như sau:
 \begin{center}
 \begin{tikzpicture}
 \tkzTabInit[color, lgt=1.5, espcl=3]
@@ -39,37 +37,54 @@ Hàm số đã cho đồng biến trên khoảng nào dưới đây?}{%
 \tkzTabLine{ , +, 0, -, d, -,0,+}
 \end{tikzpicture}
 \end{center}
-Mệnh đề nào dưới đây đúng?}{%
+Mệnh đề nào dưới đây đúng?
+}{%
 \begin{tasks}(2)
 \task Hàm số nghịch biến trên khoảng \((-\infty; -2)\).
 \task Hàm số đồng biến trên khoảng \((-2; 0)\).
-\task Hàm số đồng biến trên khoảng \((0; 2)\).
+\task Hàm số đồng biến trên khoảng \((-\infty; 0)\).
 \task Hàm số nghịch biến trên khoảng \((0; 2)\).
 \end{tasks}
 }
 
-\questionLinesManual{5}{3}{Cho hàm số \( y = f(x) \) có đồ thị là đường cong hình bên. Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+\questionLinesManual{2}{3}{%
+Cho hàm số \( y = f(x) \) có tập xác định $\mathbb{R}\setminus\{-1\}$ và bảng xét dấu đạo hàm như hình vẽ.
+Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
 \begin{center}
-\begin{tikzpicture}[>=latex, scale=1]
-    % 1. Vẽ hệ trục tọa độ Ox, Oy
-    \draw[->] (-2.5,0) -- (2.5,0) node[below] {\small $x$};
-    \draw[->] (0,-1.7) -- (0,2.5) node[right] {\small $y$};
-    \node[above left] at (0,0) {\small $O$};
-    
-    % 2. Vẽ đồ thị hàm số y = x^4 - 2x^2 chuẩn chỉnh
-    % Dùng biểu thức thuần nhân (\x*\x*\x*\x) để tránh lỗi xử lý dấu ^ của TikZ
-    \draw[thick, color=black!80, samples=150, domain=-1.6:1.6] 
-        plot (\x, {\x*\x*\x*\x - 2*\x*\x}); 
-        
-    % 3. Vẽ các đường nét đứt gióng tọa độ cực trị (Đối xứng tuyệt đối)
-    \draw[dashed] (-1,0) -- (-1,-1) -- (1,-1) -- (1,0);
-    
-    % 4. Điền nhãn số tại các điểm gióng
-    \node[above ] at (-1,0) {\small $-1$};
-    \node[above ] at (1,0) {\small $1$};
-    \node[below left] at (0,-1) {\small $-1$};
+\begin{tikzpicture}
+\tkzTabInit[color, lgt=1.5, espcl=3]
+{$x$ / 1, $y'$ / 1}
+{$-\infty$, $-1$, $1$, $+\infty$}
+\tkzTabLine{ , -, d, -, 0 ,+}
 \end{tikzpicture}
-\end{center}}{%
+\end{center}
+}{%
+\begin{tasks}(4)
+\task \((1; +\infty)\)
+\task \((-\infty; 1)\)
+\task \((-1; +\infty)\)
+\task \((-\infty; -1)\)
+\end{tasks}
+}
+
+\questionLinesManual{2}{4}{%
+Cho hàm số \( y = f(x) \) có đồ thị là đường cong hình bên. Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-2,0)--(2.25,0) node[below] {$x$};
+\draw[->] (0,-1.6)--(0,2.75) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-2,-1.6) rectangle (2,2.5);
+\draw[thick,black!85,samples=180,domain=-2:2] plot (\x,{\x*\x*\x*\x-2*\x*\x});
+\draw[dashed,black!55] (-1,0)--(-1,-1)--(0,-1);
+\draw[dashed,black!55] (1,0)--(1,-1)--(0,-1);
+
+\end{scope}
+\node[below] at (-1,0) {$-1$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,-1) {$-1$};
+\end{tikzpicture}\end{center}
+
+}{%
 \begin{tasks}(4)
 \task \( (-1;0) \).
 \task \( (-\infty;-1) \).
@@ -78,21 +93,48 @@ Mệnh đề nào dưới đây đúng?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{4}{Cho hàm số \( f(x) \) liên tục trên \( \mathbb{R} \) và có đồ thị như hình vẽ bên. Khẳng định nào sau đây là đúng?
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=1]
-    % Hệ trục tọa độ
-    \draw[->] (-2.5,0) -- (2.5,0) node[below] {\small $x$};
-    \draw[->] (0,-2.5) -- (0,2.5) node[right] {\small $y$};
-    \node[above left] at (0,0) {\small $O$};
-    
-    \draw[thick, color=black!80, samples=150, domain=-1.5:1.5] 
-       plot (\x, {\x*\x*\x*\x - 2*\x*\x + 1});
-    \node[below] at (-1,0) {\small $-1$};
-    \node[below] at (1,0) {\small $1$};
-    \node[above right] at (0,1) {\small $1$};
-\end{tikzpicture}
-\end{center}}{%
+\questionLinesManual{2}{5}{%
+Cho hàm số \( y = f(x) \) có đồ thị như hình vẽ bên. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-1.5,0)--(3.65,0) node[below] {$x$};
+\draw[->] (0,-3.1)--(0,3.85) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-1.5,-3.1) rectangle (3.4,3.6);
+\draw[thick,black!85,samples=180,domain=-1.5:3.4] plot (\x,{\x*\x*\x-3*\x*\x+2});
+\draw[dashed,black!55] (2,0)--(2,-2)--(0,-2);
+
+\end{scope}
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[left] at (0,2) {$2$};
+\node[left] at (0,-2) {$-2$};
+\end{tikzpicture}\end{center}
+
+}{%
+\begin{tasks}(4)
+\task \((-1; 1)\).
+\task \((-1; 2)\).
+\task \((1; 2)\).
+\task \((2; +\infty)\).
+\end{tasks}
+}
+
+\questionLinesManual{3}{6}{%
+Cho hàm số \( f(x) \) liên tục trên \( \mathbb{R} \) và có đồ thị như hình vẽ bên. Khẳng định nào sau đây là đúng?
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-2,0)--(2.25,0) node[below] {$x$};
+\draw[->] (0,-0.6)--(0,2.85) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-2,-0.6) rectangle (2,2.6);
+\draw[thick,black!85,samples=180,domain=-2:2] plot (\x,{\x*\x*\x*\x-2*\x*\x+1});
+
+\end{scope}
+\node[below] at (-1,0) {$-1$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
+\end{tikzpicture}\end{center}
+
+}{%
 \begin{tasks}(2)
 \task Hàm số đồng biến trên \((-\infty; 0)\) và \((0; +\infty)\).
 \task Hàm số đồng biến trên \((-1; 0)\) và \((1; +\infty)\).
@@ -101,8 +143,9 @@ Mệnh đề nào dưới đây đúng?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{5}{Cho hàm số \( y = x^3 - 3x^2 \). Mệnh đề nào dưới đây đúng?
-
+\questionLinesManual{5}{7}{%
+Cho hàm số \( y = x^3 - 3x^2 \). Mệnh đề nào dưới đây đúng?
+}{%
 \begin{tasks}(2)
 \task Hàm số đồng biến trên khoảng \( (0; 2) \)
 \task Hàm số nghịch biến trên khoảng \( (0; 2) \)
@@ -111,7 +154,9 @@ Mệnh đề nào dưới đây đúng?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{6}{Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x^2 + 1 \), \( \forall x \in \mathbb{R} \). Mệnh đề nào dưới đây đúng?}{%
+\questionLinesManual{2}{8}{%
+Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x^2 + 1 \), \( \forall x \in \mathbb{R} \). Mệnh đề nào dưới đây đúng?
+}{%
 \begin{tasks}(2)
 \task Hàm số nghịch biến trên khoảng \( (1; +\infty) \)
 \task Hàm số nghịch biến trên khoảng \( (-1; 1) \)
@@ -120,9 +165,44 @@ Mệnh đề nào dưới đây đúng?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{7}{Cho hàm số \( y = f(x) \) liên tục trên \( \mathbb{R} \) và có đạo hàm  
+\questionLinesManual{4}{9}{%
+Cho hàm số \( y = \dfrac{x^3}{3} - x^2 + x + 2019 \). Mệnh đề nào dưới đây đúng?
+}{%
+\begin{tasks}(1)
+\task Hàm số đã cho đồng biến trên \( \mathbb{R} \).
+\task Hàm số đã cho nghịch biến trên \( (-\infty; 1) \).
+\task Hàm số đã cho đồng biến trên \( (-\infty; 1) \) và nghịch biến trên \( (1; +\infty) \).
+\task Hàm số đã cho đồng biến trên \( (1; +\infty) \) và nghịch biến trên \( (-\infty; 1) \).
+\end{tasks}
+}
+
+\questionLinesManual{5}{10}{%
+Cho hàm số \( y = \log_3 (x^2 - 2x + 3) \). Hàm số đồng biến trên khoảng nào sau đây?
+}{%
+\begin{tasks}(4)
+\task \((-\infty; 1)\)
+\task \((-1; +\infty)\)
+\task \((-\infty; -1)\)
+\task \((1; +\infty)\)
+\end{tasks}
+}
+
+\questionLinesManual{6}{11}{%
+Cho hàm \( y = \sqrt{x^2 - 6x + 5} \). Mệnh đề nào sau đây là đúng?
+}{%
+\begin{tasks}(2)
+\task Hàm số đồng biến trên khoảng \((5; +\infty)\)
+\task Hàm số đồng biến trên khoảng \((3; +\infty)\)
+\task Hàm số đồng biến trên khoảng \((-\infty; 1)\)
+\task Hàm số nghịch biến trên khoảng \((-\infty; 3)\)
+\end{tasks}
+}
+
+\questionLinesManual{5}{12}{%
+Cho hàm số \( y = f(x) \) có đạo hàm trên \( \mathbb{R} \) thỏa mãn  
 \( f'(x) = (1 - x)^2 (x + 1)^3 (3 - x). \)  
-Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?}{%
+Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?
+}{%
 \begin{tasks}(4)
 \task \((-\infty; 1)\)
 \task \((-\infty; -1)\)
@@ -131,7 +211,9 @@ Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{8}{Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x(x - 2)^3 \), với mọi \( x \in \mathbb{R} \). Hàm số đã cho nghịch biến trên khoảng nào dưới đây?}{%
+\questionLinesManual{4}{13}{%
+Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x(x - 2)^3 \), với mọi \( x \in \mathbb{R} \). Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+}{%
 \begin{tasks}(4)
 \task \((1; 3)\)
 \task \((-1; 0)\)
@@ -140,7 +222,34 @@ Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{9}{Hàm số nào dưới đây đồng biến trên khoảng \((-\infty;+\infty)\)?}{%
+\questionLinesManual{3}{14}{%
+Cho hàm số \( y = f(x) \) xác định, có đạo hàm trên \( \mathbb{R} \) và \( f'(x) \) có đồ thị như hình vẽ bên dưới
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-4,0)--(1.35,0) node[below] {$x$};
+\draw[->] (0,-3.2)--(0,2.45) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-4,-3.2) rectangle (1.1,2.2);
+\draw[thick,black!85,samples=180,domain=-4:1.1] plot (\x,{-0.5*\x*\x*(\x+2)*(\x+3)});
+
+\end{scope}
+\node[below] at (-3,0) {$-3$};
+\node[below] at (-2,0) {$-2$};
+\node[above right] at (0.10000000000000009,1.8000000000000003) {$f'(x)$};
+\end{tikzpicture}\end{center}
+
+Mệnh đề nào sau đây đúng?
+}{%
+\begin{tasks}(1)
+\task Hàm số \( y = f(x) \) nghịch biến trên khoảng \( \left( -\dfrac{5}{2}; -2 \right] \).
+\task Hàm số \( y = f(x) \) nghịch biến trên khoảng \( (-2; +\infty) \).
+\task Hàm số \( y = f(x) \) đồng biến trên khoảng \( (-\infty; -3) \).
+\task Hàm số \( y = f(x) \) đồng biến trên khoảng \( \left( -\dfrac{1}{2}; 0 \right] \).
+\end{tasks}
+}
+
+\questionLinesManual{5}{15}{%
+Hàm số nào dưới đây đồng biến trên khoảng \((-\infty;+\infty)\)?
+}{%
 \begin{tasks}(4)
 \task \(y = -x^3 - 2x + 1\)
 \task \(y = \frac{x-2}{x+1}\)
@@ -149,37 +258,99 @@ Hàm số \( y = f(x) \) đồng biến trên khoảng nào dưới đây?}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{10}{Cho hàm số \( y = f(x) \) xác định, có đạo hàm trên \( \mathbb{R} \) và \( f'(x) \) có đồ thị như hình vẽ bên dưới
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=1]
-    % Hệ trục tọa độ
-    \draw[->] (-4.5,0) -- (4.5,0) node[below] {\small $x$};
-    \draw[->] (0,-3.5) -- (0,3.5) node[right] {\small $y$};
-    \node[above left] at (0,0) {\small $O$};
-    
-    % Vẽ đồ thị f'(x) là parabol hướng lên có nghiệm tại x = -3 và x = 1
-    \draw[thick, color=black!80, samples=150, domain=-3.2:0.7] 
-       plot (\x, {-0.5*(\x*\x*\x*\x + 5*\x*\x*\x + 6*\x*\x)}); 
-        
-    % Ký hiệu tên hàm số f'(x) ở góc phải bên dưới
-    \node[right] at (0.5,-3.0) {\small $f'(x)$};
-    
-    % Đánh dấu các điểm trên trục Ox
-    \node[below] at (-3,0) {\small $-3$};
-    \node[below] at (1,0) {\small $1$};
-    \node[above right] at (-2,0) {\small $-2$};
-    \fill (-3,0) circle (1.5pt);
-    \fill (1,0) circle (1.5pt);
-    \fill ( -2,0) circle (1.5pt);
-\end{tikzpicture}
-\end{center}
-Mệnh đề nào sau đây đúng?}{%
+\questionLinesManual{2}{16}{%
+Cho hàm số \( y = f(x) \) có đạo hàm trên \( \mathbb{R} \) thỏa mãn \( f'(x) > 0, \forall x \in (-1; 0) \) và \( f'(x) < 0, \forall x \in (0; 1) \). Khẳng định nào sau đây là đúng?
+}{%
 \begin{tasks}(1)
-\task Hàm số \( y = f(x) \) nghịch biến trên khoảng \( \left( -\dfrac{5}{2}; -2 \right] \).
-\task Hàm số \( y = f(x) \) nghịch biến trên khoảng \( (-2; +\infty) \).
-\task Hàm số \( y = f(x) \) đồng biến trên khoảng \( (-\infty; -3) \).
-\task Hàm số \( y = f(x) \) đồng biến trên khoảng \( \left( -\dfrac{1}{2}; 0 \right] \).
+\task Hàm số \( f(x) \) nghịch biến trên khoảng \( (-1; 0) \) và đồng biến trên khoảng \( (0; 1) \).
+\task Hàm số \( f(x) \) đồng biến trên các khoảng \( (-1; 0) \) và \( (0; 1) \).
+\task Hàm số \( f(x) \) nghịch biến trên các khoảng \( (-1; 0) \) và \( (0; 1) \).
+\task Hàm số \( f(x) \) đồng biến trên khoảng \( (-1; 0) \) và nghịch biến trên khoảng \( (0; 1) \).
 \end{tasks}
 }
+
+\questionTrueFalse{7}{17}{%
+Cho hàm số \( y = \dfrac{x^3}{3} - 2x^2 + 3x - 1 \).
+}{%
+\textbf{a)} & Hàm số nghịch biến trên khoảng \( (1; 3) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số nghịch biến trên khoảng \( (-\infty; 1) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & Hàm số đồng biến trên khoảng \( (1; 3) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Hàm số đồng biến trên các khoảng \( (-\infty; 1) \) và \( (3; +\infty) \). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{6}{18}{%
+Cho hàm số \( f(x) \) có đạo hàm \( f'(x) = x(x-3)^3 \) với mọi \( x \in \mathbb{R} \).
+}{%
+\textbf{a)} & Hàm số \( f(x) \) đồng biến trên khoảng \((-1; 0)\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số \( f(x) \) đồng biến trên khoảng \((-2; 1)\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & \( f(1) > f(2) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & \( f(5) < f(4) \). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{5}{19}{%
+Cho hàm số \( y = f(x) \) có đạo hàm trên \( \mathbb{R} \) và đồ thị hàm số \( y = f'(x) \) như hình.
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-0.6,0)--(3.75,0) node[below] {$x$};
+\draw[->] (0,-2.4)--(0,3.75) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-0.6,-2.4) rectangle (3.5,3.5);
+\draw[thick,black!85,samples=180,domain=-0.6:3.5] plot (\x,{-\x*(\x-1)*(\x-1)*(\x-3)});
+
+\end{scope}
+\node[below] at (1,0) {$1$};
+\node[below] at (3,0) {$3$};
+\node[above right] at (2.5,3.1) {$f'(x)$};
+\end{tikzpicture}\end{center}
+
+}{%
+\textbf{a)} & \( f'(x) = 0 \) khi \( x = 0, x = 1, x = 3 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số \( y = f(x) \) đồng biến trên khoảng \((-\infty; 0)\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & \( f'(x) > 0 \) khi \( x \in (0; 3) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Hàm số \( y = f(x) \) đồng biến trên khoảng \((0; 3)\). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{6}{20}{%
+Cho hàm số $f$ xác định trên $\mathbb{R}$ và đồng biến trên $(a;b)$, $a<b$. Xét tính đúng sai của các khẳng định sau (mệnh đề đúng phải luôn suy ra từ giả thiết).
+}{%
+\textbf{a)} & Hàm số \( y = f(x+1) \) đồng biến trên \( (a; b) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số \( y = -f(x) - 1 \) nghịch biến trên \( (a; b) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & Hàm số \( y = -f(x) \) nghịch biến trên \( (a; b) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Hàm số \( y = f(x) + 1 \) đồng biến trên \( (a; b) \). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+% ================================================================
+% ĐÁP ÁN (các câu Đúng/Sai ghi theo thứ tự a, b, c, d)
+% Câu 1: D.
+% Câu 2: D.
+% Câu 3: D.
+% Câu 4: A.
+% Câu 5: C.
+% Câu 6: B.
+% Câu 7: B.
+% Câu 8: C.
+% Câu 9: A.
+% Câu 10: D.
+% Câu 11: A.
+% Câu 12: C.
+% Câu 13: C.
+% Câu 14: B.
+% Câu 15: C.
+% Câu 16: D.
+% Câu 17: Đ S S Đ.
+% Câu 18: Đ S Đ S.
+% Câu 19: Đ S S Đ.
+% Câu 20: S Đ Đ Đ.
 
 \end{document}

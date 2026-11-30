@@ -1,39 +1,280 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Ứng dụng khảo sát đồ thị hàm số}{Hàm số: Ứng dụng khảo sát đồ thị hàm số}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Tốc độ nước dâng}{Hàm số: Tốc độ nước dâng}
+% Nguồn: 5-BaiGiang-6. 
+\questionTrueFalse{0}{1}{%
+Lượng nước tưới cho vườn cây vào ngày thứ \( t \) (\( 1 \leq t \leq 30 \)) được ghi lại ở bảng sau. Biết rằng hàm số mô tả lượng nước tưới có dạng hàm số bậc ba.  
+\begin{center}
+\centering
+\renewcommand{\arraystretch}{1.5} % Tăng khoảng cách dòng cho thoáng và giống ảnh mẫu
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$t$ (ngày) & 2 & 6 & 12 & 18 \\ \hline
+Lượng nước (lít) & 31 & 47 & 1571 & 7199 \\ \hline
+\end{tabular}
+\end{center}
 
 
-% --- CÂU 1 ---
-\questionShortAnswer{15}{1}{Anh Huy có một bể nước hình nón ngược với bán kính đáy bằng 2 m và chiều cao bằng 6 m. Ban đầu bể không có nước. Anh Huy tiến hành bơm nước vào bể với tốc độ không đổi \( 3 \, \text{m}^3 / \text{phút} \).
-Hỏi tại thời điểm 4 phút, tốc độ dâng lên của mực nước trong bể bằng bao nhiêu? (đơn vị m / phút) (làm tròn đến hàng phần mười)
-\begin{figure}[htbp]
+}{%
+\textbf{a)} & Hàm số mô tả lượng nước tưới vào ngày thứ \( t \) là \( y = 2t^3 - 15t^2 + 20t + 15 \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tại thời điểm ngày thứ 10, lượng nước đã tưới cho vườn cây là 320 lít. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Tâm đối xứng của đồ thị hàm số mô tả lượng nước tưới có tổng tung độ và hoành độ là 20. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Kể từ ngày thứ 10, lượng nước tưới đã vượt mức 700 lít. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 5-BTDD-2. 
+\questionTrueFalse{0}{2}{%
+Tại trang trại bò của bác Ba, người ta thống kê số lượng lít sữa thu được mỗi tuần sau \( t \) tuần (\( t \geq 1 \)) và thu được bảng dữ liệu sau:  
+
+\begin{center}
+\centering
+\renewcommand{\arraystretch}{2.0} % Tăng khoảng cách dòng để các phân số không bị dính vào đường kẻ
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$t$ (tuần) & 5 & 10 & 15 & 20 & 25 \\ \hline
+\begin{tabular}[c]{@{}c@{}}Lượng sữa \ (lít)\end{tabular} & 130 & $\dfrac{2040}{13}$ & $\dfrac{1520}{9}$ & $\dfrac{4040}{23}$ & 180 \\ \hline
+\end{tabular}
+\end{center}
+
+Biết rằng hàm số mô tả lượng sữa thu được trong trang trại có dạng \( y = \dfrac{at + b}{ct + d} \) (\( ad - bc \neq 0, c \neq 0 \)).
+}{%
+\textbf{a)} & Hàm số mô tả lượng sữa thu được trong trang trại bò của bác Ba sau \( t \) tuần có dạng \( y = \dfrac{200t + 40}{t + 3} \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tại thời điểm tuần thứ 12, lượng sữa thu được là 162 lít. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Lượng sữa thu được trong trang trại không vượt quá 190 lít. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Kể từ tuần 8, lượng sữa thu được trong trang trại vượt quá 150 lít. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 5-BTVN-1. 
+\questionTrueFalse{0}{3}{%
+Chủ một quán cà phê ghi nhận số lượng khách trung bình của mỗi ngày sau \( t \) tuần khai trương (từ tuần thứ nhất đến tuần thứ 40). Bằng cách kiểm đếm và thống kê số lượng đơn hàng, người đó đã thống kê được số liệu như sau:
+
+\begin{center}
+\centering
+\renewcommand{\arraystretch}{1.8} % Tăng khoảng cách dòng để chữ không bị dính vào đường kẻ
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$t$ (tuần) & 4 & 6 & 8 & 12 \\ \hline
+\begin{tabular}[c]{@{}c@{}}Số khách trung\\ bình mỗi ngày\end{tabular} & 100 & 130 & 150 & 175 \\ \hline
+\end{tabular}
+\end{center}
+
+Biết rằng hàm mô tả số lượng khách trung bình mỗi ngày có dạng \( y = \dfrac{at + b}{ct + d} \) (\( ad - bc \neq 0, c \neq 0 \)).
+}{%
+\textbf{a)} & Hàm số mô tả số lượng khách trung bình mỗi ngày của quán cà phê là \( y = \dfrac{250t + 200}{t + 4} \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tại thời điểm sau tuần thứ 11, số lượng khách hàng trung bình mỗi ngày của quán cà phê là 165 người. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Kể từ sau tuần thứ 20, số lượng khách hàng trung bình mỗi ngày của quán cà phê vượt mức 200 người. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Tại thời điểm số lượng khách hàng trung bình mỗi ngày khoảng 220 người thì đó đang là tuần thứ 36. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 5-BTVN-3. 
+\questionTrueFalse{0}{4}{%
+Mỗi dịp hè về, Bắp được về quê chơi thả diều. Đường bay của nó trong một khoảng thời gian khi gắn hệ trục tọa độ \( Oxy \) được mô phỏng ở hình vẽ. Biết đường bay của nó có dạng đồ thị hàm số bậc ba có điểm cực đại và điểm cực tiểu lần lượt là  
+\( A(1;12), \, B\left(4; \frac{78}{11}\right). \)
+Đơn vị trên hệ trục tọa độ là mét.
+
+\begin{center}
+\resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[>=latex, scale=0.4]
+    % Vẽ hệ trục
+    \draw[->] (-2,0) -- (8,0) node[below] {$x$};
+    \draw[->] (0,-1) -- (0,14) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
     
-    \includegraphics[width=0.3\textwidth]{../images/Hinhnon.png}
+    % Đánh dấu các mốc
+    \foreach \x in {1,4} {
+        \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+    }
+    \foreach \y/\ticklabel in {78/11/{\frac{78}{11}},12/{12}} {
+        \draw (0.1,\y) -- (-0.1,\y) node[left] {$\ticklabel$};
+    }
     
-\end{figure}}
-\newpage
-\drawdashlines{33}
-\newpage
+    % Vẽ đồ thị hàm số bậc 3
+    \draw[ultra thick, samples=100, domain=-1.25:5.6] 
+        plot (\x, {4/11*\x*\x*\x - 30/11*\x*\x + 48/11*\x + 10});
+    \draw[dashed] (1,0) -- (1,12) -- (0,12);
+    \draw [dashed] (4,0) --(4,78/11) -- (0,78/11);
+   
+\end{tikzpicture}%
+}
+\end{center}
 
 
-% --- CÂU 5 ---
-\questionShortAnswer{22}{2}{Thầy H có một cái bể hình chóp cụt đều với đáy dưới lớn hơn là hình vuông cạnh bằng 60 cm, đáy trên có cạnh bằng 30 cm và chiều cao bằng 100 cm. Ban đầu bể không có nước. Thầy H tiến hành bơm nước vào bể với tốc độ không đổi \( 2000 \, \text{cm}^3/\text{phút} \).  
- Hỏi tại thời điểm 10 phút, tốc độ dâng lên của mực nước trong bể bằng bao nhiêu? (đơn vị: cm/phút)(làm tròn đến hàng phần trăm)
- \begin{figure}[htbp]
-    
-    \includegraphics[width=0.3\textwidth]{../images/Chopcut.png}
-    
-\end{figure}}
-\newpage
-\drawdashlines{33}
-\newpage
+}{%
+\textbf{a)} & Hàm số mô phỏng đường bay của con diều trên đoạn \([0;4]\) là       : 
+    \(y = \dfrac{4}{11}x^3 - \dfrac{30}{11}x^2 + \dfrac{48}{11}x + 10.\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tại thời điểm con diều ở vị trí cách mặt đất \(Ox\) 7 mét thì nó cách trục \(Oy\) 0,51 mét (kết quả làm tròn đến hàng phần trăm). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Tại thời điểm con diều ở vị trí cách trục \(Oy\) theo phương ngang 2 mét thì nó cách mặt đất \(Ox\) 17,2 mét (kết quả làm tròn đến hàng phần mười). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Vị trí ban đầu của con diều cách mặt đất 10 mét. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 5-BTDD-4. 
+\questionShortAnswer{0}{5}{%
+Một máy bay trình diễn có đường bay gắn với hệ trục \( Oxy \) được mô phỏng như hình vẽ, trục \( Ox \) gắn với mặt đất. Đường bay có dạng là một phần của đồ thị hàm số phân thức bậc hai trên bậc nhất \( y = f(x) \) có đường tiệm cận đứng là \( x = 2 \). \( G \) là giao điểm của đường tiệm cận xiên của đồ thị hàm số \( y = f(x) \) và trục \( Ox \) được gọi là điểm giới hạn. Biết rằng máy bay xuất phát tại vị trí \( A \) cách gốc tọa độ \( O \) một khoảng 2,5 đơn vị và máy bay khi ở vị trí cao nhất cách điểm xuất phát 1,5 đơn vị theo phương song song với trục \( Ox \) và cách mặt đất 4,5 đơn vị. Vị trí máy bay tiếp đất cách điểm giới hạn một khoảng bằng bao nhiêu?
 
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.8]
+    % Vẽ hệ trục
+    \draw[->] (-3,0) -- (12,0) node[below] {$x$};
+    \draw[->] (0,-1) -- (0,6) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    
+    % Đánh dấu các mốc
+    \draw (2,0.1) -- (2,-0.1) node[below left] {$2$};
+    
+    % Vẽ đồ thị hàm số
+    \draw[thick, samples=100, domain=2.44:10.8] 
+        plot (\x, {(-2*\x*\x + 25*\x - 50)/(2*\x - 4)});
+    \draw[dashed, samples=100, domain=3:11.2] 
+        plot (\x, {-\x + 10.5});
+    % Đường tiệm cận
+    \draw[dashed] (2,-1) -- (2,6) ;
+    
+    
+    % Điểm A, G
+    \fill (2.5,0) circle (3pt) node[above right] {$A$};
+    \fill (4,4.5) circle (3pt) node[above] {$B$};
+    \fill (10.5,0) circle (3pt) node[above] {$G$};
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BTVN-7. Bổ sung tọa độ tiếp xúc (-3;0) mà hình cũ chưa ghi; giữ nguyên hình.
+\questionShortAnswer{0}{6}{%
+Bắp và các bạn được vào chơi tại một mảnh đất hình chữ nhật được chia làm hai khu vực: một khu vực an toàn và một khu vực nguy hiểm. Đường cong giới hạn bởi hai khu vực đó khi gắn với hệ trục tọa độ Oxy được mô phỏng như hình vẽ. Biết đường cong giới hạn đó có dạng là một phần của đồ thị hàm số phân thức \( y = \dfrac{x^2 + bx + c}{x + n} \) nhận \( x = 2 \) làm đường tiệm cận đứng. Đơn vị trên hệ trục tọa độ là mét. Tại vị trí nằm trên đường cong cách trục Oy theo phương ngang một đoạn 4,5 mét thì vị trí đó cách trục hoành một đoạn là bao nhiêu centimet (kết quả làm tròn đến hàng phần mười)?
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.5]
+    % Vẽ hệ trục
+    \draw[->] (-9,0) -- (1,0) node[below] {$x$};
+    \draw[->] (0,-7) -- (0,1) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    
+    % Vẽ đồ thị hàm số
+    \draw[ultra thick, samples=100, domain=-8.5:0.3] 
+        plot (\x, {(\x + 3)^2/(\x - 2)});
+    \draw [thick] (-8,0) -- (-8,-6) -- (0,-6);
+    \node [above] at (-8,0) {\small$A$};
+    \node [left] at (-8,-6) {\small $B$};
+    \node [below left] at (0,-6) {\small $C$};
+
+\end{tikzpicture}%
+}
+\end{center} Đường cong tiếp xúc trục hoành tại $(-3;0)$; chỉ xét phần đường cong bên trái trục $Oy$ như hình.
+}
+\drawdashlinesfull
+% Nguồn: 5-BTVN-8. Sửa mô tả vị trí ban đầu và tiếp đất để khớp hình: x=-1,5 và x=4; không thay hình. Sửa dấu âm của nhãn -1,5 trên trục hoành.
+\questionShortAnswer{0}{7}{%
+Bạn Nam phóng một chiếc máy bay giấy cỡ nhỏ trong không trung. Đường bay của nó khi gắn hệ trục tọa độ Oxy được mô phỏng ở hình vẽ. Biết đường bay của nó có dạng đồ thị hàm số bậc ba (xem hình vẽ); vị trí ban đầu của máy bay có hoành độ $-1{,}5$; vị trí tiếp đất có hoành độ $4$. Điểm tiếp đất của máy bay là điểm cực tiểu của đồ thị hàm số. Trước đó, độ cao cực đại mà máy bay đạt được ứng với điểm có tọa độ \( (0; 4) \). Đơn vị trên hệ trục tọa độ là mét. Tính khoảng cách giữa vị trí ban đầu và vị trí rơi của máy bay (đơn vị: mét, kết quả làm tròn đến hàng phần trăm).
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.8]
+    % =================================================================
+    % 1. VẼ MÁY BAY GIẤY BẰNG VECTOR TIKZ (Phía bên trái đồ thị)
+    % =================================================================
+    \begin{scope}[shift={(-2.3, 1.5)}, scale=0.2, rotate=15]
+        % Thân dưới máy bay giấy
+        \draw[thick, fill=white] (0,0) -- (2,-0.8) -- (0.5,-1.2) -- cycle;
+        % Cánh lớn phía trước
+        \draw[thick, fill=white] (0,0) -- (4,0.8) -- (2,-0.8) -- cycle;
+        % Cánh gập phía sau
+        \draw[thick, fill=white] (0,0) -- (4,0.8) -- (0.8,0.5) -- cycle;
+        % Nếp gấp nhỏ bên trong cánh
+        \draw[thick] (0.8,0.5) -- (2,-0.8);
+    \end{scope}
+    % Vẽ hệ trục
+    \draw[->] (-2.5,0) -- (5,0) node[below] {$x$};
+    \draw[->] (0,-1) -- (0,5.5) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    
+    % Đánh dấu các mốc
+   
+    \draw (0.1,4) -- (-0.1,4) node[left] {$4$};
+    
+    % Vẽ đồ thị hàm số bậc 3
+    \draw[thick, samples=100, domain=-1.5:4] 
+       plot (\x, {1/8*\x*\x*\x - 3/4*\x*\x + 4});
+    
+    % Đánh dấu điểm cực đại và cực tiểu
+    \fill (0,4) circle (3pt);
+    \fill (4,0) circle (3pt) node [below] {$4$};
+    \draw[dashed] (-1.5,0) -- (-1.5,1.890625);
+    % Vị trí ban đầu
+    \fill (-1.5,0) circle (3pt) node[below] {$-1,5$};
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: new. Bổ sung biến thể cùng mô hình khảo sát đồ thị; có hình TikZ riêng đúng dữ kiện.
+\questionShortAnswer{0}{8}{%
+Mặt cắt một đoạn cầu được mô hình hóa bởi hàm bậc ba $h(x)$ trên $[0;4]$. Biết $h(0)=3$, $h^\prime(0)=0$, $h(2)=19$, $h^\prime(4)=0$. Độ cao $h(3)$ bằng bao nhiêu mét?
+\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[x=1.176471cm,y=0.087500cm,>=latex,every node/.style={font=\small}]
+\draw[->] (-0.4,0)--(4.7,0) node[below] {$x$};\draw[->] (0,-2)--(0,38) node[left] {$y$};\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-0.4,-2) rectangle (4.7,38);
+\draw[thick] plot coordinates {(0.00000,3.00000) (0.03333,3.00663) (0.06667,3.02637) (0.10000,3.05900) (0.13333,3.10430) (0.16667,3.16204) (0.20000,3.23200) (0.23333,3.31396) (0.26667,3.40770) (0.30000,3.51300) (0.33333,3.62963) (0.36667,3.75737) (0.40000,3.89600) (0.43333,4.04530) (0.46667,4.20504) (0.50000,4.37500) (0.53333,4.55496) (0.56667,4.74470) (0.60000,4.94400) (0.63333,5.15263) (0.66667,5.37037) (0.70000,5.59700) (0.73333,5.83230) (0.76667,6.07604) (0.80000,6.32800) (0.83333,6.58796) (0.86667,6.85570) (0.90000,7.13100) (0.93333,7.41363) (0.96667,7.70337) (1.00000,8.00000) (1.03333,8.30330) (1.06667,8.61304) (1.10000,8.92900) (1.13333,9.25096) (1.16667,9.57870) (1.20000,9.91200) (1.23333,10.25063) (1.26667,10.59437) (1.30000,10.94300) (1.33333,11.29630) (1.36667,11.65404) (1.40000,12.01600) (1.43333,12.38196) (1.46667,12.75170) (1.50000,13.12500) (1.53333,13.50163) (1.56667,13.88137) (1.60000,14.26400) (1.63333,14.64930) (1.66667,15.03704) (1.70000,15.42700) (1.73333,15.81896) (1.76667,16.21270) (1.80000,16.60800) (1.83333,17.00463) (1.86667,17.40237) (1.90000,17.80100) (1.93333,18.20030) (1.96667,18.60004) (2.00000,19.00000) (2.03333,19.39996) (2.06667,19.79970) (2.10000,20.19900) (2.13333,20.59763) (2.16667,20.99537) (2.20000,21.39200) (2.23333,21.78730) (2.26667,22.18104) (2.30000,22.57300) (2.33333,22.96296) (2.36667,23.35070) (2.40000,23.73600) (2.43333,24.11863) (2.46667,24.49837) (2.50000,24.87500) (2.53333,25.24830) (2.56667,25.61804) (2.60000,25.98400) (2.63333,26.34596) (2.66667,26.70370) (2.70000,27.05700) (2.73333,27.40563) (2.76667,27.74937) (2.80000,28.08800) (2.83333,28.42130) (2.86667,28.74904) (2.90000,29.07100) (2.93333,29.38696) (2.96667,29.69670) (3.00000,30.00000) (3.03333,30.29663) (3.06667,30.58637) (3.10000,30.86900) (3.13333,31.14430) (3.16667,31.41204) (3.20000,31.67200) (3.23333,31.92396) (3.26667,32.16770) (3.30000,32.40300) (3.33333,32.62963) (3.36667,32.84737) (3.40000,33.05600) (3.43333,33.25530) (3.46667,33.44504) (3.50000,33.62500) (3.53333,33.79496) (3.56667,33.95470) (3.60000,34.10400) (3.63333,34.24263) (3.66667,34.37037) (3.70000,34.48700) (3.73333,34.59230) (3.76667,34.68604) (3.80000,34.76800) (3.83333,34.83796) (3.86667,34.89570) (3.90000,34.94100) (3.93333,34.97363) (3.96667,34.99337) (4.00000,35.00000)};
+\end{scope}
+\draw[dashed] (0,0)--(0,3)--(0,3);\fill (0,3) circle (1.4pt);\node[above right] at (0,3) {$(0;3)$};
+\draw[dashed] (2,0)--(2,19)--(0,19);\fill (2,19) circle (1.4pt);\node[above right] at (2,19) {$(2;19)$};
+\end{tikzpicture}%
+}\end{center}
+
+}
+\drawdashlinesfull
+% Nguồn: new. Bổ sung biến thể cùng mô hình khảo sát đồ thị; có hình TikZ riêng đúng dữ kiện.
+\questionShortAnswer{0}{9}{%
+Vòm cầu có dạng parabol đối xứng qua trục đứng, cao nhất 8 m và hai chân cách nhau 16 m trên cùng mặt đất. Tại độ cao 6 m, khoảng cách ngang giữa hai phía vòm bằng bao nhiêu mét?
+\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[x=0.333333cm,y=0.350000cm,>=latex,every node/.style={font=\small}]
+\draw[->] (-9,0)--(9,0) node[below] {$x$};\draw[->] (0,-1)--(0,9) node[left] {$y$};\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-9,-1) rectangle (9,9);
+\draw[thick] plot coordinates {(-8.00000,0.00000) (-7.86667,0.26444) (-7.73333,0.52444) (-7.60000,0.78000) (-7.46667,1.03111) (-7.33333,1.27778) (-7.20000,1.52000) (-7.06667,1.75778) (-6.93333,1.99111) (-6.80000,2.22000) (-6.66667,2.44444) (-6.53333,2.66444) (-6.40000,2.88000) (-6.26667,3.09111) (-6.13333,3.29778) (-6.00000,3.50000) (-5.86667,3.69778) (-5.73333,3.89111) (-5.60000,4.08000) (-5.46667,4.26444) (-5.33333,4.44444) (-5.20000,4.62000) (-5.06667,4.79111) (-4.93333,4.95778) (-4.80000,5.12000) (-4.66667,5.27778) (-4.53333,5.43111) (-4.40000,5.58000) (-4.26667,5.72444) (-4.13333,5.86444) (-4.00000,6.00000) (-3.86667,6.13111) (-3.73333,6.25778) (-3.60000,6.38000) (-3.46667,6.49778) (-3.33333,6.61111) (-3.20000,6.72000) (-3.06667,6.82444) (-2.93333,6.92444) (-2.80000,7.02000) (-2.66667,7.11111) (-2.53333,7.19778) (-2.40000,7.28000) (-2.26667,7.35778) (-2.13333,7.43111) (-2.00000,7.50000) (-1.86667,7.56444) (-1.73333,7.62444) (-1.60000,7.68000) (-1.46667,7.73111) (-1.33333,7.77778) (-1.20000,7.82000) (-1.06667,7.85778) (-0.93333,7.89111) (-0.80000,7.92000) (-0.66667,7.94444) (-0.53333,7.96444) (-0.40000,7.98000) (-0.26667,7.99111) (-0.13333,7.99778) (0.00000,8.00000) (0.13333,7.99778) (0.26667,7.99111) (0.40000,7.98000) (0.53333,7.96444) (0.66667,7.94444) (0.80000,7.92000) (0.93333,7.89111) (1.06667,7.85778) (1.20000,7.82000) (1.33333,7.77778) (1.46667,7.73111) (1.60000,7.68000) (1.73333,7.62444) (1.86667,7.56444) (2.00000,7.50000) (2.13333,7.43111) (2.26667,7.35778) (2.40000,7.28000) (2.53333,7.19778) (2.66667,7.11111) (2.80000,7.02000) (2.93333,6.92444) (3.06667,6.82444) (3.20000,6.72000) (3.33333,6.61111) (3.46667,6.49778) (3.60000,6.38000) (3.73333,6.25778) (3.86667,6.13111) (4.00000,6.00000) (4.13333,5.86444) (4.26667,5.72444) (4.40000,5.58000) (4.53333,5.43111) (4.66667,5.27778) (4.80000,5.12000) (4.93333,4.95778) (5.06667,4.79111) (5.20000,4.62000) (5.33333,4.44444) (5.46667,4.26444) (5.60000,4.08000) (5.73333,3.89111) (5.86667,3.69778) (6.00000,3.50000) (6.13333,3.29778) (6.26667,3.09111) (6.40000,2.88000) (6.53333,2.66444) (6.66667,2.44444) (6.80000,2.22000) (6.93333,1.99111) (7.06667,1.75778) (7.20000,1.52000) (7.33333,1.27778) (7.46667,1.03111) (7.60000,0.78000) (7.73333,0.52444) (7.86667,0.26444) (8.00000,0.00000)};
+\end{scope}
+\draw[dashed] (-8,0)--(-8,0)--(0,0);\fill (-8,0) circle (1.4pt);\node[above right] at (-8,0) {$-8$};
+\draw[dashed] (0,0)--(0,8)--(0,8);\fill (0,8) circle (1.4pt);\node[above right] at (0,8) {$8$};
+\draw[dashed] (8,0)--(8,0)--(0,0);\fill (8,0) circle (1.4pt);\node[above right] at (8,0) {$8$};
+\end{tikzpicture}%
+}\end{center}
+
+}
+\drawdashlinesfull
+% Nguồn: new. Bổ sung biến thể cùng mô hình khảo sát đồ thị; có hình TikZ riêng đúng dữ kiện.
+\questionShortAnswer{0}{10}{%
+Nhịp cầu có mô hình $f(x)=\dfrac{a(x-1)(x-5)}{x+1}$, $1\leq x\leq5$, đơn vị mét; biết $f(3)=1$. Độ cao lớn nhất của nhịp cầu bằng bao nhiêu mét? Làm tròn đến hàng phần trăm.
+\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[x=1.034483cm,y=2.058824cm,>=latex,every node/.style={font=\small}]
+\draw[->] (-0.3,0)--(5.5,0) node[below] {$x$};\draw[->] (0,-0.2)--(0,1.5) node[left] {$y$};\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-0.3,-0.2) rectangle (5.5,1.5);
+\draw[thick] plot coordinates {(1.00000,0.00000) (1.03333,0.06503) (1.06667,0.12688) (1.10000,0.18571) (1.13333,0.24167) (1.16667,0.29487) (1.20000,0.34545) (1.23333,0.39353) (1.26667,0.43922) (1.30000,0.48261) (1.33333,0.52381) (1.36667,0.56291) (1.40000,0.60000) (1.43333,0.63516) (1.46667,0.66847) (1.50000,0.70000) (1.53333,0.72982) (1.56667,0.75801) (1.60000,0.78462) (1.63333,0.80970) (1.66667,0.83333) (1.70000,0.85556) (1.73333,0.87642) (1.76667,0.89598) (1.80000,0.91429) (1.83333,0.93137) (1.86667,0.94729) (1.90000,0.96207) (1.93333,0.97576) (1.96667,0.98839) (2.00000,1.00000) (2.03333,1.01062) (2.06667,1.02029) (2.10000,1.02903) (2.13333,1.03688) (2.16667,1.04386) (2.20000,1.05000) (2.23333,1.05533) (2.26667,1.05986) (2.30000,1.06364) (2.33333,1.06667) (2.36667,1.06898) (2.40000,1.07059) (2.43333,1.07152) (2.46667,1.07179) (2.50000,1.07143) (2.53333,1.07044) (2.56667,1.06885) (2.60000,1.06667) (2.63333,1.06391) (2.66667,1.06061) (2.70000,1.05676) (2.73333,1.05238) (2.76667,1.04749) (2.80000,1.04211) (2.83333,1.03623) (2.86667,1.02989) (2.90000,1.02308) (2.93333,1.01582) (2.96667,1.00812) (3.00000,1.00000) (3.03333,0.99146) (3.06667,0.98251) (3.10000,0.97317) (3.13333,0.96344) (3.16667,0.95333) (3.20000,0.94286) (3.23333,0.93202) (3.26667,0.92083) (3.30000,0.90930) (3.33333,0.89744) (3.36667,0.88524) (3.40000,0.87273) (3.43333,0.85990) (3.46667,0.84677) (3.50000,0.83333) (3.53333,0.81961) (3.56667,0.80560) (3.60000,0.79130) (3.63333,0.77674) (3.66667,0.76190) (3.70000,0.74681) (3.73333,0.73146) (3.76667,0.71585) (3.80000,0.70000) (3.83333,0.68391) (3.86667,0.66758) (3.90000,0.65102) (3.93333,0.63423) (3.96667,0.61723) (4.00000,0.60000) (4.03333,0.58256) (4.06667,0.56491) (4.10000,0.54706) (4.13333,0.52900) (4.16667,0.51075) (4.20000,0.49231) (4.23333,0.47367) (4.26667,0.45485) (4.30000,0.43585) (4.33333,0.41667) (4.36667,0.39731) (4.40000,0.37778) (4.43333,0.35808) (4.46667,0.33821) (4.50000,0.31818) (4.53333,0.29799) (4.56667,0.27764) (4.60000,0.25714) (4.63333,0.23649) (4.66667,0.21569) (4.70000,0.19474) (4.73333,0.17364) (4.76667,0.15241) (4.80000,0.13103) (4.83333,0.10952) (4.86667,0.08788) (4.90000,0.06610) (4.93333,0.04419) (4.96667,0.02216) (5.00000,-0.00000)};
+\end{scope}
+\draw[dashed] (1,0)--(1,0)--(0,0);\fill (1,0) circle (1.4pt);\node[above right] at (1,0) {$1$};
+\draw[dashed] (3,0)--(3,1)--(0,1);\fill (3,1) circle (1.4pt);\node[above right] at (3,1) {$(3;1)$};
+\draw[dashed] (5,0)--(5,0)--(0,0);\fill (5,0) circle (1.4pt);\node[above right] at (5,0) {$5$};
+\end{tikzpicture}%
+}\end{center}
+
+}
+\drawdashlinesfull
+
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: SSSĐ.
+% Câu 2: ĐSSS.
+% Câu 3: SSĐĐ.
+% Câu 4: ĐĐSĐ.
+% Câu 5: 0,5.
+% Câu 6: 34,6.
+% Câu 7: 5,82.
+% Câu 8: 30.
+% Câu 9: 8.
+% Câu 10: 1,07.
 
 \end{document}

@@ -1,36 +1,33 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Cực trị của hàm số}{Hàm số: Cực trị}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Kiểm tra cực trị của hàm số}{Hàm số: Cực trị}
-
-\questionLinesManual{5}{1}{Cho hàm số \( f(x) \) có bảng biến thiên như sau:
+\questionLinesManual{3}{1}{%
+Cho hàm số bậc ba \( y = f(x) \) có bảng biến thiên như sau:
 \begin{center}
 \begin{tikzpicture}[>=stealth]
-    \tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5]
-    {$x$ / 1, $y'$ / 1, $y$ / 2.5}
-    {$-\infty$, $0$, $2$, $+\infty$}
+    \tkzTabInit[nocadre=false,lgt=1.2,espcl=2.35]
+    {$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+    {$-\infty$, $-1$, $1$, $+\infty$}
     \tkzTabLine{ , +, 0, -, 0, + }
-    \tkzTabVar{-/$-\infty$, +/$1$, -/$-4$, +/$+\infty$}
+    \tkzTabVar{-/$-\infty$, +/$4$, -/$0$, +/$+\infty$}
 
 \end{tikzpicture}
 \end{center}
-Hàm số đã cho đạt cực tiểu tại điểm nào sau đây?}{%
+Điểm cực tiểu của đồ thị hàm số là:
+}{%
 \begin{tasks}(4)
-\task \( x = -4 \)
-\task \( x = 2 \)
-\task \( x = 1 \)
-\task \( x = 0 \)
+\task \((-1; 0)\)
+\task \((1; 0)\)
+\task \((-1; 4)\)
+\task \((1; 4)\)
 \end{tasks}
 }
 
-% ====== CÂU 3 ======
-\questionLinesManual{5}{2}{Cho hàm số \( y = f(x) \) có bảng biến thiên sau:
+\questionLinesManual{3}{2}{%
+Cho hàm số \( y = f(x) \) có bảng biến thiên sau:
 \begin{center}
 \begin{tikzpicture}[>=stealth]
     \tkzTabInit[nocadre=false,lgt=1.2,espcl=2]
@@ -41,7 +38,8 @@ Hàm số đã cho đạt cực tiểu tại điểm nào sau đây?}{%
 
 \end{tikzpicture}
 \end{center}
-Giá trị cực đại của hàm số \( y = f(x) \) là:}{%
+Giá trị cực đại của hàm số \( y = f(x) \) là:
+}{%
 \begin{tasks}(4)
 \task 0
 \task 1
@@ -50,16 +48,18 @@ Giá trị cực đại của hàm số \( y = f(x) \) là:}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{3}{Cho hàm số \( f(x) \) có bảng biến thiên như sau:
+\questionLinesManual{3}{3}{%
+Cho hàm số \( f(x) \) có bảng biến thiên như sau:
 \begin{center}
 \begin{tikzpicture}[>=stealth]
-    \tkzTabInit[nocadre=false,lgt=1.2,espcl=2.5]
+    \tkzTabInit[nocadre=false,lgt=1.2,espcl=2.35]
     {$x$ / 1, $f'(x)$ / 1}
     {$-\infty$, $-1$, $2$, $+\infty$}
     \tkzTabLine{ , +, 0, -, 0, + }
 \end{tikzpicture}
 \end{center}
-Hàm số đã cho đạt cực đại tại}{%
+Hàm số đã cho đạt cực đại tại
+}{%
 \begin{tasks}(4)
 \task \( x = -2 \)
 \task \( x = 2 \)
@@ -68,7 +68,28 @@ Hàm số đã cho đạt cực đại tại}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{4}{Cho hàm số \( y = f(x) \) xác định trên \(\mathbb{R} \setminus \{1\}\) có bảng xét dấu như sau:
+\questionLinesManual{3}{4}{%
+Cho hàm \( f(x) \) liên tục trên \( \mathbb{R} \) có bảng xét dấu như sau:
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+    \tkzTabInit[nocadre=false,lgt=1.2,espcl=2.35]
+    {$x$ / 1, $f'(x)$ / 1}
+    {$-\infty$, $0$, $3$, $+\infty$}
+    \tkzTabLine{ , +, d, -, 0, + }
+\end{tikzpicture}
+\end{center}
+Hàm số có bao nhiêu điểm cực trị
+}{%
+\begin{tasks}(4)
+\task 3
+\task 1
+\task 0
+\task 2
+\end{tasks}
+}
+
+\questionLinesManual{3}{5}{%
+Cho hàm số \( y = f(x) \) liên tục trên \(\mathbb{R} \setminus \{1\}\) có bảng xét dấu như sau:
 \begin{center}
 \begin{tikzpicture}[>=stealth]
     \tkzTabInit[nocadre=false,lgt=1.2,espcl=2]
@@ -77,7 +98,8 @@ Hàm số đã cho đạt cực đại tại}{%
     \tkzTabLine{ , -, d, +, 0, -, d, + }
 \end{tikzpicture}
 \end{center}
-Hàm số có bao nhiêu điểm cực trị}{%
+Hàm số có bao nhiêu điểm cực trị
+}{%
 \begin{tasks}(4)
 \task 0
 \task 1
@@ -86,54 +108,53 @@ Hàm số có bao nhiêu điểm cực trị}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{5}{Cho hàm số \( y = ax^3 + bx^2 + cx + d \) (\( a, b, c, d \in \mathbb{R} \)) có đồ thị như hình vẽ bên. Số điểm cực trị của hàm số này là
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.8]
-    % Hệ trục tọa độ
-    \draw[->] (-3.5,0) -- (3.5,0) node[below] {$x$};
-    \draw[->] (0,-3.5) -- (0,3.5) node[right] {$y$};
-    \node[above left] at (0,0) {$O$};
-    
-    
-    % Vẽ đồ thị hàm bậc 3 y = x^3 - 3x
-    \draw[thick, color=black!80, samples=150, domain=-2.1:2.1] 
-        plot (\x, {\x*\x*\x - 3*\x});
-    
-\end{tikzpicture}
-\end{center}}{%
+\questionLinesManual{5}{6}{%
+Cho hàm số \( y = f(x) \) có đồ thị như hình vẽ. Điểm cực tiểu của đồ thị hàm số đã cho là
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-2.4,0)--(3.25,0) node[below] {$x$};
+\draw[->] (0,-5)--(0,2.25) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-2.4,-5) rectangle (3,2);
+\draw[thick,black!85,samples=180,domain=-2.4:3] plot (\x,{(\x)^3-3*\x-2});
+\draw[dashed,black!55] (1,0)--(1,-4)--(0,-4);
+
+\end{scope}
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (-1,0) {$-1$};
+\node[left] at (0,-4) {$-4$};
+\end{tikzpicture}\end{center}
+
+}{%
 \begin{tasks}(4)
-\task 3
-\task 2
-\task 0
-\task 1
+\task $-1$
+\task $1$
+\task $(2; 0)$
+\task $(1; -4)$
 \end{tasks}
 }
 
-\questionLinesManual{5}{6}{Cho hàm số \( y = f(x) \) có đồ thị như hình vẽ
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.8]
-    % Hệ trục tọa độ
-    \draw[->] (-3.5,0) -- (3.5,0) node[below] {$x$};
-    \draw[->] (0,-3.5) -- (0,3.5) node[right] {$y$};
-    \node[above left] at (0,0) {$O$};
-    
-    % Đánh dấu các điểm trên trục
-    \node[below] at (-1,0) {$-1$};
-    \node[below] at (1,0) {$1$};
-    \node[right] at (0,-2) {$-2$};
-    \node[left] at (0,2) {$2$};
-    
-    % Vẽ đồ thị hàm số bậc 3 y = x^3 - 3x
-    \draw[thick, color=black!80, samples=150, domain=-3:-0.3] 
-       plot (\x, {(\x*\x + 1)/\x});
-    \draw[thick, color=black!80, samples=150, domain=0.3:3] 
-       plot (\x, {(\x*\x + 1)/\x});
-    % Đường nét đứt
-    \draw[dashed] (-1,0) -- (-1,-2) -- (0,-2);
-    \draw[dashed] (1,0) -- (1,2)-- (0,2);
-\end{tikzpicture}
-\end{center}
-Giá trị cực tiểu của hàm số đã cho là}{%
+\questionLinesManual{5}{7}{%
+Cho hàm số \( y = f(x) \) có đồ thị như hình vẽ
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-3,0)--(3.25,0) node[below] {$x$};
+\draw[->] (0,-4)--(0,4.25) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-3,-4) rectangle (3,4);
+\draw[thick,black!85,samples=180,domain=-3:-0.08] plot (\x,{\x+1/\x});
+\draw[thick,black!85,samples=180,domain=0.08:3] plot (\x,{\x+1/\x});
+\draw[dashed,black!55] (-1,0)--(-1,-2)--(0,-2);
+\draw[dashed,black!55] (1,0)--(1,2)--(0,2);
+
+\end{scope}
+\node[below] at (-1,0) {$-1$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,-2) {$-2$};
+\node[left] at (0,2) {$2$};
+\end{tikzpicture}\end{center}
+
+Giá trị cực tiểu của hàm số đã cho là
+}{%
 \begin{tasks}(4)
 \task 1
 \task $-1$
@@ -142,16 +163,52 @@ Giá trị cực tiểu của hàm số đã cho là}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{7}{Cho hàm số \( y = x^3 - 3x^2 + 2 \). Mệnh đề nào dưới đây đúng?}{%
-\begin{tasks}(2)
-\task Hàm số đạt cực tiểu tại điểm \( x = 0 \)
-\task Hàm số đạt cực đại tại điểm \( M(0; 2) \)
-\task Hàm số đạt cực đại tại điểm \( x = 0 \)
-\task Hàm số đạt cực đại tại điểm \( x = 2 \)
+\questionLinesManual{5}{8}{%
+Cho hàm số \( y = ax^3 + bx^2 + cx + d \) (\( a, b, c, d \in \mathbb{R} \)) có đồ thị như hình vẽ bên. Số điểm cực trị của hàm số này là
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-2.5,0)--(2.75,0) node[below] {$x$};
+\draw[->] (0,-3)--(0,3.25) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-2.5,-3) rectangle (2.5,3);
+\draw[thick,black!85,samples=180,domain=-2.5:2.5] plot (\x,{(\x)^3-3*\x});
+
+\end{scope}
+\end{tikzpicture}\end{center}
+
+}{%
+\begin{tasks}(4)
+\task 3
+\task 2
+\task 0
+\task 1
 \end{tasks}
 }
 
-\questionLinesManual{5}{8}{Hàm số \( y = \dfrac{2x + 3}{x + 1} \) có bao nhiêu điểm cực trị?}{%
+\questionLinesManual{5}{9}{%
+Đồ thị hàm số \( y = x^3 - 6x^2 + 9x - 1 \) có toạ độ điểm cực đại là
+}{%
+\begin{tasks}(4)
+\task \( (3; 0) \)
+\task \( (3; 1) \)
+\task \( (1; 4) \)
+\task \( (1; 3) \)
+\end{tasks}
+}
+
+\questionLinesManual{5}{10}{%
+Số điểm cực tiểu của hàm số \( f(x) = x^4 - x^2 + 2 \) là
+}{%
+\begin{tasks}(4)
+\task 2
+\task 4
+\task 1
+\task 3
+\end{tasks}
+}
+
+\questionLinesManual{5}{11}{%
+Hàm số \( y = \dfrac{2x + 3}{x + 1} \) có bao nhiêu điểm cực trị?
+}{%
 \begin{tasks}(4)
 \task 1
 \task 3
@@ -160,41 +217,149 @@ Giá trị cực tiểu của hàm số đã cho là}{%
 \end{tasks}
 }
 
-\questionLinesManual{5}{9}{Cho hàm số \( f(x) \) có đạo hàm \( f'(x) = x^3(x-1)(x-2) \), \( \forall x \in \mathbb{R} \). Số điểm cực trị của hàm số đã cho là}{%
+\questionLinesManual{5}{12}{%
+Hàm số \( y = \dfrac{1}{3}x^3 + x^2 - 3x + 1 \) đạt cực tiểu tại điểm
+}{%
+\begin{tasks}(4)
+\task $x = -1$
+\task $x = 1$
+\task $x = -3$
+\task $x = 3$
+\end{tasks}
+}
+
+\questionLinesManual{5}{13}{%
+Cho hàm số \( y = f(x) \) liên tục trên \( \mathbb{R} \) và có đạo hàm  
+\( f'(x) = (x+1)^3(x-1)(x-2). \) 
+Số điểm cực trị của hàm số đã cho là
+}{%
 \begin{tasks}(4)
 \task 1
 \task 3
+\task 2
+\task 0
+\end{tasks}
+}
+
+\questionLinesManual{5}{14}{%
+Cho hàm số \( y = f(x) \) xác định trên \( \mathbb{R} \) và có đạo hàm  
+\( f'(x) = x^{2024}(3-x), \quad \forall x \in \mathbb{R}. \) 
+Hàm số đã cho có mấy điểm cực trị?
+}{%
+\begin{tasks}(4)
+\task 3
+\task 0
+\task 2
+\task 1
+\end{tasks}
+}
+
+\questionLinesManual{5}{15}{%
+Cho hàm số \( f(x) \) có đạo hàm  
+\( f'(x) = x(x-1)(x-2)^2, \quad \forall x \in \mathbb{R}. \)  
+Số điểm cực trị của hàm số đã cho là
+}{%
+\begin{tasks}(4)
 \task 5
 \task 2
+\task 1
+\task 3
 \end{tasks}
 }
 
-\questionLinesManual{5}{10}{Cho hàm số \( y = f(x) \) có đạo hàm trên \( \mathbb{R} \). Biết hàm số \( y = f'(x) \) có đồ thị như hình vẽ. Phát biểu nào sau đây là đúng?
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.8]
-    % Hệ trục tọa độ
-    \draw[->] (-3.5,0) -- (3.5,0) node[below] {$x$};
-    \draw[->] (0,-2) -- (0,3.5) node[right] {$y$};
-    \node[above left] at (0,0) {$O$};
-    
-    % Đánh dấu các điểm
-    \node[below] at (-2,0) {$-2$};
-    \node[below] at (1,0) {$1$};
-    \node[right] at (0,2) {$2$};
-    
-    % Vẽ đồ thị f'(x) là parabol hướng xuống có nghiệm tại x = -2 và x = 1
-    \draw[thick, color=black!80, samples=150, domain=-2.3:1.3] 
-        plot (\x, {-(\x+2)*(\x-1)});
-    
-    \node[right] at (1.5,2) {$y = f'(x)$};
-\end{tikzpicture}
-\end{center}}{%
-\begin{tasks}(1)
-\task Hàm số \( y = f(x) \) đạt cực đại tại \( x_1 = -2 \) và đạt cực tiểu tại \( x_2 = 1 \).
-\task Hàm số \( y = f(x) \) đạt cực tiểu tại hai điểm \( x_1 = -2 \) và \( x_2 = 1 \).
-\task Hàm số \( y = f(x) \) đạt cực đại tại hai điểm \( x_1 = -2 \) và \( x_2 = 1 \).
-\task Hàm số \( y = f(x) \) đạt cực tiểu tại \( x_1 = -2 \) và đạt cực đại tại \( x_2 = 1 \).
+\questionLinesManual{5}{16}{%
+Cho hàm số \( f(x) \) có đạo hàm  
+\( f'(x) = x(1-x)^2 (3-x)^3 (x-2)^4 \)
+với mọi \( x \in \mathbb{R} \). Điểm cực tiểu của hàm số đã cho là
+}{%
+\begin{tasks}(4)
+\task \( x = 2 \)
+\task \( x = 3 \)
+\task \( x = 0 \)
+\task \( x = 1 \)
 \end{tasks}
 }
 
-\end{document}ô
+\questionTrueFalse{6}{17}{%
+Biết rằng hàm số \( f(x) = 2x^3 + ax^2 - 6x + b \) ( \( a \) và \( b \) là hằng số thực) đạt cực trị bằng 4 tại \( x = 1 \).
+}{%
+\textbf{a)} & Giá trị của \( a + b \) bằng 8. & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số đạt cực đại tại \( x = 1 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & \( x = -1 \) là một điểm cực trị của hàm số \( f(x) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Giá trị cực tiểu của hàm số \( f(x) \) bằng 12. & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{6}{18}{%
+Cho hàm số \( y = x + \dfrac{1}{x} \).
+}{%
+\textbf{a)} & Hàm số đồng biến trên các khoảng \((-1; 0)\) và \((0; 1)\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số nghịch biến trên các khoảng \((-\infty; -1)\) và \((1; +\infty)\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & Hàm số đạt cực đại tại \(x = -1\) và \(y_{CD} = y(-1) = -2\). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Hàm số đạt cực tiểu tại \(x = 1\) và \(y_{CT} = y(1) = 2\). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{6}{19}{%
+Cho hàm số \( f(x) = |x| = \begin{cases} x & \text{khi } x \geq 0 \\ -x & \text{khi } x < 0 \end{cases} \) và có đồ thị như hình vẽ.
+\begin{center}\begin{tikzpicture}[>=stealth,scale=0.68,every node/.style={font=\small}]
+\draw[->] (-3,0)--(3.25,0) node[below] {$x$};
+\draw[->] (0,-0.5)--(0,3.25) node[right] {$y$};
+\node[below left] at (0,0) {$O$};
+\begin{scope}\clip (-3,-0.5) rectangle (3,3);
+\draw[thick,black!85,samples=180,domain=-3:3] plot (\x,{abs(\x)});
+
+\end{scope}
+\end{tikzpicture}\end{center}
+
+Xét tính đúng sai của các mệnh đề sau:
+}{%
+\textbf{a)} & Hàm số \( f(x) \) có \( f'(0) = 0 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số \( f(x) \) không có đạo hàm tại điểm \( x = 0 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & Hàm số \( f(x) \) đạt cực tiểu tại điểm \( x = 0 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & Giá trị cực tiểu của hàm số \( f(x) \) bằng 0. & $\bigcirc$ & $\bigcirc$ \\
+}
+
+\questionTrueFalse{6}{20}{%
+Cho hàm số \( y = f(x) \) có đạo hàm \( f'(x) = x^2(x+1)^3(4-x) \) với mọi \( x \in \mathbb{R} \). Các mệnh đề sau đúng hay sai
+}{%
+\textbf{a)} & Hàm số có 3 điểm cực trị. & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{b)} & Hàm số \( f(x) \) đạt cực đại tại điểm \( x = 4 \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{c)} & \( f(4) > f(5) > f(6) \). & $\bigcirc$ & $\bigcirc$ \\
+\hline
+\textbf{d)} & \( f(0) < f(1) < f(3) \). & $\bigcirc$ & $\bigcirc$ \\
+}
+
+% ================================================================
+% ĐÁP ÁN (Đúng/Sai theo thứ tự a, b, c, d)
+% Câu 1: B.
+% Câu 2: A.
+% Câu 3: D.
+% Câu 4: D.
+% Câu 5: C.
+% Câu 6: D.
+% Câu 7: D.
+% Câu 8: B.
+% Câu 9: D.
+% Câu 10: A.
+% Câu 11: C.
+% Câu 12: B.
+% Câu 13: B.
+% Câu 14: D.
+% Câu 15: B.
+% Câu 16: C.
+% Câu 17: Đ S Đ S.
+% Câu 18: S S Đ Đ.
+% Câu 19: S Đ Đ Đ.
+% Câu 20: S Đ Đ Đ.
+
+\end{document}

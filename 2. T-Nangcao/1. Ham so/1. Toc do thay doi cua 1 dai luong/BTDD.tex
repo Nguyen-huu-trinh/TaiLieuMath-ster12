@@ -1,61 +1,109 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tốc độ thay đổi của một đại lượng}{Hàm số: Tốc độ thay đổi của một đại lượng}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{BTDD tốc độ thay đổi một đại lượng}{Hàm số: Tốc độ thay đổi đại lượng}
-
-% --- CÂU 1---
-\questionTrueFalse{0}{1}{Sau \( x \) tháng kể từ khi hãng xe buýt STER được khởi chạy tại thành phố MT, số lượng người sử dụng xe buýt này được biểu thị bởi hàm số  
+% Nguồn: 1-BTDD-1. Điều chỉnh mệnh đề để rõ nghĩa, giữ dữ kiện và hình gốc.
+\questionTrueFalse{0}{1}{%
+Sau \( x \) tháng kể từ khi hãng xe buýt STER được khởi chạy tại thành phố MT, số lượng người sử dụng xe buýt này được biểu thị bởi hàm số  
 \(N(x) = 4x^3 + 250x + 6000\) 
-(người). Biết rằng xe buýt được khởi chạy vào ngày 01/01/2026.}{
-    \textbf{a)} & Theo thời gian, số lượng người dùng xe buýt STER tại thành phố MT luôn tăng.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Trung bình số lượng người dùng xe buýt STER tại thành phố MT trong một tháng đạt giá trị nhỏ nhất bằng 1240 người/tháng (kết quả làm tròn đến hàng đơn vị).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Trung bình số lượng người dùng xe buýt STER tại thành phố MT trong một tháng đạt giá trị nhỏ nhất vào ngày 03/10/2026.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Tốc độ thay đổi trung bình số lượng người dùng xe buýt STER tại thành phố MT trong một tháng luôn tăng.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+(người). Biết rằng xe buýt được khởi chạy vào ngày 01/01/2026.
+}{%
+\textbf{a)} & Số lượng người dùng luôn tăng theo thời gian. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Đặt $A(x)=\dfrac{N(x)}x$, $x>0$. Giá trị nhỏ nhất của $A$ làm tròn đến hàng đơn vị là 1240 người/tháng. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & $A(x)$ đạt giá trị nhỏ nhất tại một thời điểm $x\in(9;10)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Đạo hàm $A^\prime(x)$ là hàm tăng trên $(0;+\infty)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 10 ---
-\questionTrueFalse{0}{2}{Số lượng cá thể vi khuẩn của một quần thể sau \( t \) giờ kể từ khi tiêm một loại thuốc được cho bởi công thức  
+% Nguồn: 1-BTDD-2. 
+\questionTrueFalse{0}{2}{%
+Số lượng cá thể vi khuẩn của một quần thể sau \( t \) giờ kể từ khi tiêm một loại thuốc được cho bởi công thức  
 \(P(t) = \dfrac{48t + 20}{t^2 + 1}\) 
-(triệu con vi khuẩn).}{
-    \textbf{a)} & Sau 2 giờ kể từ khi tiêm thuốc, quần thể này có 23,2 triệu con vi khuẩn.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Theo thời gian dài (có thể coi như tiến đến vô cùng), số lượng cá thể vi khuẩn của quần thể này sẽ tiến đến 0.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Sau 45 phút kể từ khi tiêm thuốc, số lượng cá thể vi khuẩn trong quần thể này đạt giá trị lớn nhất.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Sau 78 phút kể từ khi tiêm thuốc, tốc độ thay đổi số lượng cá thể vi khuẩn trong quần thể này đạt giá trị nhỏ nhất (kết quả làm tròn đến hàng đơn vị).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+(triệu con vi khuẩn).
+}{%
+\textbf{a)} & Sau 2 giờ kể từ khi tiêm thuốc, quần thể này có 23,2 triệu con vi khuẩn. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Theo thời gian dài (có thể coi như tiến đến vô cùng), số lượng cá thể vi khuẩn của quần thể này sẽ tiến đến 0. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Sau 45 phút kể từ khi tiêm thuốc, số lượng cá thể vi khuẩn trong quần thể này đạt giá trị lớn nhất. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Sau 78 phút kể từ khi tiêm thuốc, tốc độ thay đổi số lượng cá thể vi khuẩn trong quần thể này đạt giá trị nhỏ nhất (kết quả làm tròn đến hàng đơn vị). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 20 ---
-\questionShortAnswer{0}{3}{Vào đầu tháng 4/2016, Công ty F đã xả thải ra biển miền T, gây ra sự cố ô nhiễm môi trường nghiêm trọng, làm cá chết hàng loạt dọc bờ biển bốn tỉnh HT, QH, MT, và ST. Nguyên nhân được xác định là do công ty đã xả thải chưa qua xử lý, có chứa độc tố phenol, xyanua ra môi trường. Sự cố này đã gây ra những hậu quả nặng nề cho môi trường và người dân địa phương, đặc biệt là ngành thủy sản.
+% Nguồn: 1-BaiGiang-2. Điều chỉnh mệnh đề để rõ nghĩa, giữ dữ kiện và hình gốc.
+\questionTrueFalse{0}{3}{%
+Tỉ lệ phụ thuộc là thước đo tỉ lệ tổng số dân có độ tuổi phụ thuộc từ 0 đến 14 tuổi và trên 65 tuổi, so với tổng số dân có độ tuổi từ 15 đến 64 (độ tuổi lao động). Tỉ lệ này được các nhà kinh tế học quan tâm sâu sắc, do nếu tỉ lệ phụ thuộc tăng thì gánh nặng của nền kinh tế sẽ lớn hơn. Giả sử tại quốc gia Y, tỉ lệ phụ thuộc (đơn vị: phần trăm) trong thế kỉ 21 được dự báo bởi công thức:
 
-Công ty F muốn chi ra \( C \) triệu đồng để xử lý \( p\% \) lượng hóa chất có trong nước thải của nhà máy này, với biểu thức liên hệ giữa \( C \) và \( p \) là \( C(p) = \dfrac{310p}{(10 + p)(100 - p)} \). Tại giá trị \( p \) mà tốc độ tăng số tiền cần chi cho việc xử lý hóa chất đạt giá trị nhỏ nhất, công ty cần chi ra bao nhiêu triệu đồng để xử lý hóa chất (kết quả làm tròn đến hàng phần trăm)?}
+\[R(t) = 0,00713t^4 - 0,175t^3 + 1,582t^2 + 0,84t + 17,1,\]
 
-% --- CÂU 21 ---
-\questionShortAnswer{0}{4}{Trong một thử nghiệm về việc học tiếng Anh, thời gian cần thiết để một bạn học sinh khá học được phiên âm của \( n \) từ vựng mới được mô hình hóa bởi hàm số \( f(n) = 4n\sqrt{n-4} \) (đơn vị: giây). Khi tốc độ học phiên âm của bạn học sinh đạt mức thấp nhất, thì khi đó bạn học sinh sẽ học được phiên âm của một từ vựng trong trung bình là bao nhiêu giây?}
+trong đó \( t \) là số thập kỉ tính từ năm 2001 (\( 0 \leq t \leq 10 \)).
+}{%
+\textbf{a)} & $R^\prime(t)=0{,}02852t^3-0{,}525t^2+3{,}164t+0{,}84$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tỉ lệ phụ thuộc luôn tăng trên $[0;10]$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Tốc độ thay đổi tỉ lệ phụ thuộc đạt giá trị lớn nhất trên $[0;10]$ vào năm 2054. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & $R(0)=17{,}1\%$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
 
-% --- CÂU 23 ---
-\questionShortAnswer{0}{5}{Tại cửa hàng thời trang STER Shop, chủ STER muốn theo dõi hiệu suất làm việc của các bạn nhân viên đóng gói của cửa hàng. Ông chủ thấy rằng sau \( x \) giờ kể từ khi vào ca làm việc, một nhân viên đóng gói sẽ đóng xong được \( f(x) = -x^3 + 6x^2 + 15x \) sản phẩm. Ngoài ra, trong ca làm việc, ông chủ sẽ cho phép các bạn nhân viên nghỉ giải lao 15 phút, và ông thấy rằng sau \( x \) giờ kể từ khi kết thúc giải lao, một nhân viên đóng gói sẽ đóng xong được \( g(x) = -\dfrac{1}{3}x^3 + x^2 + 23x \) sản phẩm. Biết rằng ca làm việc bắt đầu vào lúc 13 giờ và kết thúc lúc 17 giờ 45 phút, và trong ca làm sẽ có 1 lần nghỉ giải lao 15 phút. Hỏi để các bạn nhân viên đóng gói được nhiều sản phẩm nhất khi ca làm kết thúc, thời gian nghỉ giải lao cần bắt đầu sau bao nhiêu giờ kể từ khi bắt đầu ca làm việc (kết quả làm tròn đến hàng phần trăm)?}
+% Nguồn: 1-BaiGiang-5. 
+\questionTrueFalse{0}{4}{%
+Nhà sách STER ước tính rằng nếu bán được \( x \) trăm sản phẩm trong một tháng, khi đó lợi nhuận hàng tháng của công ty này được mô hình hóa bởi hàm số \( P(x) = 2025(15-x)(x-2) \) (đơn vị: nghìn đồng).
+}{%
+\textbf{a)} & Nếu nhà sách bán STER được ít hơn 2 sản phẩm hoặc nhiều hơn 15 sản phẩm thì công ty này sẽ bị lỗ. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Hàm số biểu diễn lợi nhuận biên của nhà sách STER là \( P'(x) = 2025(17-2x) \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Lợi nhuận lớn nhất mà nhà sách STER có thể đạt được là 85,5 triệu đồng (kết quả làm tròn đến hàng phần mười). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Lợi nhuận biên của Nhà sách STER giảm dần khi \( x \) tăng dần. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+
+% Nguồn: 1-BTDD-3. 
+\questionShortAnswer{0}{5}{%
+Vào đầu tháng 4/2016, Công ty F đã xả thải ra biển miền T, gây ra sự cố ô nhiễm môi trường nghiêm trọng, làm cá chết hàng loạt dọc bờ biển bốn tỉnh HT, QH, MT, và ST. Nguyên nhân được xác định là do công ty đã xả thải chưa qua xử lý, có chứa độc tố phenol, xyanua ra môi trường. Sự cố này đã gây ra những hậu quả nặng nề cho môi trường và người dân địa phương, đặc biệt là ngành thủy sản.
+
+Công ty F muốn chi ra \( C \) triệu đồng để xử lý \( p\% \) lượng hóa chất có trong nước thải của nhà máy này, với biểu thức liên hệ giữa \( C \) và \( p \) là \( C(p) = \dfrac{310p}{(10 + p)(100 - p)} \). Tại giá trị \( p \) mà tốc độ tăng số tiền cần chi cho việc xử lý hóa chất đạt giá trị nhỏ nhất, công ty cần chi ra bao nhiêu triệu đồng để xử lý hóa chất (kết quả làm tròn đến hàng phần trăm)?
+}
+
+% Nguồn: 1-BTDD-4. Làm rõ đại lượng cần tối thiểu hóa là đạo hàm thời gian theo số từ; thêm quy tắc làm tròn.
+\questionShortAnswer{0}{6}{%
+Trong một thử nghiệm về việc học tiếng Anh, thời gian cần thiết để một bạn học sinh khá học được phiên âm của \( n \) từ vựng mới được mô hình hóa bởi hàm số \( f(n) = 4n\sqrt{n-4} \) (đơn vị: giây). Khi tốc độ tăng thời gian học $f^\prime(n)$ đạt mức thấp nhất, thì khi đó bạn học sinh sẽ học được phiên âm của một từ vựng trong trung bình là bao nhiêu giây? Xét $n$ là biến thực $n>4$ trong mô hình. Làm tròn đến hàng phần trăm.
+}
+
+% Nguồn: 1-BTDD-5. 
+\questionShortAnswer{0}{7}{%
+Tại cửa hàng thời trang STER Shop, chủ STER muốn theo dõi hiệu suất làm việc của các bạn nhân viên đóng gói của cửa hàng. Ông chủ thấy rằng sau \( x \) giờ kể từ khi vào ca làm việc, một nhân viên đóng gói sẽ đóng xong được \( f(x) = -x^3 + 6x^2 + 15x \) sản phẩm. Ngoài ra, trong ca làm việc, ông chủ sẽ cho phép các bạn nhân viên nghỉ giải lao 15 phút, và ông thấy rằng sau \( x \) giờ kể từ khi kết thúc giải lao, một nhân viên đóng gói sẽ đóng xong được \( g(x) = -\dfrac{1}{3}x^3 + x^2 + 23x \) sản phẩm. Biết rằng ca làm việc bắt đầu vào lúc 13 giờ và kết thúc lúc 17 giờ 45 phút, và trong ca làm sẽ có 1 lần nghỉ giải lao 15 phút. Hỏi để các bạn nhân viên đóng gói được nhiều sản phẩm nhất khi ca làm kết thúc, thời gian nghỉ giải lao cần bắt đầu sau bao nhiêu giờ kể từ khi bắt đầu ca làm việc (kết quả làm tròn đến hàng phần trăm)?
+}
+
+% Nguồn: 1-BTVN-4. 
+\questionShortAnswer{0}{8}{%
+Một bao cát nặng 100g bị rách ở đáy bao. Người ta mô hình hóa lượng cát còn lại trong bao cát này sau \( t \) giây kể từ khi bao cát bị rách bởi hàm số  
+\(S(t) = 100\left(1 - \dfrac{t^2}{15}\right)^3\)
+(đơn vị: gam). Biết rằng cát chảy ra khỏi bao nhanh nhất tại thời điểm \( t = a \) giây kể từ khi bao cát bị rách. Giá trị của \( a^6 \) bằng bao nhiêu? Chỉ xét thời gian cát còn trong bao, $0\le t\le\sqrt{15}$.
+}
+
+% Nguồn: 1-BTVN-7. 
+\questionShortAnswer{0}{9}{%
+Nhiệt độ cơ thể \( T \) (tính bằng độ Celsius) của một người bị cảm có thể được mô hình hóa bởi hàm số  
+\(T(t) = \dfrac{5}{9} \left( \dfrac{12t}{t^2 + 8} + 66,6 \right),\)
+trong đó \( t \) là số giờ kể từ khi một người bắt đầu có dấu hiệu của việc bị cảm.  
+Biết rằng tại thời điểm \( t = a \) giờ thì nhiệt độ cơ thể của người này là cao nhất, và tại thời điểm \( t = b \) giờ thì nhiệt độ cơ thể của người này giảm nhanh nhất. Giá trị của \( a + b \) bằng bao nhiêu (kết quả làm tròn đến hàng phần trăm)?
+}
+
+% Nguồn: 1-BTVN-9. 
+\questionShortAnswer{0}{10}{%
+Nhiệt độ của một nồi trà sau khi bỏ vào tủ đông mềm \( t \) phút được mô hình hóa bởi hàm số  
+\(T(t) = \dfrac{1300}{t^2 + 2t + 25}\)
+(đơn vị: độ Celsius). Hỏi sau bao nhiêu phút kể từ khi nồi trà được bỏ vào tủ đông mềm thì nhiệt độ của nó sẽ giảm nhanh nhất (kết quả làm tròn đến hàng phần trăm)?
+}
 
 
-
-
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: ĐSĐĐ.
+% Câu 2: ĐĐSĐ.
+% Câu 3: ĐĐSĐ.
+% Câu 4: SĐSĐ.
+% Câu 5: 2,94.
+% Câu 6: 4,62.
+% Câu 7: 3,04.
+% Câu 8: 27.
+% Câu 9: 7,73.
+% Câu 10: 1,83.
 
 \end{document}

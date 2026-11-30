@@ -1,108 +1,76 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tốc độ nước dâng}{Hàm số: Tốc độ nước dâng}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{BTDD ứng dụng khảo sát đồ thị hàm số}{Hàm số: Ứng dụng đồ thị}
-
-% --- CÂU 1 ---
-\questionTrueFalse{0}{1}{Chi phí nhiên liệu của một chiếc tàu chạy trên sông được chia làm hai phần. Phần thứ nhất không phụ thuộc vào vận tốc và bằng 600 nghìn đồng trên 1 giờ. Phần thứ hai tỉ lệ thuận với lập phương của vận tốc, khi \( v = 12 \, (\text{km/giờ}) \) thì phần thứ hai bằng 45 nghìn đồng/giờ. Xét tính đúng sai của các mệnh đề sau:}{
-    \textbf{a)} & Khi vận tốc \( v = 12 \, (\text{km/giờ}) \) thì chi phí nguyên liệu cho phần thứ nhất trên 1 km đường sông là 50000 đồng.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+% Nguồn: new. Chuyển từ 6-BTDD-1 sang đúng–sai, giữ nguyên hình Hinhnon.png.
+\questionTrueFalse{0}{1}{%
+Anh Huy có một bể nước hình nón ngược với bán kính đáy bằng 2 m và chiều cao bằng 6 m. Ban đầu bể không có nước. Anh Huy tiến hành bơm nước vào bể với tốc độ không đổi \( 3 \, \text{m}^3 / \text{phút} \).
+Xét các mệnh đề sau.
+\begin{center}
     
-    \textbf{b)} & Hàm số xác định tổng chi phí nguyên liệu trên 1 km đường sông với vận tốc \( x \, (\text{km/h}) \) là  
-    \[f(x) = \dfrac{600}{x} + \dfrac{5}{192}x^3 \quad (\text{đơn vị: nghìn đồng}).\]
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \includegraphics[width=.43\linewidth,height=2.65cm,keepaspectratio]{../images/Hinhnon.png}
     
-    \textbf{c)} & Khi vận tốc \( v = 24 \, (\text{km/giờ}) \) thì tổng chi phí nguyên liệu trên 1 km đường sông là 40000 đồng.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Vận tốc của tàu để tổng chi phí nguyên liệu trên 1 km đường sông nhỏ nhất là \( v = 20 \, (\text{km/giờ}). \)
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+\end{center}
+}{%
+\textbf{a)} & Khi nước cao $h$ m thì bán kính mặt nước là $r=\dfrac h3$ m. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Thể tích nước là $V(h)=\dfrac{\pi h^3}{9}$ m$^3$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Sau 4 phút, độ cao nước là $h=\sqrt[3]{\dfrac{324}{\pi}}$ m. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Sau 4 phút, tốc độ dâng làm tròn đến hàng phần mười là $0{,}4$ m/phút. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 3 ---
-\questionTrueFalse{0}{2}{Tại trang trại bò của bác Ba, người ta thống kê số lượng lít sữa thu được mỗi tuần sau \( t \) tuần (\( t \geq 1 \)) và thu được bảng dữ liệu sau:  
-
-\begin{table}[h!]
-\centering
-\renewcommand{\arraystretch}{2.0} % Tăng khoảng cách dòng để các phân số không bị dính vào đường kẻ
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
-$t$ (tuần) & 5 & 10 & 15 & 20 & 25 \\ \hline
-\begin{tabular}[c]{@{}c@{}}Lượng sữa \ (lít)\end{tabular} & 130 & $\dfrac{2040}{13}$ & $\dfrac{1520}{9}$ & $\dfrac{4040}{23}$ & 180 \\ \hline
-\end{tabular}
-\end{table}
-
-Biết rằng hàm số mô tả lượng sữa thu được trong trang trại có dạng \( y = \dfrac{at + b}{ct + d} \) (\( ad - bc \neq 0, c \neq 0 \)).}{
-    \textbf{a)} & Hàm số mô tả lượng sữa thu được trong trang trại bò của bác Ba sau \( t \) tuần có dạng \( y = \dfrac{200t + 40}{t + 3} \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+% Nguồn: new. Chuyển từ 6-BTDD-2 sang đúng–sai, giữ nguyên hình Chopcut.png.
+\questionTrueFalse{0}{2}{%
+Thầy H có một cái bể hình chóp cụt đều với đáy dưới lớn hơn là hình vuông cạnh bằng 60 cm, đáy trên có cạnh bằng 30 cm và chiều cao bằng 100 cm. Ban đầu bể không có nước. Thầy H tiến hành bơm nước vào bể với tốc độ không đổi \( 2000 \, \text{cm}^3/\text{phút} \).  
+ Xét các mệnh đề sau.
+\begin{center}
     
-    \textbf{b)} & Tại thời điểm tuần thứ 12, lượng sữa thu được là 162 lít.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
+    \includegraphics[width=.43\linewidth,height=2.65cm,keepaspectratio]{../images/Chopcut.png}
     
-    \textbf{c)} & Lượng sữa thu được trong trang trại không vượt quá 190 lít.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Kể từ tuần 8, lượng sữa thu được trong trang trại vượt quá 150 lít.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+\end{center}
+}{%
+\textbf{a)} & Khi nước cao $h$ cm, diện tích mặt nước là $(60-0{,}3h)^2$ cm$^2$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & $V(h)=3600h-18h^2+0{,}03h^3$ cm$^3$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Sau 10 phút, mực nước cao 10 cm. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Sau 10 phút, tốc độ dâng lớn hơn $0{,}6$ cm/phút. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% --- CÂU 10 ---
-\questionShortAnswer{0}{3}{Anh Huy tham dự giải "Đi bộ vì cuộc sống xanh" năm 2026. Quãng đường anh đi được biểu diễn bằng hàm số \( s(t) = at^3 + bt^2 + ct + d \) với \( a \neq 0 \) có đồ thị như hình bên. Trong đó \( t \) được tính bằng giờ \( (0 \leq t \leq 3) \), \( s \) là quãng đường tính bằng \( km \). Khi đó vận tốc tối đa của anh Huy đạt được trong quá trình đi bộ là bao nhiêu \( km/h \)?
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.5]
-    % Vẽ hệ trục
-    \draw[->] (-2,0) -- (6,0) node[below] {$t$};
-    \draw[->] (0,-1) -- (0,12) node[right] {$s$};
-    \node[below left] at (0,0) {$O$};
-    
-    % Đánh dấu các mốc
-    \draw (2,0.1) -- (2,-0.1) node[below] {$2$};
-    \draw (3,0.1) -- (3,-0.1) node[below] {$3$};
-    \draw (0.1,54/5) -- (-0.1,54/5) node[left] {$\dfrac{54}{5}$};
-    \draw (0.1,8)--(-0.1,8) node[left] {$8$};
-    % Vẽ đồ thị hàm số bậc 3
-    \draw[ultra thick, samples=100, domain=-1:4.55] 
-       plot (\x, {-4/5*\x*\x*\x + 18/5*\x*\x});
-    
-    \draw[dashed] (2,0) -- (2,8) -- (0,8);
-    \draw[dashed] (3,0) -- (3,54/5) -- (0,54/5);
-    
-\end{tikzpicture}
-\end{center}}
+% Nguồn: new. Bổ sung bể trụ đứng; hình mới đi kèm.
+\questionShortAnswer{0}{3}{%
+Bể trụ đứng bán kính 50 cm được bơm 5 lít/phút. Tốc độ dâng mực nước bằng bao nhiêu cm/phút? Làm tròn đến hàng phần trăm.\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,3) ellipse (1.4cm and .35cm);\draw[thick] (-1.4,0)--(-1.4,3) (1.4,0)--(1.4,3);\draw[thick] (0,0) ellipse (1.4cm and .35cm);\draw (0,0)--(1.4,0);\node[above] at (.7,0) {$r$};\node[right] at (1.4,1.5) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}
 
-% --- CÂU 13 ---
-\questionShortAnswer{0}{4}{Một máy bay trình diễn có đường bay gắn với hệ trục \( Oxy \) được mô phỏng như hình vẽ, trục \( Ox \) gắn với mặt đất. Đường bay có dạng là một phần của đồ thị hàm số phân thức bậc hai trên bậc nhất \( y = f(x) \) có đường tiệm cận đứng là \( x = 2 \). \( G \) là giao điểm của đường tiệm cận xiên của đồ thị hàm số \( y = f(x) \) và trục \( Ox \) được gọi là điểm giới hạn. Biết rằng máy bay xuất phát tại vị trí \( A \) cách gốc tọa độ \( O \) một khoảng 2,5 đơn vị và máy bay khi ở vị trí cao nhất cách điểm xuất phát 1,5 đơn vị theo phương song song với trục \( Ox \) và cách mặt đất 4,5 đơn vị. Vị trí máy bay tiếp đất cách điểm giới hạn một khoảng bằng bao nhiêu?
+% Nguồn: new. Bổ sung bể bán cầu; hình mặt cắt riêng.
+\questionShortAnswer{0}{4}{%
+Bát có lòng là nửa hình cầu bán kính 100 cm, đáy cong ở dưới và miệng nằm ngang. Bơm nước vào 30 lít/phút. Khi mực nước cao 50 cm từ điểm thấp nhất, tốc độ dâng bằng bao nhiêu cm/phút? Làm tròn đến hàng phần trăm.\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.8]
+\fill[blue!15] (-1.732,-1)--(1.732,-1) arc[start angle=-30,end angle=-150,radius=2];\draw[thick] (-2,0) arc[start angle=180,end angle=360,radius=2];\draw[dashed] (-2,0)--(2,0);\draw[blue] (-1.732,-1)--(1.732,-1);\draw[<->] (2.4,-2)--(2.4,-1) node[midway,right] {$h$};\node[above] at (0,0) {Mặt cắt qua tâm};
+\end{tikzpicture}%
+}\end{center}
+}
 
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.8]
-    % Vẽ hệ trục
-    \draw[->] (-3,0) -- (12,0) node[below] {$x$};
-    \draw[->] (0,-1) -- (0,6) node[right] {$y$};
-    \node[below left] at (0,0) {$O$};
-    
-    % Đánh dấu các mốc
-    \draw (2,0.1) -- (2,-0.1) node[below left] {$2$};
-    
-    % Vẽ đồ thị hàm số
-    \draw[thick, samples=100, domain=2.44:10.8] 
-        plot (\x, {(-2*\x*\x + 25*\x - 50)/(2*\x - 4)});
-    \draw[dashed, samples=100, domain=3:11.2] 
-        plot (\x, {-\x + 10.5});
-    % Đường tiệm cận
-    \draw[dashed] (2,-1) -- (2,6) ;
-    
-    
-    % Điểm A, G
-    \fill (2.5,0) circle (3pt) node[above right] {$A$};
-    \fill (4,4.5) circle (3pt) node[above] {$B$};
-    \fill (10.5,0) circle (3pt) node[above] {$G$};
-\end{tikzpicture}
-\end{center}}
+% Nguồn: new. Bổ sung trường hợp có nước vào và rò ra; hình mới.
+\questionShortAnswer{0}{5}{%
+Bình trụ đứng bán kính 10 cm được bơm 1000 cm$^3$/phút. Khi mực nước cao $h$ cm, lượng nước rò là $5h$ cm$^3$/phút. Tại $h=20$, tốc độ dâng bằng bao nhiêu cm/phút? Làm tròn đến hàng phần trăm.\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (0,3) ellipse (1.4cm and .35cm);\draw[thick] (-1.4,0)--(-1.4,3) (1.4,0)--(1.4,3);\draw[thick] (0,0) ellipse (1.4cm and .35cm);\draw (0,0)--(1.4,0);\node[above] at (.7,0) {$r$};\node[right] at (1.4,1.5) {$h$};
+\end{tikzpicture}%
+}\end{center}
+}
+
+
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: ĐSĐĐ.
+% Câu 2: ĐĐSS.
+% Câu 3: 0,64.
+% Câu 4: 1,27.
+% Câu 5: 2,86.
 
 \end{document}

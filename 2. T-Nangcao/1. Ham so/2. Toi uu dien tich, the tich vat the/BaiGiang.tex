@@ -1,24 +1,19 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tối ưu diện tích, thể tích vật thể}{Hàm số: Tối ưu diện tích, thể tích vật thể}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Min Max diện tích thể tích vật thế}{Hàm số: Min Max DT-TT}
-\drawdashlines{20}
-\newpage
-\drawdashlines{25}
-\newpage
-\drawdashlines{25}
-\newpage
-\drawdashlines{25}
-\newpage
-\questionShortAnswer{15}{1}{Một chủ trang trại nuôi gia cầm muốn rào 2 chuồng hình chữ nhật sát nhau và sát một con sông, một chuồng nuôi gà và một chuồng nuôi vịt. Biết rằng chủ trang trại có 150m hàng rào và cạnh giáp với bờ sông thì không phải rào. Hỏi diện tích lớn nhất có thể bao quanh chuồng là bao nhiêu mét vuông?
+\drawdashlinesfull
+\drawdashlinesfull
+\drawdashlinesfull
+
+% Nguồn: 2-BaiGiang-1. 
+\questionShortAnswer{0}{1}{%
+Một chủ trang trại nuôi gia cầm muốn rào 2 chuồng hình chữ nhật sát nhau và sát một con sông, một chuồng nuôi gà và một chuồng nuôi vịt. Biết rằng chủ trang trại có 150m hàng rào và cạnh giáp với bờ sông thì không phải rào. Hỏi diện tích lớn nhất có thể bao quanh chuồng là bao nhiêu mét vuông?
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=0.8]
 
     % =================================================================
@@ -88,25 +83,17 @@
         \node at (3.6, 0.4) {\small Chuồng gia cầm};
     \end{scope}
 
-\end{tikzpicture}
-\end{center}}
-
-\questionShortAnswer{15}{2}{Bạn Trân Đầu có một mảnh đất rộng và muốn dành ra một khu đất hình chữ nhật có diện tích 288 m² để trồng vài loại cây mới. Bạn dự kiến rào quanh ba cạnh của khu đất hình chữ nhật này bằng lưới thép, cạnh còn lại (chiều dài) sẽ tận dụng bức tường có sẵn (hình vẽ). Do điều kiện địa lí, chiều rộng khu đất không vượt quá 18 m, hỏi chiều dài của khu đất này bằng bao nhiêu mét để tổng chiều dài lưới thép cần dùng là ngắn nhất (nghĩa là chi phí rào lưới thép thấp nhất)?
-
-\begin{center}
-\begin{tikzpicture}[>=latex, scale=0.8]
-   \begin{scope}[xshift=0cm, yshift=0cm]
-        \node[anchor=south west, inner sep=0] at (0,0) {
-            \includegraphics[width=5cm]{../images/NongTrai.png}
-        };
-    \end{scope}
-\end{tikzpicture}
-\end{center}}
-
-% --- CÂU 25 ---
-\questionShortAnswer{15}{3}{Bạn Trô Ngấu có một tấm tôn hình chữ nhật có chu vi 150cm. Bạn Trô Ngấu muốn uốn tấm tôn trên thành một hình trụ (tham khảo hình vẽ). Biết rằng bạn Trô Ngâu muốn hình trụ sau khi uốn có thể tích lớn nhất. Hỏi bạn ấy nên chọn tấm tôn hình chữ nhật có chiều dài là bao nhiêu cm?
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 2-BaiGiang-3. 
+\questionShortAnswer{0}{2}{%
+Bạn Trô Ngấu có một tấm tôn hình chữ nhật có chu vi 150cm. Bạn Trô Ngấu muốn uốn tấm tôn trên thành một hình trụ (tham khảo hình vẽ). Biết rằng bạn Trô Ngâu muốn hình trụ sau khi uốn có thể tích lớn nhất. Hỏi bạn ấy nên chọn tấm tôn hình chữ nhật có chiều dài là bao nhiêu cm?
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=1]
 
     % =================================================================
@@ -138,16 +125,17 @@
         \draw[ultra thick] (\R,0) -- (\R,\H);
     \end{scope}
 
-\end{tikzpicture}
-\end{center}}
-
-% --- CÂU 16 ---
-\questionShortAnswer{15}{4}{Anh 10 dự định sử dụng hết \( 6 \, m^2 \) kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Hỏi anh 10 có thể làm được bể cá có dung tích lớn nhất bằng bao nhiêu \( m^3 \) (kết quả làm tròn đến hàng phần trăm)?}
-
-% --- CÂU 4 ---
-\questionTrueFalse{15}{5}{Bác thợ hàn dùng một thanh kim loại dài 300cm để uốn thành khung cửa sổ có dạng như hình vẽ. Gọi \( r \) là bán kính của nửa đường tròn.
+\end{tikzpicture}%
+}
+\end{center} Cạnh chiều dài của tấm tôn được uốn thành chu vi đáy hình trụ.
+}
+\drawdashlinesfull
+% Nguồn: 2-BaiGiang-5. Chuyển câu đúng–sai thành câu trả lời ngắn; giữ nguyên hình và dữ kiện gốc.
+\questionShortAnswer{0}{3}{%
+Bác thợ hàn dùng một thanh kim loại dài 300cm để uốn thành khung cửa sổ có dạng như hình vẽ. Gọi \( r \) là bán kính của nửa đường tròn.
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[scale=1.5, thick]
         % Định nghĩa các điểm tọa độ gốc
         \coordinate (A) at (0,0);
@@ -184,40 +172,158 @@
         \node[right] at (C) {$C$};
         \node[left] at (E) {$E$};
 
-    \end{tikzpicture}
+    \end{tikzpicture}%
+}
 \end{center}
 
-}{
-    \textbf{a)} & Diện tích của nửa hình tròn là \( S_1 = \dfrac{1}{2}\pi r^2 \, (cm^2) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Diện tích của hình chữ nhật là \( S_2 = 300r - \pi r^2 - 2r^2 \, (cm^2) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Khi \( r = 12 \) thì diện tích của khung cửa sổ nằm trong khoảng \( (2000; 3000) \) (đơn vị: \( cm^2 \)).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Biết \( r = r_0 \) thì diện tích của khung cửa sổ tạo thành đạt giá trị lớn nhất, khi đó \( r_0 \in (41; 42) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
-}
 
-% --- CÂU 5 ---
-\questionTrueFalse{15}{6}{Một bạn trâu muốn gò một cái thùng bằng tôn dạng hình hộp chữ nhật không nắp có đáy là hình vuông và đựng đầy được 256 lít nước. Gọi độ dài cạnh đáy của thùng là \( x \, (dm) \), chiều cao của thùng là \( h \, (dm) \).}{
-    \textbf{a)} & Thể tích của thùng là \( V = x^2 h \, (dm^3) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Tổng diện tích xung quanh và diện tích đáy của thùng là  
-    \(S(x) = x^2 + \dfrac{1024}{x} \, (dm^2).\)
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Đạo hàm của hàm số \( S(x) \) là  
-    \(S'(x) = 2x + \dfrac{1024}{x^2}.\)
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Để gò được cái thùng mà tốn ít nguyên liệu nhất thì độ dài cạnh đáy của thùng là \( 7 \, (dm) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+Bán kính $r$ bằng bao nhiêu cm để diện tích cửa sổ lớn nhất? Làm tròn đến hàng phần trăm.
 }
+\drawdashlinesfull
+% Nguồn: 2-BTVN-8. 
+\questionShortAnswer{0}{4}{%
+Cho một tấm tôn hình tròn có diện tích \( 8\pi \, dm^2 \). Người ta cắt thành một hình quạt có góc ở tâm là \( \alpha \, (0 < \alpha < 2\pi) \) như Hình 1 để làm thành một cái gầu múc nước hình nón như ở Hình 2. Hỏi thể tích lớn nhất của cái gầu là bao nhiêu lít (kết quả làm tròn đến hàng phần trăm)?
 
- 
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=stealth, scale=1.1]
+
+    % =================================================================
+    % HÌNH 1: HÌNH QUẠT TRÒN BÊN TRÁI
+    % =================================================================
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \coordinate (O) at (0,0);
+        
+        % Vẽ đường tròn lớn
+        \draw[thick] (O) circle (2);
+        
+        % Vẽ 2 bán kính giới hạn hình quạt (ví dụ góc 30 độ và 330 độ)
+        \draw[thick] (O) -- (30:2);
+        \draw[thick] (O) -- (-30:2);
+        
+        % Vẽ phần quạt tròn nhỏ được tô màu xám biểu diễn góc alpha
+        \fill[gray!40, draw=black, thick] (O) -- (30:0.5) arc (30:330:0.5) -- cycle;
+        
+        % Tâm O
+        \fill (O) circle (1.5pt) node[left=2pt] {$O$};
+        
+        % Ký hiệu góc alpha
+        \node[left=3pt] at (180:0.5) {$\alpha$};
+        
+        % Nhãn Hình 1
+        \node[below] at (0,-2.3) {\textbf{Hình 1}};
+    \end{scope}
+
+    % =================================================================
+    % HÌNH 2: HÌNH NÓN 3D BÊN PHẢI
+    % =================================================================
+    \begin{scope}[xshift=5.5cm, yshift=-0.5cm]
+        \coordinate (I) at (0,-1);       % Tâm đường tròn đáy
+        \coordinate (S) at (0,2.2);     % Đỉnh hình nón
+        \coordinate (A) at (-1.5,-1);    % Điểm ngoài cùng bên trái đáy
+        \coordinate (B) at (1.5,-1);     % Điểm ngoài cùng bên phải đáy
+
+        % Vẽ nửa elip phía trước đáy (nét liền)
+        \draw[thick] (A) arc (180:360:1.5 and 0.5);
+        
+        % Vẽ nửa elip phía sau đáy (nét đứt)
+        \draw[dashed, thick] (B) arc (0:180:1.5 and 0.5);
+        
+        % Vẽ 2 đường sinh bên ngoài (nét liền)
+        \draw[thick] (S) -- (A);
+        \draw[thick] (S) -- (B);
+        
+        % Vẽ chiều cao h và bán kính r bên trong nón (nét đứt)
+        \draw[dashed, thick] (S) -- (I) node[pos=0.5, left] {$h$};
+        \draw[dashed, thick] (I) -- (B) node[pos=0.5, below] {$r$};
+        
+        % Ký hiệu đường sinh l
+        \node[right=2pt] at (0.75, 0.6) {$l$};
+        
+        % Nhãn Hình 2
+        \node[below] at (0,-1.8) {\textbf{Hình 2}};
+    \end{scope}
+
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 2-BTVN-16. 
+\questionShortAnswer{0}{5}{%
+Công ty mĩ phẩm chuẩn bị cho ra một mẫu sản phẩm dưỡng da mới mang tên Ngọc Trai với thiết kế là một khối cầu như viên ngọc trai không lõi, bên trong là một khối trụ nằm trong khối cầu để đựng kem dưỡng da như hình vẽ. Nhà sản xuất dự định thiết kế khối cầu có bán kính là \( R = 4\sqrt{3} \, \text{cm} \). Tìm thể tích lớn nhất của khối trụ đựng kem (đơn vị: \( \text{cm}^3 \), kết quả làm tròn đến hàng đơn vị).
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.5]
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \node[anchor=south west, inner sep=0] at (0,0) {
+            \includegraphics[width=.43\linewidth,height=3.6cm,keepaspectratio]{../images/DuongDa.png}
+        };
+    \end{scope}
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 2-BTVN-17. 
+\questionShortAnswer{0}{6}{%
+Một máng nước mưa được làm từ một tấm tôn rộng 45 cm bằng cách gấp hai phía của tấm tôn với kích thước bằng \(\dfrac{1}{3}\) tấm tôn sao cho nó tạo thành một góc \(x\) (như hình vẽ). Hỏi phải chọn \(x\) bằng bao nhiêu độ để máng chứa được lượng nước mưa tối đa.
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=stealth, scale=1.3]
+
+    % =================================================================
+    % 1. VẼ ĐƯỜNG THẲNG NẰM NGANG VÀ CÁC ĐƯỜNG XIÊN
+    % =================================================================
+    % Đường thẳng nền nằm ngang dài 6 units
+    \draw[thick] (0,0) -- (6,0);
+
+    % Đường xiên bên trái (từ điểm x=2.0 đi lên sang trái, góc khoảng 120 độ)
+    \draw[thick] (2.0,0) -- (1.0,1.732);
+
+    % Đường xiên bên phải (từ điểm x=4.0 đi lên sang phải, góc khoảng 60 độ)
+    \draw[thick] (4.0,0) -- (5.0,1.732);
+
+    % =================================================================
+    % 2. ĐIỀN CÁC KÝ HIỆU GÓC x
+    % =================================================================
+    % Góc x bên trái
+    \node[above left] at (2.0,0) {$x$};
+    
+    % Góc x bên phải
+    \node[above right] at (4.0,0) {$x$};
+
+    % =================================================================
+    % 3. VẼ HỆ THỐNG MŨI TÊN KÍCH THƯỚC PHÍA DƯỚI
+    % =================================================================
+    % Đoạn 15 cm bên trái
+    \draw[<->, thick] (0,-0.4) -- (2.0,-0.4);
+    \node[fill=white, inner sep=1.5pt] at (1.0,-0.4) {$15\text{ cm}$};
+
+    % Đoạn 15 cm ở giữa
+    \draw[<->, thick] (2.0,-0.4) -- (4.0,-0.4);
+    \node[fill=white, inner sep=1.5pt] at (3.0,-0.4) {$15\text{ cm}$};
+
+    % Đoạn 15 cm bên phải
+    \draw[<->, thick] (4.0,-0.4) -- (6.0,-0.4);
+    \node[fill=white, inner sep=1.5pt] at (5.0,-0.4) {$15\text{ cm}$};
+
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: 1875.
+% Câu 2: 50.
+% Câu 3: 42,01.
+% Câu 4: 9,12.
+% Câu 5: 804.
+% Câu 6: 60.
 
 \end{document}

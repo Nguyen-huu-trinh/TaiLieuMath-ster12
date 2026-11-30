@@ -1,71 +1,252 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Ứng dụng khảo sát đồ thị hàm số}{Hàm số: Ứng dụng khảo sát đồ thị hàm số}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Tốc độ nước dâng}{Hàm số: Tốc độ nước dâng}
+\drawdashlinesfull
+\drawdashlinesfull
 
-\drawdashlines{25}
-\newpage
-\drawdashlines{30}
-\newpage
-% --- CÂU 1 ---
-\questionShortAnswer{20}{1}{Một cái máng dạng hình lăng trụ, trong đó hai đầu của máng là tam giác cân, với đáy 3 m và chiều cao 4 m, và chiều dài của máng là 10 m. Nước đang được bơm vào máng với tốc độ \( 5 \, \text{m}^3 / \text{phút} \). Hỏi tốc độ thay đổi chiều cao của mực nước là bao nhiêu m/phút khi mực nước đang ở độ cao 1 m? (Kết quả làm tròn đến hàng phần trăm).
-\begin{figure}[htbp]
-    
-    \includegraphics[width=0.4\textwidth]{../images/Cau1nuocdang.png}
-    
-\end{figure}
+% Nguồn: 5-BaiGiang-1. 
+\questionShortAnswer{0}{1}{%
+Một phần đường chạy của tàu lượn siêu tốc (hình 1) khi gắn hệ trục tọa độ Oxy được mô phỏng ở hình 2, đơn vị trên mỗi trục là mét. Biết đường chạy của nó là một phần đồ thị hàm bậc ba  
+\(y = ax^3 + bx^2 + cx + d \quad (0 \leq x \leq 90)\)
+; tàu lượn siêu tốc xuất phát từ điểm \( A \), đi qua các điểm \( C, D \) đồng thời đạt độ cao nhỏ nhất so với mặt đất là \( 6m \). Độ cao lớn nhất mà tàu lượn siêu tốc đạt được là bao nhiêu mét so với mặt đất (kết quả làm tròn đến hàng phần chục)?
+\begin{center}
+    \centering
+    % --- HÌNH 1 (BÊN TRÁI): ẢNH CHÈN VÀO ---
+    \begin{minipage}[b]{0.4\textwidth}
+        \centering
+        % Thay "rollercoaster.png" bằng tên file ảnh của bạn
+        \includegraphics[width=.43\linewidth,height=3.6cm,keepaspectratio]{../images/TauLuon.png}
+        \par\vspace{1.5ex} % Tạo khoảng cách nhỏ giữa hình và chữ
+        \textbf{Hình 1}
+    \end{minipage}
+    \hfill
+    % --- HÌNH 2 (BÊN PHẢI): ĐỒ THỊ TIKZ ---
+    \begin{minipage}[b]{0.4\textwidth}
+        \centering
+        \resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=stealth, scale=0.75]
+            % Vẽ hệ trục tọa độ Oxy
+            \draw[->, thick] (-0.8, 0) -- (9.5, 0) node[below] {$x$};
+            \draw[->, thick] (0, -0.5) -- (0, 5.0) node[left] {$y$};
+            \node[below left] at (0,0) {$O$};
 
+            % Vẽ đường cong đồ thị
+            \draw[ultra thick, samples=100, domain=0:9.0] 
+                plot (\x, {-1/15*\x^3 + 13/15*\x^2 - 8/3*\x + 3});
+
+            % Đường nét đứt gióng từ các điểm quan trọng
+            \draw[dashed, thick] (2, 0) -- (2, 0.6) -- (0, 0.6);
+            \draw[dashed, thick] (0, 3) -- (8, 3);
+            \draw[dashed, thick] (5, 3) -- (5, 0);
+            \draw[dashed, thick] ({20/3}, {323/81}) -- ({20/3}, 0);
+            \draw[dashed, thick] (8, 3) -- (8, 0);
+
+            % Các nhãn điểm trên đồ thị
+            \node[above right] at (0, 3) {$A$};
+            \node[above left] at (5, 3) {$C$};
+            \node[above right] at (8, 3) {$D$};
+
+            % Các nhãn số trên trục tọa độ
+            \node[left] at (0, 3) {$30$};
+            \node[left] at (0, 0.6) {$6$};
+            \node[below=3pt] at (5, 0) {$50$};
+            \node[below=3pt] at (8, 0) {$80$};
+        \end{tikzpicture}%
 }
-\newpage
-\drawdashlines{30}
-\newpage
+        \par\vspace{1.5ex} % Tạo khoảng cách nhỏ giữa hình và chữ
+        \textbf{Hình 2}
+    \end{minipage}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BaiGiang-2. 
+\questionShortAnswer{0}{2}{%
+Một hồ nước nhân tạo được xây dựng trong công viên giải trí. Trong mô hình minh họa sau, nó được giới hạn bởi các trục tọa độ và đồ thị hàm số \( y = f(x) = -x^3 + 5x^2 - \dfrac{21}{2}x + 10 \). Đơn vị đo độ dài trên mỗi trục tọa độ là \( 100m \). Trong công viên có một con đường chạy dọc theo đồ thị của hàm số \( y = -\dfrac{7}{2}x + 24 \). Người ta dự định xây dựng bên bờ hồ một bến thuyền đạp nước sao cho khoảng cách từ bến thuyền đến con đường là ngắn nhất. Khi đó tọa độ của điểm để xây bến thuyền là \( M(a; b) \). Tính \( T = 3a - 54b \).
 
-% --- CÂU 2 ---
-\questionShortAnswer{20}{2}{Anh Huy có một bể nước hình nón ngược với bán kính đáy bằng 2 m và chiều cao bằng 4 m. Ban đầu bể không có nước. Anh Huy tiến hành bơm nước vào bể với tốc độ không đổi \( 2 \, \text{m}^3 / \text{phút} \).
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=stealth, scale=0.5]
 
-a) Hỏi tại thời điểm 4 phút, mực nước trong bể cao bao nhiêu? (đơn vị m)
+    % =================================================================
+    % 1. VẼ PHẦN TÔ MÀU DIỆN TÍCH "HỒ NƯỚC" (HÌNH PHẲNG GIỚI HẠN)
+    % =================================================================
+    % Đồ thị f(x) cắt trục hoành tại x = 2 (vì f(2) = -8 + 20 - 21 + 10 = 1)
+    % Để phần tô màu khớp hoàn toàn với đồ thị, ta dùng cấu trúc fill với hàm số
+    \fill[gray!40] (0,0) -- (0,10) 
+        plot[domain=0:2.35, samples=100] (\x, {-\x^3 + 5*\x^2 - 10.5*\x + 10}) 
+        -- (0,0) -- cycle;
 
-b) Hỏi tại thời điểm 5 phút, tốc độ dâng lên của mực nước trong bể bằng bao nhiêu? (đơn vị m / phút)
-\begin{figure}[htbp]
+    % Chữ "hồ nước" đặt bên trong vùng tô màu
+    \node[align=center, scale=0.8] at (0.7, 1.2) {hồ\\nước};
+
+    % =================================================================
+    % 2. VẼ HỆ TRỤC TỌA ĐỘ Oxy
+    % =================================================================
+    \draw[->, thick] (-1.0, 0) -- (9.0, 0) node[below] {$x$};
+    \draw[->, thick] (0, -1.5) -- (0, 11.5) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+
+    % Vạch chia và số trên trục hoành (Ox)
+    \foreach \x in {2, 4, 6, 8} {
+        \draw[shift={(\x,0)}, thin] (0pt,2pt) -- (0pt,-2pt) node[below] {$\x$};
+    }
+
+    % Vạch chia và số trên trục tung (Oy)
+    \foreach \y in {2, 4, 6, 8} {
+        \draw[shift={(0,\y)}, thin] (2pt,0pt) -- (-2pt,0pt) node[left] {$\y$};
+    }
+
+    % =================================================================
+    % 3. VẼ ĐỒ THỊ CÁC HÀM SỐ
+    % =================================================================
+    % Đồ thị hàm số y = f(x)
+    \draw[ultra thick, samples=100, domain=-0.1:2.6] 
+        plot (\x, {-\x^3 + 5*\x^2 - 10.5*\x + 10});
+    \node[right, scale=0.9] at (1.1, 5.0) {$f(x)$};
+
+    % Đồ thị đường thẳng y = -7/2*x + 24
+    \draw[ultra thick, samples=100, domain=3.7:7.1] 
+        plot (\x, {-3.5*\x + 24});
+    \node[right, scale=0.9] at (4.5, 8.0) {$y = -\dfrac{7}{2}x + 24$};
+
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BaiGiang-3. 
+\questionShortAnswer{0}{3}{%
+Lát cắt ngang của một vùng đất được mô hình hóa là một phần hàm số bậc ba \( y = f(x) \) có đồ thị như hình vẽ (đơn vị độ dài trên các trục là kilômét). Biết khoảng cách hai bên chân đồi \( OM = 4 \, (km) \), độ rộng của hồ nước \( MN = 2 \, (km) \) và ngọn đồi cao \( 1056 \, (m) \). Độ sâu của hồ nước là bao nhiêu mét (làm tròn kết quả đến hàng đơn vị của mét)?
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=stealth, scale=1.2]
+
+    % =================================================================
+    % 1. ĐỊNH NGHĨA CÁC ĐƯỜNG CONG & THIẾT LẬP GRAPHICS KHỚP HÌNH VẼ
+    % Hàm số bậc ba mô phỏng đồ thị y = f(x):
+    % f(x) = k * x * (x - 4) * (x - 6)
+    % Cắt trục hoành tại O(0,0), M(4,0), N(6,0). 
+    % Hệ số k được xác định từ chiều cao đỉnh đồi 1,056 km.
+    % =================================================================
+
+    % --- TÔ HỌA TIẾT CHO CÁC PHẦN ---
+    % Phần Đồi: Giới hạn bởi trục hoành và đường cong từ x=0 đến x=4 (Họa tiết ca-rô mắt cáo)
+    \path[pattern=grid, pattern color=gray!80] (0,0) -- plot[domain=0:4, samples=100] (\x, {0.0624819006346490*\x*(\x-4)*(\x-6)}) -- (4,0) -- cycle;
+
+    % Phần Hồ Nước: Giới hạn bởi trục hoành và đường cong từ x=4 đến x=6 (Họa tiết sọc chéo)
+    \path[pattern=north west lines, pattern color=gray!80] (4,0) -- plot[domain=4:6, samples=100] (\x, {0.0624819006346490*\x*(\x-4)*(\x-6)}) -- (6,0) -- cycle;
+
+    % Phần Núi: Giới hạn bởi trục hoành, đường cong từ x=6 đến x=7.1 và trục đứng bên phải x=7.1 (Họa tiết mắt cáo)
+    \path[pattern=grid, pattern color=gray!80] (6,0) -- plot[domain=6:7.1, samples=100] (\x, {0.0624819006346490*\x*(\x-4)*(\x-6)}) -- (7.1,0) -- cycle;
+
+    % =================================================================
+    % 2. VẼ ĐƯỜNG BIÊN ĐỒ THỊ VÀ HỆ TRỤC TỌA ĐỘ Oxy
+    % =================================================================
+    % Trục hoành Ox và Trục tung Oy
+    \draw[->, thick] (-0.8, 0) -- (8.0, 0) node[below] {$x$};
+    \draw[->, thick] (0, -0.5) -- (0, 1.8) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+
+    % Đường biên giới hạn bên phải của núi
+    \draw[thick] (7.1, 0) -- (7.1, {0.0624819006346490*7.1*(7.1-4)*(7.1-6)});
+
+    % Vẽ toàn bộ đường cong hàm số bậc ba liên tục
+    \draw[ultra thick, samples=150, domain=0:7.1] plot (\x, {0.0624819006346490*\x*(\x-4)*(\x-6)});
+
+    % =================================================================
+    % 3. CHÚ THÍCH CÁC ĐỊA DANH VÀ ĐIỂM SỐ
+    % =================================================================
+    \node[below=3pt] at (4, 0) {$M$};
+    \node[below=3pt] at (6, 0) {$N$};
+
+    % Tên địa danh tương ứng trên đồ thị
+    \node[above, scale=0.85] at (1.6, 1.056) {Đồi};
+    \node[above, scale=0.85] at (5.0, 0.05) {Mặt hồ};
+    \node[left, scale=0.85] at (6.6, 0.75) {Núi};
+
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BaiGiang-4. 
+\questionShortAnswer{0}{4}{%
+Đường đi của một khinh khí cầu được gắn trong hệ trục tọa độ là một đường cong bậc hai trên bậc nhất có đồ thị cắt trục hoành tại hai điểm có tọa độ là \( (1;0) \) và \( (8;0) \) với đơn vị trên hệ trục tọa độ là \( 1 \, (km) \). Biết rằng điểm cực đại của đồ thị hàm số là điểm \( (6;5) \). Hỏi khi khinh khí cầu đi qua điểm cực đại và cách mặt đất 3875 \( (m) \) thì khinh khí cầu cách gốc tọa độ theo phương ngang bao nhiêu \( (đơn vị: \, km) \)?
+
+\begin{center}
+    \centering % Canh giữa ảnh
+    \includegraphics[width=.43\linewidth,height=3.6cm,keepaspectratio]{../images/Cauvong.png}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BaiGiang-5. 
+\questionShortAnswer{0}{5}{%
+Một doanh nghiệp kinh doanh sản xuất đồng hồ có đồ thị hàm tổng chi phí theo số sản phẩm là một phần đồ thị của hàm số bậc hai trên bậc nhất  
+\(f(x) = \dfrac{ax^2 + bx + c}{x + e}\)
+như hình vẽ (mỗi đơn vị trên trục hoành tương ứng 100 sản phẩm và mỗi đơn vị trên trục tung tương ứng 1000 USD).  
+
+Biết rằng tâm đối xứng của đồ thị hàm số \( f(x) \) là \( A\left(-1; \frac{2}{3}\right) \) và đường tiệm cận xiên của đồ thị hàm số đi qua điểm \( B(3; 2) \). Theo khảo sát, tổng doanh thu của doanh nghiệp này được mô tả bởi hàm số \( R(x) = x^2 + 2x \) và lợi nhuận thu về khi bán 200 sản phẩm bằng 5250 USD. Khi chi phí theo số sản phẩm đạt giá trị nhỏ nhất thì số sản phẩm sản xuất được là bao nhiêu (kết quả làm tròn đến hàng đơn vị)?
+
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.8]
+    % Vẽ hệ trục
+    \draw[->] (-1,0) -- (5,0) node[below] {$x$};
+    \draw[->] (0,-1) -- (0,4.5) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
     
-    \includegraphics[width=0.4\textwidth]{../images/Cau2nuocdang.png}
+    % Vẽ đồ thị hàm số
+    \draw[ultra thick, samples=100, domain=0:4.5] 
+        plot (\x, {1/3*\x + 1 + 13/(4*(\x + 1))});
+    \draw[dashed, samples=100, domain=-1:4.5] 
+        plot (\x, {1/3*\x + 1 });
     
-\end{figure}}
-\newpage
-\drawdashlines{30}
-\newpage
-
-% --- CÂU 3 ---
-\questionShortAnswer{20}{3}{Có một cái bể hình chóp cụt đều với đáy dưới (đáy nhỏ) là hình vuông cạnh bằng 30 cm, đáy trên (đáy lớn) có cạnh bằng 60 cm và chiều cao bằng 100 cm. Ban đầu bể không có nước. Người ta tiến hành bơm nước vào bể với tốc độ không đổi \( 2000 \, \text{cm}^3 / \text{phút} \).
-
-a) Hỏi tại thời điểm 10 phút, mực nước trong bể cao bao nhiêu? (đơn vị cm)
-
-b) Hỏi tại thời điểm 7 phút, tốc độ dâng lên của mực nước trong bể bằng bao nhiêu? (đơn vị cm/phút).
-\begin{figure}[htbp]
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 5-BTDD-3. 
+\questionShortAnswer{0}{6}{%
+Anh Huy tham dự giải "Đi bộ vì cuộc sống xanh" năm 2026. Quãng đường anh đi được biểu diễn bằng hàm số \( s(t) = at^3 + bt^2 + ct + d \) với \( a \neq 0 \) có đồ thị như hình bên. Trong đó \( t \) được tính bằng giờ \( (0 \leq t \leq 3) \), \( s \) là quãng đường tính bằng \( km \). Khi đó vận tốc tối đa của anh Huy đạt được trong quá trình đi bộ là bao nhiêu \( km/h \)?
+\begin{center}
+\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[>=latex, scale=0.5]
+    % Vẽ hệ trục
+    \draw[->] (-2,0) -- (6,0) node[below] {$t$};
+    \draw[->] (0,-1) -- (0,12) node[right] {$s$};
+    \node[below left] at (0,0) {$O$};
     
-    \includegraphics[width=0.4\textwidth]{../images/Cau3nuocdang.png}
+    % Đánh dấu các mốc
+    \draw (2,0.1) -- (2,-0.1) node[below] {$2$};
+    \draw (3,0.1) -- (3,-0.1) node[below] {$3$};
+    \draw (0.1,54/5) -- (-0.1,54/5) node[left] {$\dfrac{54}{5}$};
+    \draw (0.1,8)--(-0.1,8) node[left] {$8$};
+    % Vẽ đồ thị hàm số bậc 3
+    \draw[ultra thick, samples=100, domain=-1:4.55] 
+       plot (\x, {-4/5*\x*\x*\x + 18/5*\x*\x});
     
-\end{figure}}
-\newpage
-\drawdashlines{30}
-\newpage
+    \draw[dashed] (2,0) -- (2,8) -- (0,8);
+    \draw[dashed] (3,0) -- (3,54/5) -- (0,54/5);
+    
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
 
-% --- CÂU 4 ---
-\questionShortAnswer{20}{4}{Mặt bể bơi của một dự án chung cư cao cấp có dạng một hình chữ nhật với chiều dài 25 m và chiều rộng 8 m. Bể bơi sâu 1 m ở bên đầu nông và sâu 2 m bên đầu sâu, đáy dốc đều theo chiều dài của bể bơi (hình vẽ). Ban đầu bể không có nước, nước bắt đầu được bơm vào bể vào lúc 7 giờ sáng với tốc độ 1 m³ mỗi phút. Vào lúc 8 giờ 4 phút sáng thì mực nước dâng lên với tốc độ \(\dfrac{1}{a}\) m/phút. Giá trị của \(a\) bằng bao nhiêu?
-\begin{figure}[htbp]
-    
-    \includegraphics[width=0.4\textwidth]{../images/Cau4nuocdang.png}
-    
-\end{figure}}
-\newpage
-\drawdashlines{30}
-\newpage
-
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: 39,9.
+% Câu 2: -540.
+% Câu 3: 315.
+% Câu 4: 7,2.
+% Câu 5: 212.
+% Câu 6: 5,4.
 
 \end{document}

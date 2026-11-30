@@ -1,207 +1,156 @@
 \documentclass[12pt, a4paper]{article}
-\usepackage{../../../myconfig} % Gọi file cấu hình từ ngoài gốc vào
+\usepackage{../../../myconfig}
 
-% ==========================================
-% BẮT ĐẦU NỘI DUNG TÀI LIỆU
-% ==========================================
 \begin{document}
+\titlebox{Chủ đề: Hàm số}{Tối ưu quãng đường và thời gian}{Hàm số: Tối ưu quãng đường và thời gian}
 
-% Truyền 3 tham số: {Nhãn cam} {Chữ to chính giữa} {Chữ ở góc phải Header}
-\titlebox{Chủ đề: Hàm số}{Giá trị lớn nhất nhỏ nhất của quãng đường}{Hàm số: Min Max quảng đường}
-
-
-
-
-
-% --- CÂU 6 ---
-\questionTrueFalse{10}{1}{Một khu vui chơi trẻ em có hai cây cột, cây thứ nhất cao 15m và cây thứ hai cao 30m đứng cách nhau 80m. Chúng được giữ bằng hai sợi dây, gắn vào một cọc duy nhất nối từ mặt đất đến đỉnh mỗi cột (như hình vẽ). Gọi \( x \) là khoảng cách từ cây thứ nhất đến cọc (đơn vị: mét), \( 0 < x < 80 \).
+% Nguồn: 4-BaiGiang-5. 
+\questionTrueFalse{0}{1}{%
+Hai vận động viên đang ở vị trí A trên bờ cát, cách bờ biển là 5 km. Hai vận động viên cần đến điểm C trên biển để cướp cờ giành chiến thắng. Biết miền ABCD là hình vuông cạnh 10 km. Vận tốc di chuyển trên biển của cả hai vận động viên là 7 km/h và vận tốc di chuyển trên đất liền là 9 km/h. Vận động viên thứ nhất chọn cách di chuyển thẳng từ A đến C. Vận động viên thứ hai chọn cách chạy đến một điểm E nằm trên bờ biển, sau đó bơi về phía C. Đặt \( HE = x \, (km), \, 0 \leq x \leq 10 \).
 \begin{center}
-    \begin{tikzpicture}[>=stealth, scale=1]
+    \resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[>=stealth, scale=1]
 
     % =================================================================
-    % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
+    % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH (Khung hình chữ nhật 5x4 units)
     % =================================================================
-    \coordinate (A) at (0,0);
-    \coordinate (B) at (5.5,0);
-    \coordinate (C) at (1.8,0);
+    \coordinate (B) at (0,0);
+    \coordinate (A) at (5.0,0);
+    \coordinate (D) at (5.0,4.0);
+    \coordinate (C) at (0,4.0);
     
-    % Hai đỉnh cột (vẽ dạng cột mỏng hình chữ nhật)
-    \coordinate (TopA) at (0,2.2);
-    \coordinate (TopB) at (5.5,4.4);
+    % Các điểm trên trục giữa và đường chéo
+    \coordinate (H) at (0,2.0);
+    \coordinate (E) at (1.3,2.0);
+    \coordinate (EndCoast) at (5.0,2.0);
 
     % =================================================================
-    % 2. VẼ ĐƯỜNG MẶT ĐẤT VÀ CÁC SỢI DÂY NỐI
+    % 2. VẼ KHUNG HÌNH CHỮ NHẬT VÀ ĐƯỜNG BỜ BIỂN Ở GIỮA
     % =================================================================
-    % Đường mặt đất nằm ngang nối từ A đến B
-    \draw[thick] (A) -- (B);
-
-    % Hai sợi dây căng từ đỉnh cột xuống điểm C trên mặt đất
-    \draw[thick] (TopA) -- (C);
-    \draw[thick] (TopB) -- (C);
-
-    % =================================================================
-    % 3. VẼ HAI CỘT ĐỨNG (CÓ ĐỘ DÀY NHẸ NHƯ HÌNH GỐC)
-    % =================================================================
-    \draw[thick, fill=white] (-0.08,0) rectangle (0,2.2);
-    \draw[thick, fill=white] (5.5,0) rectangle (5.58,4.4);
-
-    % =================================================================
-    % 4. VẼ CÁC KÝ HIỆU GÓC VUÔNG VÀ CHẤM TRÒN TẠI C
-    % =================================================================
-    % Góc vuông tại gốc cột A (nằm bên phải cột)
-    \draw[thin] (A) ++(0,0.18) -- ++(0.18,0) -- ++(0,-0.18);
+    % Khung bao quanh ABCD
+    \draw[thick] (B) -- (A) -- (D) -- (C) -- cycle;
     
-    % Góc vuông tại gốc cột B (nằm bên trái cột)
-    \draw[thin] (B) ++(0,0.18) -- ++(-0.18,0) -- ++(0,-0.18);
-
-    % Chấm tròn đen tại điểm C
-    \fill (C) circle (1.5pt);
+    % Đường bờ biển nằm ngang ở giữa (H -> EndCoast)
+    \draw[thick] (H) -- (EndCoast);
 
     % =================================================================
-    % 5. GÁN NHÃN ĐỈNH VÀ THÔNG SỐ ĐỘ DÀI
+    % 3. VẼ CÁC TUYẾN ĐƯỜNG NỐI (C-E-A và C-A)
     % =================================================================
-    % Tên các điểm trên mặt đất
-    \node[below left] at (A) {$A$};
-    \node[below right] at (B) {$B$};
-    \node[below right] at (C) {$C$};
-
-    % Chiều cao của hai cột
-    \node[left=3pt] at (0,1.1) {$15m$};
-    \node[right=3pt] at (5.5,2.2) {$30m$};
+    \draw[thick] (C) -- (E) -- (A);
+    \draw[thick] (C) -- (A);
 
     % =================================================================
-    % 6. VẼ HỆ THỐNG MŨI TÊN KÍCH THƯỚC PHÍA DƯỚI
+    % 4. VẼ GÓC VUÔNG VÀ DẤU NGOẶC ÔM (BRACE) BIỂU DIỄN X
     % =================================================================
-    % Khoảng cách x (từ A đến C)
-    \draw[<->, thick] (0,-0.4) -- (1.8,-0.4);
-    \node[below] at (0.9,-0.4) {$x$};
+    % Ký hiệu góc vuông tại H (nằm góc trên bên phải)
+    \draw[thin] (H) ++(0,0.2) -- ++(0.2,0) -- ++(0,-0.2);
 
-    % Tổng khoảng cách 80m (từ A đến B)
-    \draw[<->, thick] (0,-0.9) -- (5.5,-0.9);
-    \node[below] at (2.75,-0.9) {$80m$};
+    % Dấu ngoặc ôm dưới đoạn HE bằng thư viện hoặc vẽ thủ công mượt mà
+    \draw[thin] (0.05, 1.85) .. controls (0.05, 1.75) and (0.6, 1.75) .. (0.65, 1.65)
+                .. controls (0.7, 1.75) and (1.25, 1.75) .. (1.25, 1.85);
+    \node[below=3pt] at (0.65, 1.65) {$x$};
 
-\end{tikzpicture}
-\end{center}
-}{
-    \textbf{a)} & Chiều dài sợi dây nối từ cọc đến đỉnh cây thứ hai là  
-    \[\sqrt{30 + (x - 80)^2} \, \text{mét.}\]
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Tổng chiều dài sợi dây nối từ cọc đến hai đỉnh của hai cây là  
-    \[\sqrt{x^2 + 15} + \sqrt{30 + (80 - x)^2} \, \text{mét.}\]
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Để tổng chiều dài sợi dây ngắn nhất thì \( x \in (0; 35) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Tổng chiều dài ngắn nhất của dây xấp xỉ 92 km.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+    % =================================================================
+    % 5. GÁN NHÃN CÁC ĐỈNH VÀ THÔNG SỐ ĐỘ DÀI
+    % =================================================================
+    % Tên các điểm chính
+    \node[below left] at (B) {$B$};
+    \node[below right] at (A) {$A$};
+    \node[above right] at (D) {$D$};
+    \node[above left] at (C) {$C$};
+    \node[left] at (H) {$H$};
+    \node[above right=1pt] at (E) {$E$};
+
+    % Các thông số kích thước hình học
+    \node[left] at (0, 3.0) {$5km$};
+    \node[left] at (0, 1.0) {$5km$};
+    \node[below] at (2.5, 0) {$10km$};
+
+    % Địa danh/Chú thích vùng miền
+    \node at (2.8, 3.4) {\textit{biển}};
+    \node[above=2pt] at (3.5, 2.0) {\textit{bờ biển}};
+    \node at (2.5, 0.3) {\textit{bờ cát}};
+
+\end{tikzpicture}%
 }
+\end{center}
 
-% --- CÂU 7 ---
-\questionTrueFalse{15}{2}{Có hai người đi ô tô ở hai vị trí A và B. Người ở vị trí A lái xe theo hướng Nam đến vị trí C với vận tốc 60 km/h, còn người ở vị trí B lái xe với vận tốc 45 km/h để đến vị trí D (như hình vẽ). Biết rằng \( AB = 80 \, \text{km} \). Gọi \( t \) (giờ) là thời gian lái xe của mỗi người.
+}{%
+\textbf{a)} & Quãng đường di chuyển thẳng từ A đến C của vận động viên thứ nhất là 15 km. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tổng thời gian di chuyển của vận động viên thứ hai là  
+    \(\dfrac{\sqrt{x^2 + 25}}{10} + \dfrac{10 - x}{7}\) 
+    giờ. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Vận động viên thứ hai đến C ít thời gian nhất khi \( x \approx 3,8 \, km \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Vận động viên thứ hai sẽ chiến thắng vận động viên thứ nhất nếu \( HE \approx 3,8 \, km \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 4-BaiGiang-6. 
+\questionTrueFalse{0}{2}{%
+Bóng đang ở vị trí A cách đoạn đường CD một khoảng 35 km và muốn đến vị trí B cách đoạn đường CD một khoảng 20 km (như hình vẽ). Biết rằng \( CD = 50 \, \text{km} \) và Bóng lái xe theo đường gấp khúc \( AHB \) với vận tốc 40 km/h trên đoạn \( AH \) và 50 km/h trên đoạn \( HB \). Đặt \( HD = x \, (\text{km}) \); \( 0 \leq x \leq 50 \).
 \begin{center}
-    \begin{tikzpicture}[>=stealth, scale=1.2]
+    \resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[>=stealth, scale=1.3]
 
     % =================================================================
     % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
     % =================================================================
-    \coordinate (A) at (0,2.5);
-    \coordinate (B) at (4.5,2.5);
-    \coordinate (D) at (2.2,2.5);
     \coordinate (C) at (0,0);
+    \coordinate (A) at (0,2.5);
+    \coordinate (D) at (5.0,0);
+    \coordinate (B) at (5.0,-1.4);
     
-    % Giới hạn hai đầu đường lộ
-    \coordinate (RoadStart) at (-0.8,2.5);
-    \coordinate (RoadEnd) at (5.3,2.5);
+    % Điểm giao nhau H (tính toán collinear chính xác)
+    \coordinate (H) at (3.2,0);
 
     % =================================================================
-    % 2. VẼ ĐƯỜNG LỘ VÀ CÁC TUYẾN ĐƯỜNG NỐI
+    % 2. VẼ CÁC ĐƯỜNG THẲNG
     % =================================================================
-    % Đường nằm ngang (mặt đường lộ)
-    \draw[ultra thick] (RoadStart) -- (RoadEnd);
-
-    % Các đoạn thẳng nối AC và CD
-    \draw[thick] (A) -- (C);
+    % Trục ngang CD
     \draw[thick] (C) -- (D);
 
-    % =================================================================
-    % 3. VẼ CÁC ĐIỂM NÚT (CHẤM TRÒN ĐEN)
-    % =================================================================
-    \fill (A) circle (2pt);
-    \fill (B) circle (2pt);
-    \fill (C) circle (2pt);
-    \fill (D) circle (2pt);
+    % Hai đoạn thẳng đứng AC và BD
+    \draw[thick] (A) -- (C);
+    \draw[thick] (D) -- (B);
+
+    % Đường chéo xuyên suốt AB đi qua H
+    \draw[thick] (A) -- (B);
 
     % =================================================================
-    % 4. ĐỊNH NGHĨA HÀM VẼ XE Ô TÔ CÓ THỂ QUAY HƯỚNG (XSCALE)
+    % 3. GÁN NHÃN CÁC ĐIỂM VÀ GIÁ TRỊ KÍCH THƯỚC
     % =================================================================
-    % #1: Vị trí đặt xe (A hoặc B)
-    % #2: Hướng đầu xe (1: hướng sang phải, -1: hướng sang trái)
-    \newcommand{\drawcar}[2]{
-        \begin{scope}[shift={#1}, scale=0.7, xscale=#2]
-            % Thân xe dưới
-            \draw[thick, fill=white] (-0.8, 0.15) 
-                -- (-0.8, 0.4) 
-                .. controls (-0.8, 0.5) and (-0.6, 0.5) .. (-0.5, 0.5) % Đuôi xe
-                -- (-0.3, 0.5)
-                -- (-0.1, 0.8) % Kính sau
-                -- (0.4, 0.8)  % Mui xe
-                -- (0.6, 0.5)  % Kính trước
-                -- (0.8, 0.45) % Đầu xe
-                .. controls (0.9, 0.45) and (0.9, 0.3) .. (0.9, 0.15)
-                -- cycle;
-            
-            % Cửa sổ xe
-            \draw[thick, fill=white] (-0.25, 0.52) -- (-0.1, 0.73) -- (0.1, 0.73) -- (0.1, 0.52) -- cycle;
-            \draw[thick, fill=white] (0.17, 0.52) -- (0.17, 0.73) -- (0.35, 0.73) -- (0.5, 0.52) -- cycle;
+    % Tên các đỉnh
+    \node[left] at (A) {$A$};
+    \node[left] at (C) {$C$};
+    \node[right] at (D) {$D$};
+    \node[right] at (B) {$B$};
+    \node[above right] at (H) {$H$};
 
-            % Bánh xe trước & sau (Hình tròn đồng tâm tạo lốp và vành)
-            \fill[black] (-0.4, 0.15) circle (0.18);
-            \fill[white] (-0.4, 0.15) circle (0.08);
-            \fill[black] (-0.4, 0.15) circle (0.03);
-            
-            \fill[black] (0.4, 0.15) circle (0.18);
-            \fill[white] (0.4, 0.15) circle (0.08);
-            \fill[black] (0.4, 0.15) circle (0.03);
-        \end{scope}
-    }
-
-    % Vẽ xe tại vị trí A (Đầu xe hướng sang phải)
-    \drawcar{(A)}{-1};
+    % Các giá trị kích thước
+    \node[left] at (0,1.25) {$35$};
+    \node[right] at (5.0,-0.7) {$20$};
     
-    % Vẽ xe tại vị trí B (Đầu xe hướng sang trái - quay đầu về phía điểm D)
-    \drawcar{(B)}{1};
+    \node[below] at (1.6, 0) {$50-x$};
+    \node[above] at (4.1, 0) {$x$};
 
-    % =================================================================
-    % 5. GÁN NHÃN CÁC ĐIỂM
-    % =================================================================
-    \node[left=4pt, yshift=-4pt] at (A) {$A$};
-    \node[below=5pt] at (B) {$B$};
-    \node[left=5pt] at (C) {$C$};
-    \node[above=4pt] at (D) {$D$};
-
-\end{tikzpicture}
-\end{center}
-}{
-    \textbf{a)} & Quãng đường người ở vị trí A đi được sau \( t \) giờ là \( 60t \, (\text{km}) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Quãng đường người ở vị trí B đi được sau \( t \) giờ là \( 45t \, (\text{km}) \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Độ dài đoạn \( CD \) tính theo \( t \) là  
-    \(\sqrt{60t^2 + 45(80 - t)^2} \, (\text{km}).\)
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Khi hai người cách nhau một khoảng ngắn nhất thì thời gian đi của mỗi người là 50 phút.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+\end{tikzpicture}%
 }
+\end{center}
 
-% --- CÂU 8 ---
-\questionTrueFalse{15}{3}{Một ngọn hải đăng được đặt tại vị trí A cách bờ biển một khoảng \( AB = 10 \, km \). Trên bờ biển có một cảng thuyền ở vị trí C cách B một khoảng \( BC = 18 \, km \) (tham khảo hình vẽ). Người canh hải đăng có thể chèo thuyền từ vị trí A đến M với vận tốc 6 km/h và đi xe điện từ vị trí M đến cảng C với vận tốc 15 km/h. Đặt \( BM = x \) (\( 0 < x < 12 \)).
+}{%
+\textbf{a)} & Tổng quãng đường Bóng lái xe từ \( A \) đến \( B \) là  
+    \(\sqrt{35^2 + (50 - x)^2} + \sqrt{x^2 + 20^2} \, (\text{km}).\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tổng thời gian Bóng lái xe từ \( A \) đến \( B \) là  
+    \(50\sqrt{35^2 + (50 - x)^2} + 40\sqrt{x^2 + 20^2} \, (\text{giờ}).\) & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Bóng lái xe ít thời gian nhất khi \( C \) cách \( H \) 15 km (kết quả làm tròn đến hàng đơn vị). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Thời gian ít nhất để Bóng đến \( B \) là 97 phút (kết quả làm tròn đến hàng đơn vị). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 4-BTVN-3. 
+\questionTrueFalse{0}{3}{%
+Một ngọn hải đăng được đặt tại vị trí A cách bờ biển một khoảng \( AB = 10 \, km \). Trên bờ biển có một cảng thuyền ở vị trí C cách B một khoảng \( BC = 18 \, km \) (tham khảo hình vẽ). Người canh hải đăng có thể chèo thuyền từ vị trí A đến M với vận tốc 6 km/h và đi xe điện từ vị trí M đến cảng C với vận tốc 15 km/h. Đặt \( BM = x \) (\( 0 \leq x \leq 18 \)).
 \begin{center}
-    \begin{tikzpicture}[>=stealth, scale=1.3]
+    \resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[>=stealth, scale=1.3]
 
     % =================================================================
     % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
@@ -241,257 +190,37 @@
     \draw[<->, thick] (0,-0.5) -- (4.2,-0.5);
     \node[below] at (2.1,-0.5) {$18km$};
 
-\end{tikzpicture}
-\end{center}
-}{
-    \textbf{a)} & Thời gian đi từ A đến M là \( 6\sqrt{x^2 + 100} \) giờ.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{b)} & Thời gian đi từ A đến C là \( 6\sqrt{x^2 + 100} + 15(18 - x) \) giờ.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{c)} & Khi thời gian người đó đến C ngắn nhất thì \( MB = \dfrac{20}{\sqrt{21}} \, km \).
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\ \hline
-    
-    \textbf{d)} & Để người đó đến C đúng vào lúc 7h sáng thì người đó phải xuất phát từ vị trí A muộn nhất lúc 4h23p.
-    & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\
+\end{tikzpicture}%
 }
-
-
-
-
-% --- CÂU 17 ---
-\questionShortAnswer{15}{4}{Hai trạm khí tượng đặt tại các vị trí \( A \) và \( B \) cách nhau \( 8 \, \text{km} \). Một trạm thu thập dữ liệu được đặt ở vị trí \( C \) nằm trên đường trung trực của đoạn thẳng \( AB \), cách trung điểm \( M \) của đoạn thẳng \( AB \) một khoảng \( 6 \, \text{km} \). Người ta muốn truyền dữ liệu từ trạm \( C \) đến một vị trí \( I \) nằm giữa đoạn thẳng \( MC \) sau đó chia ra hai nhánh dẫn tới hai nhà máy \( A \) và \( B \) (hình vẽ) thông qua dây dẫn. Tổng độ dài dây dẫn nhỏ nhất bằng bao nhiêu \( km \) (kết quả làm tròn đến hàng phần mười)?
-
-\begin{center}
-\begin{tikzpicture}[>=stealth, scale=1.3]
-
-    % =================================================================
-    % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
-    % =================================================================
-    \coordinate (C) at (0,0);
-    \coordinate (I) at (2.5,0);
-    \coordinate (M) at (4.3,0);
-    \coordinate (B) at (4.3,1.7);
-    \coordinate (A) at (4.3,-1.7);
-
-    % =================================================================
-    % 2. VẼ CÁC ĐOẠN THẲNG TRÊN HÌNH
-    % =================================================================
-    % Trục nằm ngang đi từ C qua I đến M
-    \draw[thick] (C) -- (M);
-
-    % Đoạn thẳng đứng AB đi qua M
-    \draw[thick] (A) -- (B);
-
-    % Hai đoạn thẳng xiên nối từ I đến B và A
-    \draw[thick] (I) -- (B);
-    \draw[thick] (I) -- (A);
-
-    % =================================================================
-    % 3. VẼ CÁC ĐIỂM NÚT (CHẤM TRÒN ĐEN)
-    % =================================================================
-    \fill (C) circle (1.5pt);
-    \fill (I) circle (1.5pt);
-    \fill (M) circle (1.5pt);
-    \fill (B) circle (1.5pt);
-    \fill (A) circle (1.5pt);
-
-    % =================================================================
-    % 4. GÁN NHÃN CÁC ĐỈNH
-    % =================================================================
-    \node[below] at (C) {$C$};
-    \node[below left] at (I) {$I$};
-    \node[right=3pt] at (M) {$M$};
-    \node[right=3pt] at (B) {$B$};
-    \node[below right] at (A) {$A$};
-
-\end{tikzpicture}
-\end{center}}
-
-% --- CÂU 18 ---
-\questionShortAnswer{15}{5}{Một đường cáp điện được kéo từ một trạm điện \( A \) ở một bên sông rộng 900 mét đến một nhà máy \( B \) ở bờ bên kia của sông, nhà máy cách trạm điện 3000 mét tính xuôi theo bờ sông. Đường cáp này được mô hình hóa thành đường gấp khúc \( APB \) như hình vẽ, trong đó đoạn \( PB \) đặt trên bờ sông. Giả định rằng tỉ lệ giữa chi phí để kéo 1 mét cáp dưới nước và chi phí kéo 1 mét cáp trên bờ bằng 1,25. Hỏi để tiết kiệm chi phí nhất thì vị trí \( P \) cách nhà máy \( B \) bao nhiêu mét?
-
-\begin{center}
-\begin{tikzpicture}[>=stealth, scale=1.3]
-
-    % =================================================================
-    % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
-    % =================================================================
-    \coordinate (B) at (1.0, 1.5);
-    \coordinate (P) at (4.5, 1.5);
-    \coordinate (A) at (6.0, 0.4);
-    
-    % Điểm vuông góc từ A lên bờ trên
-    \coordinate (H) at (6.0, 1.5);
-    
-    % Các đường biên bờ sông/đường lộ
-    \coordinate (TopStart) at (0.2, 1.5);
-    \coordinate (TopEnd) at (6.6, 1.5);
-    \coordinate (BottomStart) at (0.2, 0.4);
-    \coordinate (BottomEnd) at (6.6, 0.4);
-
-    % =================================================================
-    % 2. VẼ HAI ĐƯỜNG BỜ SONG SONG
-    % =================================================================
-    \draw[thick] (TopStart) -- (TopEnd);
-    \draw[thick] (BottomStart) -- (BottomEnd);
-
-    % =================================================================
-    % 3. VẼ TUYẾN ĐƯỜNG DÂY ĐIỆN MÀU XANH NỔI BẬT (BP VÀ PA)
-    % =================================================================
-    \draw[ultra thick, cyan!70!blue] (B) -- (P);
-    \draw[ultra thick, cyan!70!blue] (P) -- (A);
-
-    % Đoạn thẳng đứng thể hiện khoảng cách từ A đến bờ đối diện (nét liền mảnh)
-    \draw[thick] (H) -- (A);
-
-    % =================================================================
-    % 4. VẼ CÁC ĐIỂM NÚT VÀ CÁC BIỂU TƯỢNG MINH HỌA
-    % =================================================================
-    \fill (B) circle (2pt);
-    \fill (P) circle (2pt);
-    \fill (A) circle (2pt);
-
-    % --- Nhà máy / Công xưởng tại vị trí B ---
-    \begin{scope}[shift={(B)}, scale=0.45, xshift=-0.8cm, yshift=0.1cm]
-        \draw[thick, fill=white] (-0.8,0) -- (0.8,0) -- (0.8,0.8) -- (0.4,0.6) -- (0.4,1.0) -- (0,0.8) -- (0,1.2) -- (-0.4,1.0) -- (-0.4,1.2) -- (-0.8,1.0) -- cycle;
-        \draw[thick] (-0.6,0.2) rectangle (-0.4,0.4) (-0.2,0.2) rectangle (0,0.4) (0.2,0.2) rectangle (0.4,0.4);
-        % Ống khói
-        \draw[thick, fill=white] (0.5,0.7) -- (0.5,1.5) -- (0.7,1.5) -- (0.7,0.7);
-        \draw[thick, fill=white] (0.1,0.8) -- (0.1,1.7) -- (0.3,1.7) -- (0.3,0.8);
-        % Khói bay
-        \draw[thin] (0.6,1.6) .. controls (0.7,1.8) .. (0.6,2.0) .. controls (0.8,2.1) .. (0.7,2.3);
-        \draw[thin] (0.2,1.8) .. controls (0.3,2.0) .. (0.2,2.2) .. controls (0.4,2.3) .. (0.3,2.5);
-    \end{scope}
-
-    % --- Trạm biến áp / Cột điện tại vị trí A ---
-    \begin{scope}[shift={(6.1, 0.1)}, scale=0.4, xshift=-0.2cm, yshift=-1.6cm]
-        % Khung cột điện hình tháp lưới
-        \draw[thick] (-0.5,0) -- (-0.2,2.0) -- (0.2,2.0) -- (0.5,0);
-        \draw[thick] (-0.4,2.0) -- (0.4,2.0) (-0.6,1.5) -- (0.6,1.5) (-0.7,1.0) -- (0.7,1.0);
-        \draw[thick] (-0.2,2.0) -- (0,2.3) -- (0.2,2.0);
-        \draw[thin] (-0.5,0) -- (0.2,1.0) -- (-0.3,2.0) (0.5,0) -- (-0.2,1.0) -- (0.3,2.0);
-        % Trạm điện bên cạnh
-        \draw[thick, fill=white] (0.6,0) rectangle (1.8,1.2);
-        \draw[thick] (1.2,0.6) circle (0.3);
-        \draw[thick] (1.1,0.75) -- (1.3,0.6) -- (1.1,0.6) -- (1.3,0.45);
-        % Dây điện nối
-        \draw[thick] (0.2,1.8) .. controls (0.5,1.3) .. (0.8,1.2);
-    \end{scope}
-
-    % =================================================================
-    % 5. GÁN NHÃN VÀ KÍ HIỆU CHIỀU DÀI KÍCH THƯỚC
-    % =================================================================
-    \node[below left=2pt] at (B) {$B$};
-    \node[above=3pt] at (P) {$P$};
-    \node[above right=1pt] at (A) {$A$};
-
-    % Nhãn khoảng cách 900m
-    \node[right] at (6.0, 1.0) {$900m$};
-
-    % Mũi tên nét đứt đôi 3000m phía dưới đáy
-    \draw[<->, dashed, thick] (0.2, -0.6) -- (6.0, -0.6);
-    \node[below] at (3.1, -0.6) {$3000m$};
-
-\end{tikzpicture}
-\end{center}}
-
-% --- CÂU 19 ---
-\questionShortAnswer{15}{6}{Một con đường cần được xây dựng giữa hai thành phố \( X \) và \( Y \) nằm ở hai bên đối diện của một con sông có chiều rộng \( 1 \, km \). \( X \) cách sông \( 2 \, km \) và \( Y \) cách sông \( 4 \, km \), khoảng cách giữa hai hình chiếu vuông góc của \( X \) và \( Y \) trên cùng một bên bờ sông là \( 6 \, km \). Một cây cầu sẽ được xây dựng để cho phép giao thông đi qua sông. Vị trí của cây cầu \( CD \) cách \( XX' \) là \( x \, (km) \).
-
-\begin{center}
-\begin{tikzpicture}[>=stealth, scale=1.3]
-
-    % =================================================================
-    % 1. ĐỊNH NGHĨA TỌA ĐỘ CÁC ĐIỂM CHÍNH
-    % =================================================================
-    % Bờ sông trên cố định tại y = 0.5, bờ dưới cố định tại y = -0.5 (rộng 1km)
-    \coordinate (C) at (2.0, 0.5);
-    \coordinate (D) at (2.0, -0.5);
-    
-    \coordinate (X') at (4.8, 0.5);
-    \coordinate (X) at (4.8, 1.8);
-    
-    \coordinate (Y') at (0.8, -0.5);
-    \coordinate (Y) at (0.8, -2.1);
-    
-    % Giới hạn hai bờ sông kéo dài
-    \coordinate (TopLeft) at (-0.5, 0.5);
-    \coordinate (TopRight) at (6.0, 0.5);
-    \coordinate (BottomLeft) at (-0.5, -0.5);
-    \coordinate (BottomRight) at (6.0, -0.5);
-
-    % =================================================================
-    % 2. VẼ NỀN DÒNG SÔNG (HỌA TIẾT SÓNG NƯỚC)
-    % =================================================================
-    \foreach \x in {-0.3, 0.2, 0.7, 1.2, 1.7, 2.2, 2.7, 3.2, 3.7, 4.2, 4.7, 5.2, 5.7} {
-        \foreach \y in {-0.3, -0.05, 0.2} {
-            \draw[shift={(\x,\y)}, xscale=0.5, yscale=0.3, thin, gray!60] 
-                (0,0) sin (0.2,0.2) cos (0.4,0) sin (0.6,-0.2) cos (0.8,0);
-        }
-    }
-
-    % Vẽ hai đường biên song song của con sông
-    \draw[thick] (TopLeft) -- (TopRight);
-    \draw[thick] (BottomLeft) -- (BottomRight);
-
-    % =================================================================
-    % 3. VẼ CÁC TUYẾN ĐƯỜNG LIỀN NÉT VÀ NÉT ĐỨT
-    % =================================================================
-    % Tuyến đường đi thực tế từ Y -> D -> C -> X
-    \draw[very thick] (Y) -- (D);
-    \draw[very thick] (D) -- (C);
-    \draw[very thick] (C) -- (X);
-
-    % Đường nét đứt thể hiện chiều cao vuông góc
-    \draw[dashed, thick] (X) -- (X');
-    \draw[dashed, thick] (Y) -- (Y');
-    
-    % Đường hạ từ X xuống ngang hàng với Y để làm mốc đo khoảng cách 6km
-    \draw[dashed, thick] (4.8,-0.5) -- (4.8, -2.2);
-
-    % =================================================================
-    % 4. VẼ CÁC KÝ HIỆU GÓC VUÔNG
-    % =================================================================
-    % Góc vuông tại X'
-    \draw[thin] (X') ++(0,0.15) -- ++(0.15,0) -- ++(0,-0.15);
-    
-    % Góc vuông tại Y'
-    \draw[thin] (Y') ++(0,-0.15) -- ++(-0.15,0) -- ++(0,0.15);
-
-    % =================================================================
-    % 5. GÁN NHÃN CÁC ĐỈNH VÀ ĐIỀN THÔNG SỐ SỐ ĐO
-    % =================================================================
-    % Nhãn chữ các điểm nút
-    \node[above left] at (C) {$C$};
-    \node[below right] at (D) {$D$};
-    \node[above] at (X) {$X$};
-    \node[below=3pt] at (X') {$X'$};
-    \node[above=3pt] at (Y') {$Y'$};
-    \node[left] at (Y) {$Y$};
-
-    % Các thông số khoảng cách/chiều dài
-    \node[right=2pt] at (2.0, 0.0) {$1\text{km}$};
-    \node[right=3pt] at (4.8, 1.1) {$2\text{km}$};
-    \node[left=3pt] at (0.8, -1.3) {$4\text{km}$};
-    \node[below right] at (3.2, 1.3) {$x\text{ (km)}$};
-    \node at (0.2, 0.2) {con sông};
-
-    % Mũi tên nét đứt thể hiện khoảng cách ngang 6km dưới đáy
-    \draw[<->, dashed, thick] (0.8, -2.3) -- (4.8, -2.3);
-    \node[above] at (2.8, -2.3) {$6\text{km}$};
-
-\end{tikzpicture}
 \end{center}
 
-Tìm \( x \) để con đường cần được xây dựng giữa hai thành phố \( X \) và \( Y \) là ngắn nhất.}
-
-
-% --- CÂU 20 ---
-\questionShortAnswer{15}{7}{Cho một bờ hồ hình bán nguyệt có bán kính bằng \( 4 \, km \), đường kính \( PR \) như hình vẽ sau:
+}{%
+\textbf{a)} & Thời gian đi từ A đến M là \( 6\sqrt{x^2 + 100} \) giờ. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Thời gian đi từ A đến C là \( 6\sqrt{x^2 + 100} + 15(18 - x) \) giờ. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Khi thời gian người đó đến C ngắn nhất thì \( MB = \dfrac{20}{\sqrt{21}} \, km \). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Để người đó đến C đúng vào lúc 7h sáng thì người đó phải xuất phát từ vị trí A muộn nhất lúc 4h23p. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: new. Biến thể từ 4-BTVN-1: hai chi phí khác nhau; hình mới.
+\questionTrueFalse{0}{4}{%
+Hai trạm $A,B$ cùng phía một đường thẳng, cách đường lần lượt 3 km và 4 km; hai hình chiếu cách nhau 10 km. Cáp đi $A\to M\to B$, với $M$ giữa hai hình chiếu. Giá mỗi km đoạn đầu gấp đôi đoạn sau. Gọi $H$ là hình chiếu của $A$, đặt $HM=x$, $0\le x\le10$.\begin{center}\resizebox{!}{2.65cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[thick] (-.5,0)--(6.5,0);\draw[dashed] (0,2.5)--(0,0) (6,3.5)--(6,0);\draw[orange,thick] (0,2.5)--(2.4,0)--(6,3.5);\node[above] at (0,2.5) {$A$};\node[below] at (0,0) {$H$};\node[below] at (2.4,0) {$M$};\node[above] at (6,3.5) {$B$};
+\end{tikzpicture}%
+}\end{center}
+}{%
+\textbf{a)} & Chi phí, sau khi chia cho giá mỗi km đoạn sau, là $F(x)=2\sqrt{x^2+9}+\sqrt{(10-x)^2+16}$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & $F^\prime(x)=\dfrac{2x}{\sqrt{x^2+9}}+\dfrac{10-x}{\sqrt{(10-x)^2+16}}$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Phương án $M=H$ không có chi phí nhỏ nhất. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Để chi phí nhỏ nhất, $M$ là trung điểm đoạn nối hai hình chiếu. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+% Nguồn: 4-BTVN-7. 
+\questionShortAnswer{0}{5}{%
+Cho một bờ hồ hình bán nguyệt có bán kính bằng \( 4 \, km \), đường kính \( PR \) như hình vẽ sau:
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=1.4]
 
     % =================================================================
@@ -548,15 +277,19 @@ Tìm \( x \) để con đường cần được xây dựng giữa hai thành ph
     \node[above=4pt] at (O) {$O$};
     \node[above=3pt] at (Q) {$Q$};
 
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \end{center}
 
-Từ điểm \( P \) anh Bắp chèo một chiếc thuyền với vận tốc \( 5 \, km/h \) đến điểm \( Q \) trên bờ hồ, rồi chạy bộ dọc theo thành hồ đến vị trí \( R \) với vận tốc \( 8 \, km/h \). Thời gian lớn nhất mà anh Bắp di chuyển từ \( P \) đến \( R \) là bao nhiêu (thời gian tính bằng giờ, kết quả làm tròn đến hàng phần trăm)?}
-
-% --- CÂU 21 ---
-\questionShortAnswer{15}{8}{Một người chèo một chiếc thuyền xuất phát từ điểm \( A \) trên bờ một con sông thẳng rộng \( 3,5 \, \text{km} \), và muốn đến điểm \( B \) cách điểm \( C \) \( 7 \, \text{km} \). Người này có thể chèo thuyền qua sông đến điểm \( C \) rồi chạy bộ đến \( B \), hoặc anh ta có thể chèo thuyền thẳng đến \( B \). Hoặc anh ta có thể chèo thuyền qua sông đến điểm \( D \) nào đó giữa \( C \) và \( B \) rồi chạy đến điểm \( B \) (hình minh họa).
+Từ điểm \( P \) anh Bắp chèo một chiếc thuyền với vận tốc \( 5 \, km/h \) đến điểm \( Q \) trên bờ hồ, rồi chạy bộ dọc theo thành hồ đến vị trí \( R \) với vận tốc \( 8 \, km/h \). Thời gian lớn nhất mà anh Bắp di chuyển từ \( P \) đến \( R \) là bao nhiêu (thời gian tính bằng giờ, kết quả làm tròn đến hàng phần trăm)?
+}
+\drawdashlinesfull
+% Nguồn: 4-BTVN-8. 
+\questionShortAnswer{0}{6}{%
+Một người chèo một chiếc thuyền xuất phát từ điểm \( A \) trên bờ một con sông thẳng rộng \( 3,5 \, \text{km} \), và muốn đến điểm \( B \) cách điểm \( C \) \( 7 \, \text{km} \). Người này có thể chèo thuyền qua sông đến điểm \( C \) rồi chạy bộ đến \( B \), hoặc anh ta có thể chèo thuyền thẳng đến \( B \). Hoặc anh ta có thể chèo thuyền qua sông đến điểm \( D \) nào đó giữa \( C \) và \( B \) rồi chạy đến điểm \( B \) (hình minh họa).
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=1.3]
 
     % =================================================================
@@ -627,16 +360,19 @@ Từ điểm \( P \) anh Bắp chèo một chiếc thuyền với vận tốc \(
     \node[above] at (5.0, 2.2) {bờ sông};
     \node[below] at (5.0, 0) {bờ sông};
 
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \end{center}
 
-Biết rằng vận tốc chèo thuyền của anh ta là \( 5 \, \text{km/h} \) (đã tính vận tốc nước), vận tốc chạy bộ của anh ta là \( 9 \, \text{km/h} \). Trong tất cả các phương án đến \( B \) bằng cách chèo thuyền hoặc chèo thuyền rồi chạy bộ, phương án nhanh nhất có tổng thời gian là bao nhiêu giờ (kết quả làm tròn đến hàng phần trăm)?}
-
-
-% --- CÂU 23 ---
-\questionShortAnswer{15}{9}{Cho hai vị trí \( A, B \) cách nhau 850 m, cùng nằm về một phía bờ sông như hình vẽ. Khoảng cách từ \( A \) và từ \( B \) đến bờ sông lần lượt là 146 m và 506 m. Một người đi từ \( A \) đến bờ sông để lấy nước mang về \( B \). Đoạn đường ngắn nhất mà người đó có thể đi là bao nhiêu mét (kết quả làm tròn đến hàng đơn vị)?
+Biết rằng vận tốc chèo thuyền của anh ta là \( 5 \, \text{km/h} \) (đã tính vận tốc nước), vận tốc chạy bộ của anh ta là \( 9 \, \text{km/h} \). Trong tất cả các phương án đến \( B \) bằng cách chèo thuyền hoặc chèo thuyền rồi chạy bộ, phương án nhanh nhất có tổng thời gian là bao nhiêu giờ (kết quả làm tròn đến hàng phần trăm)?
+}
+\drawdashlinesfull
+% Nguồn: 4-BTVN-9. 
+\questionShortAnswer{0}{7}{%
+Cho hai vị trí \( A, B \) cách nhau 850 m, cùng nằm về một phía bờ sông như hình vẽ. Khoảng cách từ \( A \) và từ \( B \) đến bờ sông lần lượt là 146 m và 506 m. Một người đi từ \( A \) đến bờ sông để lấy nước mang về \( B \). Đoạn đường ngắn nhất mà người đó có thể đi là bao nhiêu mét (kết quả làm tròn đến hàng đơn vị)?
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=1.3]
 
     % =================================================================
@@ -693,13 +429,17 @@ Biết rằng vận tốc chèo thuyền của anh ta là \( 5 \, \text{km/h} \)
     \node[right] at (5.9, 1.1) {$506m$};
     \node[above] at (3.35, 1.65) {$850m$};
 
-\end{tikzpicture}
-\end{center}}
-
-% --- CÂU 24 ---
-\questionShortAnswer{15}{10}{Trong bài thực hành của môn huấn luyện quân sự có tình huống chiến sĩ phải bơi qua một con sông để tấn công một mục tiêu ở phía bờ bên kia sông. Biết rằng lòng sông rộng \( 500 \, m \) và vận tốc bơi của chiến sĩ bằng một nửa vận tốc chạy trên bộ. Chiến sĩ phải bơi bao nhiêu mét để đến được mục tiêu nhanh nhất, nếu như dòng sông là thẳng, mục tiêu ở cách chiến sĩ \( 1 \, km \) theo đường chim bay?
+\end{tikzpicture}%
+}
+\end{center}
+}
+\drawdashlinesfull
+% Nguồn: 4-BTVN-10. 
+\questionShortAnswer{0}{8}{%
+Trong bài thực hành của môn huấn luyện quân sự có tình huống chiến sĩ phải bơi qua một con sông để tấn công một mục tiêu ở phía bờ bên kia sông. Biết rằng lòng sông rộng \( 500 \, m \) và vận tốc bơi của chiến sĩ bằng một nửa vận tốc chạy trên bộ. Chiến sĩ phải bơi bao nhiêu mét để đến được mục tiêu nhanh nhất, nếu như dòng sông là thẳng, mục tiêu ở cách chiến sĩ \( 1 \, km \) theo đường chim bay?
 
 \begin{center}
+\resizebox{!}{3.6cm}{%
 \begin{tikzpicture}[>=stealth, scale=1.3]
 
     % =================================================================
@@ -793,7 +533,42 @@ Biết rằng vận tốc chèo thuyền của anh ta là \( 5 \, \text{km/h} \)
     % Khoảng cách đường xiên dài 1km
     \node[below right, scale=1.1] at (3.1, 0.9) {$1km$};
 
-\end{tikzpicture}
-\end{center}}
+\end{tikzpicture}%
+}
+\end{center} Làm tròn đến hàng phần trăm của mét.
+}
+\drawdashlinesfull
+% Nguồn: new. Biến thể chuyển động tương đối có giới hạn thời gian; hình mới.
+\questionShortAnswer{0}{9}{%
+Hai vật có vectơ vị trí tương đối $(10-2t;3t)$ (m), chỉ quan sát trong $0\le t\le1$ giây. Khoảng cách nhỏ nhất trong thời gian quan sát bằng bao nhiêu mét? Làm tròn đến hàng phần trăm.\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[->] (-.5,0)--(5.5,0) node[right] {$x$};\draw[->] (0,-.5)--(0,3.5) node[above] {$y$};\draw[->,orange,thick] (0,0)--(4,2.5) node[above] {$(10-2t;3t)$};
+\end{tikzpicture}%
+}\end{center}
+}
+\drawdashlinesfull
+% Nguồn: new. Biến thể chuyển động tương đối trong không gian; hình mới.
+\questionShortAnswer{0}{10}{%
+Hai thiết bị bay có tọa độ $A(t)=(t;2t;0)$, $B(t)=(10-t;0;6)$, $0\le t\le5$, đơn vị km và phút. Khoảng cách nhỏ nhất giữa chúng bằng bao nhiêu km? Làm tròn đến hàng phần trăm.\begin{center}\resizebox{!}{3.6cm}{%
+\begin{tikzpicture}[scale=.65,>=stealth,every node/.style={font=\small}]
+\draw[->] (0,0)--(4,0) node[right] {$x$};\draw[->] (0,0)--(-1.5,-1.3) node[below] {$y$};\draw[->] (0,0)--(0,3.5) node[above] {$z$};\fill (1,.8) circle (2pt) node[below] {$A(t)$};\fill (3,2.5) circle (2pt) node[above] {$B(t)$};\draw[dashed] (1,.8)--(3,2.5);
+\end{tikzpicture}%
+}\end{center}
+}
+\drawdashlinesfull
+
+% ================================================================
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn
+% ĐS: theo thứ tự a, b, c, d.
+% Câu 1: SSĐĐ.
+% Câu 2: ĐSSS.
+% Câu 3: SSĐS.
+% Câu 4: ĐSĐS.
+% Câu 5: 1,92.
+% Câu 6: 1,36.
+% Câu 7: 1009.
+% Câu 8: 577,35.
+% Câu 9: 8,54.
+% Câu 10: 9,27.
 
 \end{document}
