@@ -69,38 +69,32 @@ Biết rằng hàm mô tả số lượng khách trung bình mỗi ngày có d�
 \textbf{d)} & Tại thời điểm số lượng khách hàng trung bình mỗi ngày khoảng 220 người thì đó đang là tuần thứ 36. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
 
-% Nguồn: 5-BTVN-3. 
+% Thay toàn bộ khối câu 4 bằng đoạn sau.
 \questionTrueFalse{0}{4}{%
 Mỗi dịp hè về, Bắp được về quê chơi thả diều. Đường bay của nó trong một khoảng thời gian khi gắn hệ trục tọa độ \( Oxy \) được mô phỏng ở hình vẽ. Biết đường bay của nó có dạng đồ thị hàm số bậc ba có điểm cực đại và điểm cực tiểu lần lượt là  
 \( A(1;12), \, B\left(4; \frac{78}{11}\right). \)
 Đơn vị trên hệ trục tọa độ là mét.
 
 \begin{center}
-\resizebox{!}{2.65cm}{%
-\begin{tikzpicture}[>=latex, scale=0.4]
-    % Vẽ hệ trục
-    \draw[->] (-2,0) -- (8,0) node[below] {$x$};
-    \draw[->] (0,-1) -- (0,14) node[right] {$y$};
-    \node[below left] at (0,0) {$O$};
-    
-    % Đánh dấu các mốc
-    \foreach \x in {1,4} {
-        \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
-    }
-    \foreach \y/\ticklabel in {78/11/{\frac{78}{11}},12/{12}} {
-        \draw (0.1,\y) -- (-0.1,\y) node[left] {$\ticklabel$};
-    }
-    
-    % Vẽ đồ thị hàm số bậc 3
-    \draw[ultra thick, samples=100, domain=-1.25:5.6] 
-        plot (\x, {4/11*\x*\x*\x - 30/11*\x*\x + 48/11*\x + 10});
-    \draw[dashed] (1,0) -- (1,12) -- (0,12);
-    \draw [dashed] (4,0) --(4,78/11) -- (0,78/11);
-   
-\end{tikzpicture}%
-}
+\begin{tikzpicture}[x=1cm,y=0.3cm,>=stealth,
+    every node/.style={font=\small}]
+    \draw[->] (-1.5,0)--(6.5,0) node[below] {$x$};
+    \draw[->] (0,-1)--(0,14) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};  
+    % Ghi riêng hai nhãn để phân số không bị hiểu là dấu tách vòng lặp.
+    \draw (1,0.18)--(1,-0.18) node[below] {$1$};
+    \draw (4,0.18)--(4,-0.18) node[below] {$4$};
+    \draw (0.08,12)--(-0.08,12) node[left=3pt] {$12$};
+    \draw (0.08,{78/11})--(-0.08,{78/11})
+        node[left=20pt] {$\dfrac{78}{11}$};
+    \draw[dashed] (1,0)--(1,12)--(0,12);
+    \draw[dashed] (4,0)--(4,{78/11})--(0,{78/11});
+    \draw[very thick,samples=160,domain=-1.25:5.6]
+        plot (\x,{((4*\x-30)*\x+48)*\x/11+10});
+    \fill (1,12) circle (1.5pt) node[above right] {$A$};
+    \fill (4,{78/11}) circle (1.5pt) node[below right] {$B$};
+\end{tikzpicture}
 \end{center}
-
 
 }{%
 \textbf{a)} & Hàm số mô phỏng đường bay của con diều trên đoạn \([0;4]\) là       : 
@@ -109,6 +103,7 @@ Mỗi dịp hè về, Bắp được về quê chơi thả diều. Đường bay
 \textbf{c)} & Tại thời điểm con diều ở vị trí cách trục \(Oy\) theo phương ngang 2 mét thì nó cách mặt đất \(Ox\) 17,2 mét (kết quả làm tròn đến hàng phần mười). & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 \textbf{d)} & Vị trí ban đầu của con diều cách mặt đất 10 mét. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
 }
+
 
 % Nguồn: 5-BTDD-4. 
 \questionShortAnswer{0}{5}{%
