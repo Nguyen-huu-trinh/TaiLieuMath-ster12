@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\begin{document}
+\titlebox{Chuyên đề: Oxyz}{Vectơ vận tốc}{Oxyz: Vectơ vận tốc}
+
+\subsection*{\color{deepblue}Phần 1. Chuyển động thẳng đều}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Ví dụ chuyển động thẳng đều}
+\questioncore{1}{Một flycam bay thẳng đều từ \(A(0;0;2)\) đến \(B(6;8;2)\) trong \(2\) giây. Tọa độ tính bằng mét.
+\\ a) Sau \(1\) giây, flycam ở đâu trên đoạn \(AB\)? Từ đó, tìm vectơ vận tốc và tốc độ của flycam.
+\\ b) Nếu tiếp tục bay với vận tốc đó, sau \(3\) giây kể từ lúc qua \(B\), flycam ở vị trí nào?
+\\ c) Sau bao lâu kể từ lúc rời \(A\), flycam cách \(A\) đúng \(20\) m?}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 2. Góc của hướng chuyển động}
+\begin{theorybox}
+vận dụng công thức tính góc trong Oxyz
+\end{theorybox}
+\questioncore{2}{Một máy bay có vectơ vận tốc \((240;180;40)\,\mathrm{km/h}\). Mặt đất là mặt phẳng \((Oxy)\).
+\\ a) Tính góc giữa đường bay và mặt đất.
+\\ b) Sau đó máy bay đổi sang hướng của vectơ \((180;240;-40)\). Tính góc giữa hai hướng bay trước và sau khi đổi hướng.
+\\ Làm tròn các góc đến \(0{,}1^\circ\).}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 3. Khoảng cách theo thời gian}
+\begin{theorybox}
+vận dụng VTTD và khoảng cách trong Oxyz
+\end{theorybox}
+\questioncore{3}{Trạm ra-đa đặt tại \(O\), có bán kính quan sát \(15\) km. Lúc \(t=0\), máy bay ở \(A(-18;9;0)\) và bay thẳng đều với vectơ vận tốc \((3;0;0)\,\text{km/phút}\). Trong \(8\) phút đầu:
+\\ a) Máy bay được phát hiện trong bao lâu?
+\\ b) Máy bay gần trạm nhất vào phút thứ mấy? Khi đó, khoảng cách đến trạm là bao nhiêu?}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Khoảng cách giữa hai vật chuyển động}
+\questioncore{4}{Hai tàu xuất phát đồng thời từ \(A(0;0;0)\) và \(B(6;-8;0)\). Tọa độ tính bằng km. Vectơ vận tốc của hai tàu lần lượt là \((6;0;0)\) và \((4;4;0)\,\mathrm{km/h}\).
+\\ a) Trong \(3\) giờ đầu, khi nào hai tàu gần nhau nhất? Tính khoảng cách khi đó.
+\\ b) Nếu chỉ xét \(2\) giờ đầu, khoảng cách nhỏ nhất là bao nhiêu?}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 4. Tổng hợp vận tốc}
+\begin{theorybox}
+\(\displaystyle \vec v_{\text{vật/đất}}=\vec v_{\text{vật/môi trường}}+\vec v_{\text{môi trường/đất}}.\)
+\end{theorybox}
+\questioncore{5}{Flycam xuất phát tại \(O\). Tọa độ tính bằng mét. Gió thổi với vận tốc không đổi \((-2;3;0)\,\mathrm{m/s}\) so với đất. 
+\\ a) Nếu flycam bay với vận tốc \((5;0;1)\,\mathrm{m/s}\) so với không khí, tính tốc độ thực tế và vị trí flycam sau \(2\) phút.
+\\ b) Nếu muốn bay thẳng từ \(O\) đến \(B(600;360;120)\) trong \(2\) phút, cần đặt vectơ vận tốc nào cho flycam so với không khí?}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Chỉnh hướng để cập đúng điểm đối diện}
+\questioncore{6}{Hai bờ sông song song, cách nhau \(300\) m. Chọn \(Ox\) xuôi dòng, \(Oy\) vuông góc với bờ hướng sang bờ bên kia. Nước có vectơ vận tốc \((1{,}5;0;0)\,\mathrm{m/s}\). Ca nô có tốc độ \(2{,}5\,\mathrm{m/s}\) so với nước và muốn cập đúng điểm đối diện. Tính góc nhọn giữa hướng mũi ca nô và bờ, rồi tính thời gian qua sông. Làm tròn góc đến \(0{,}1^\circ\).}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1.25cm,y=1.25cm]
+\draw[gray] (-3.1,0)--(3.1,0) node[right]{Bờ xuất phát};
+\draw[gray] (-3.1,3.65)--(3.1,3.65) node[right]{Bờ bên kia};
+\draw[->,thick,deepblue,dashed] (0,2)--(0,3.65);
+\draw[->,very thick,deepblue] (0,0)--(0,2) node[midway,right]{Hướng đi so với bờ};
+\draw[->,very thick,amberorange] (0,0)--(-1.5,2);
+\draw[->,very thick] (-1.5,2)--(0,2) node[midway,above]{Dòng nước};
+\node[anchor=east,text=amberorange] at (-1,1.24){Hướng mũi ca nô};
+\draw[deepblue] (-.45,0) arc[start angle=180,end angle=126.87,radius=.5625cm];
+\node[deepblue] at(-.55,.24){\(\theta\)};
+\fill (0,0) circle(1.5pt) node[below]{\(A\)};
+\fill (0,3.65) circle(1.5pt) node[above]{\(B\) (điểm đối diện)};
+\draw[<->,gray] (2.55,0)--(2.55,3.65) node[midway,right,text=black]{\(300\,\mathrm m\)};
+\end{tikzpicture}
+\end{center}
+\drawdashlinesfull
+
+% Đáp số dành cho giáo viên
+% 1a. Trung điểm (3;4;2); vectơ vận tốc (3;4;0) m/s; tốc độ 5 m/s.
+% 1b. (15;20;2). 1c. 4 giây.
+% 2a. arctan(40/300) ≈ 7,6 độ.
+% 2b. cos góc = 84800/91600 = 212/229, góc ≈ 22,2 độ.
+% 3a. Từ phút 2 đến phút 8, tổng cộng 6 phút. 3b. Phút 6, cách trạm 9 km.
+% 4a. d^2=20t^2-88t+100; t=2,2 giờ, d=sqrt(3,2) km. 4b. 2 km tại t=2 giờ.
+% 5a. Vận tốc so với đất (3;3;1) m/s, tốc độ sqrt(19) m/s, vị trí (360;360;120) m.
+% 5b. Vận tốc cần có so với đất (5;3;1) m/s, cần đặt (7;0;1) m/s.
+% 6. Chếch về thượng nguồn, 53,1 độ với bờ, qua sông trong 150 s.
+\end{document}
