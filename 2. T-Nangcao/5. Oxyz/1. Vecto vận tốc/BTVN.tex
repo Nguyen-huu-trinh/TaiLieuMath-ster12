@@ -1,46 +1,93 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{../../../myconfig}
 \begin{document}
-\titlebox{Chuyên đề: Oxyz}{Vectơ vận tốc và độ dời}{Oxyz: Vectơ vận tốc}
-\questionShortAnswer{0}{1}{Một flycam bay theo hướng \((2;1;2)\) với tốc độ \(54\,\mathrm{km/h}\). Tính độ cao tăng thêm (m) trong \(12\) giây.}
-\medskip
+\titlebox{Oxyz}{Vectơ vận tốc và độ dời}{Oxyz: Vectơ vận tốc và độ dời}
+\questionTrueFalse{0}{1}{Hình dưới cho biết vị trí của máy bay lúc 9 giờ 30 phút. Tọa độ tính bằng km, \(Ox\) hướng Nam và \(Oy\) hướng Đông. Máy bay bay ngang về Đông với tốc độ \(750\,\mathrm{km/h}\) so với không khí. Gió thổi về Đông với tốc độ \(10\,\mathrm{m/s}\). Lúc 10 giờ 30 phút, gió ngừng và máy bay quay đầu, bay về Tây với tốc độ \(800\,\mathrm{km/h}\), giữ nguyên độ cao.
+\par\smallskip
+{\centering
+\begin{tikzpicture}[>=stealth,x={(-.53cm,-.38cm)},y={(1cm,0cm)},z={(0cm,.95cm)}]
+\draw[->,deepblue] (0,0,0)--(3.4,0,0) node[below left] {\(x\) (Nam)};
+\draw[->,deepblue] (0,0,0)--(0,4.5,0) node[right] {\(y\) (Đông)};
+\draw[->,deepblue] (0,0,0)--(0,0,2.75) node[above] {\(z\)};
+\node[above left] at (0,0,0) {\(O\)};
+\draw[dashed,gray] (2.5,0,0) node[left,black]{\(150\)} -- (2.5,3.5,0) -- (0,3.5,0) node[above,black]{\(300\)};
+\draw[dashed,gray] (2.5,3.5,0)--(2.5,3.5,2)--(0,0,2) node[left,black]{\(9\)};
+\fill[deepblue] (2.5,3.5,2) circle (2pt) node[right]{Máy bay};
+\end{tikzpicture}\par}
+\smallskip}{
+a) & Lúc 9 giờ 30 phút, máy bay ở độ cao \(9\) km. & & \\ \hline
+b) & Tọa độ ban đầu của máy bay là \((300;150;9)\). & & \\ \hline
+c) & Lúc 10 giờ 30 phút, máy bay ở \((150;1086;9)\). & & \\ \hline
+d) & Lúc 11 giờ, máy bay ở \((686;150;9)\). & & \\ \hline
+}
 
-\questionShortAnswer{0}{2}{Ra-đa đo được vị trí \(A(1;2;0{,}4)\) lúc 8 giờ và \(B(9;14;0{,}8)\) lúc 8 giờ 20 phút. Tọa độ tính bằng km. Tính tốc độ theo km/h, làm tròn đến hàng phần mười. Giả sử vật bay thẳng đều.}
-\medskip
+\questionTrueFalse{0}{2}{Flycam rời \(O\) và bay thẳng đều trong \(20\) giây. Mặt đất là \((Oxy)\), tọa độ tính bằng mét. Vận tốc flycam so với không khí là \((8;4;2)\,\mathrm{m/s}\); vận tốc gió so với đất là \((-2;4;0)\,\mathrm{m/s}\). Trạm điều khiển đặt tại \(I(150;50;0)\).}{
+a) & Tốc độ của flycam so với đất lớn hơn \(10\,\mathrm{m/s}\). & & \\ \hline
+b) & Sau \(15\) giây, flycam ở độ cao \(30\) m. & & \\ \hline
+c) & Góc giữa đường bay thực tế và mặt đất nhỏ hơn \(10^\circ\). & & \\ \hline
+d) & Trong \(20\) giây đầu, có lúc flycam cách trạm dưới \(100\) m. & & \\ \hline
+}
 
-\questionShortAnswer{0}{3}{Ra-đa ghi nhận máy bay bay thẳng đều qua \(A(10;20;4)\) lúc 9 giờ 12 phút và \(B(20;40;3)\) lúc 9 giờ 16 phút. Tọa độ tính bằng km, mặt đất là \(z=0\). Nếu giữ nguyên vận tốc, máy bay chạm đất sau bao nhiêu phút kể từ khi qua \(B\)?}
-\medskip
+\questionShortAnswer{0}{3}{Tàu \(A\) rời cảng \(O\) với vectơ vận tốc \((15;20;0)\,\mathrm{km/h}\). Một giờ sau, tàu \(B\) cũng rời \(O\) và đi ngược hướng tàu \(A\) với tốc độ \(15\,\mathrm{km/h}\). Hai tàu cách nhau bao nhiêu kilômét sau \(3\) giờ kể từ lúc tàu \(A\) xuất phát?}
 
-\questionShortAnswer{0}{4}{Tàu khảo sát khởi hành tại \(A(2;-1;0)\). Vận tốc tàu so với nước là \((3;4;0)\,\mathrm{km/h}\), còn hải lưu có vectơ vận tốc \((2;-1;0)\,\mathrm{km/h}\) so với đất. Tọa độ tính bằng km. Tính quãng đường (km) tàu đi so với đất sau \(30\) phút, làm tròn đến hàng phần trăm.}
-\medskip
+\questionShortAnswer{0}{4}{Ra-đa ghi nhận một máy bay bay thẳng đều từ \(D(1000;600;14)\) đến \(H(a;b;c)\) trong \(30\) giây. Tọa độ tính bằng km. Sau \(10\) giây tiếp theo máy bay tới \(K(1400;800;16)\) và vẫn giữ nguyên vận tốc trong toàn bộ khoảng thời gian đó. Tính \(a+b+2c\).}
 
-\questionShortAnswer{0}{5}{Ca nô chạy \(5\,\mathrm{m/s}\) so với nước, từ bờ này sang điểm đối diện trên bờ kia của con sông rộng \(160\,\mathrm m\). Nước chảy dọc bờ với tốc độ \(3\,\mathrm{m/s}\). Tính góc nhọn giữa hướng mũi ca nô và bờ, làm tròn góc đến \(0{,}1^\circ\).}
-\medskip
+\questionShortAnswer{0}{5}{Flycam ở \(A(0;0;14)\) rồi hạ với vectơ vận tốc \((3;4;-2)\,\mathrm{m/s}\). Tới độ cao \(8\) m, nó chuyển sang bay ngang với vectơ vận tốc \((0;6;0)\,\mathrm{m/s}\). Tọa độ tính bằng mét. Tính tổng quãng đường flycam bay trong \(7\) giây đầu, làm tròn đến hàng phần mười (m).}
 
-\questionShortAnswer{0}{6}{Flycam cần đến \(B(180;0;50)\) sau \(30\) giây kể từ khi rời \(A(0;0;50)\), bay thẳng đều. Tọa độ tính bằng mét. Gió có vectơ vận tốc \((0;-8;0)\,\mathrm{m/s}\). Tính góc giữa hai hướng bay khi xét so với không khí và so với đất, làm tròn góc đến \(0{,}1^\circ\).}
-\medskip
+\questionShortAnswer{0}{6}{Trong hệ \(Oxyz\) (đơn vị mét), cabin khởi hành từ \(A(10;3;0)\) và đi đều dọc đoạn cáp thẳng \(AD\) dài \(4050\) m, cùng phương với vectơ \((2;-2;1)\). Sau \(3\) phút, cabin đến điểm có hoành độ \(550\). Tính thời gian đi hết đoạn cáp theo phút.}
 
-\questionShortAnswer{0}{7}{Máy bay hạ đều với tốc độ \(252\,\mathrm{km/h}\) theo hướng tạo góc \(4^\circ\) với mặt đất. Khi bắt đầu hạ, máy bay cách mặt đất \(350\,\mathrm m\). Tính thời gian đến khi chạm đất, làm tròn đến giây.}
-\medskip
+\questionShortAnswer{0}{7}{Hai máy bay bay thẳng đều. Máy bay thứ nhất lần lượt qua \(A(0;0;5)\) và \(B(3;4;5)\). Máy bay thứ hai lần lượt qua \(C(10;10;7)\) và \(D(7;10;11)\). Tính góc giữa hai hướng bay, làm tròn đến độ.}
 
-\questionShortAnswer{0}{8}{Một máy bay bay ngang hướng Đông với tốc độ \(360\,\mathrm{km/h}\) so với không khí. Gió thổi về Nam với tốc độ \(75\,\mathrm{m/s}\). Chọn \(Ox\) hướng Đông, \(Oy\) hướng Bắc. Tính góc lệch giữa hướng bay so với đất và hướng Đông, làm tròn góc đến \(0{,}1^\circ\).}
-\medskip
+\questionShortAnswer{0}{8}{Flycam rời \(A(0;0;10)\), bay với vectơ vận tốc không đổi \((4;3;0)\,\mathrm{m/s}\) trong \(30\) giây rồi dừng. Trạm điều khiển ở \(I(180;135;0)\). Tọa độ tính bằng mét. Tính khoảng cách nhỏ nhất từ flycam tới trạm trong thời gian bay, làm tròn đến hàng phần mười (m).}
 
-\questionShortAnswer{0}{9}{Hai máy bay bay thẳng đều. Máy bay thứ nhất lần lượt qua \(A(0;0;5)\) và \(B(3;4;5)\). Máy bay thứ hai lần lượt qua \(C(10;10;7)\) và \(D(7;10;11)\). Tính góc giữa hai hướng bay, làm tròn đến \(0{,}1^\circ\).}
-\medskip
+\questionShortAnswer{0}{9}{Hai tàu ở \(A(0;0;0)\) và \(B(9;-7;0)\) lúc \(t=0\), tọa độ tính bằng km. Hai tàu chạy với vectơ vận tốc \((5;0;0)\) và \((2;3;0)\,\mathrm{km/h}\). Trong \(4\) giờ đầu, khoảng cách nhỏ nhất giữa hai tàu đạt được sau bao nhiêu giờ? Làm tròn đến hàng phần trăm.}
 
-\questionShortAnswer{0}{10}{Trạm ra-đa tại \(O\) có bán kính quan sát \(15\,\mathrm{km}\). Tại thời điểm \(t=0\), máy bay ở \(A(-18;9;0)\) và bay thẳng đều với vận tốc \((3;0;0)\,\text{km/phút}\). Tọa độ tính bằng km. Trong \(12\) phút đầu, tính quãng đường (km) máy bay bay trong vùng quan sát.}
-\medskip
+\questionShortAnswer{0}{10}{Ca nô chạy \(5\,\mathrm{m/s}\) so với nước, từ bờ này sang điểm đối diện trên bờ kia của con sông rộng \(160\,\mathrm m\). Nước chảy dọc bờ với tốc độ \(3\,\mathrm{m/s}\). Tính góc nhọn giữa hướng mũi ca nô và bờ, làm tròn góc đến \(0{,}1^\circ\).}
+
+\questionShortAnswer{0}{11}{Một thiết bị lặn ở độ sâu \(90\) m cần đến đúng điểm đối diện với nó trên mặt nước trong \(60\) giây. Trong suốt chặng này, dòng nước có vận tốc \((2;-1;0)\,\mathrm{m/s}\) so với đáy biển. Chọn \(Oz\) hướng lên và giả sử thiết bị chuyển động thẳng đều. Tính tốc độ cần đặt cho thiết bị so với nước, làm tròn đến hàng phần trăm (m/s).}
+
+\questionShortAnswer{0}{12}{Khi bàn giao nhiệm vụ, flycam \(B\) cần bắt kịp flycam \(A\). Tại thời điểm bắt đầu tính, \(A\) ở \((0;60;25)\) và bay với vận tốc \((3;0;0)\,\mathrm{m/s}\). Flycam \(B\) ở \((0;0;25)\) và bay thẳng đều tới điểm hẹn sau \(20\) giây. Tọa độ tính bằng mét. Tính tốc độ của \(B\) so với mặt đất, làm tròn đến hàng phần trăm (m/s).}
+
+\questionShortAnswer{0}{13}{Một flycam kiểm tra đường dây xuất phát từ \(O\) và bay thẳng đều với vận tốc \((4;3;0)\,\mathrm{m/s}\). Trạm theo dõi đặt ở \(I(12;9;0)\), tọa độ tính bằng mét. Đội kỹ thuật cần trạm theo dõi flycam không gián đoạn trong \(10\) giây đầu. Hỏi bán kính quan sát nhỏ nhất của trạm là bao nhiêu mét?}
+
+\questionShortAnswer{0}{14}{Cho hình lập phương \(ABCD.A'B'C'D'\) cạnh \(20\,\mathrm{cm}\). Kiến vàng xuất phát từ \(A\), đi thẳng đều đến \(D'\) với tốc độ \(2\,\mathrm{cm/s}\). Cùng lúc đó, kiến đen xuất phát từ \(D\), đi thẳng đều đến \(B\) với tốc độ \(3\,\mathrm{cm/s}\).
+\par\smallskip
+{\centering
+\begin{tikzpicture}[>=stealth,x={(.58cm,0cm)},y={(-.25cm,-.18cm)},z={(0cm,.49cm)}]
+\coordinate (A) at (0,0,0); \coordinate (B) at (0,2,0);
+\coordinate (C) at (5,2,0); \coordinate (D) at (5,0,0);
+\coordinate (Ap) at (0,0,4); \coordinate (Bp) at (0,2,4);
+\coordinate (Cp) at (5,2,4); \coordinate (Dp) at (5,0,4);
+\draw[deepblue] (B)--(C)--(D)--(Dp)--(Ap)--(Bp)--(B)
+ (Bp)--(Cp)--(Dp) (Cp)--(C);
+\draw[gray,dashed] (B)--(A)--(D) (A)--(Ap);
+\draw[->,very thick,amberorange,dashed] (A)--(Dp);
+\draw[->,very thick,deepblue,dashed] (D)--(B);
+\node[below] at (A){\(A\)}; \node[below left] at (B){\(B\)};
+\node[below right] at (C){\(C\)}; \node[right] at (D){\(D\)};
+\node[above] at (Ap){\(A'\)}; \node[left] at (Bp){\(B'\)};
+\node[above right] at (Cp){\(C'\)}; \node[above right] at (Dp){\(D'\)};
+\end{tikzpicture}\par}
+\smallskip
+Trong thời gian cả hai con kiến còn di chuyển, khoảng cách ngắn nhất giữa chúng là bao nhiêu xentimét? Làm tròn đến hàng phần mười.}
+
+\questionShortAnswer{0}{15}{Robot trên một đường ray dốc di chuyển thẳng đều theo hướng \((6;0;8)\). Sau \(5\) giây, một cảm biến cho biết robot đã tăng độ cao \(12\) m. Ở cuối đoạn ray, độ cao của robot lớn hơn độ cao ban đầu \(36\) m. Tính chiều dài đoạn ray mà robot đi qua, theo mét.}
 
 % Đáp số dành cho giáo viên
-% 1. 120
-% 2. 43,3
-% 3. 12
-% 4. 2,92
-% 5. 53,1
-% 6. 53,1
-% 7. 72
-% 8. 36,9
-% 9. 111,1
-% 10. 24
+% 1. Đ, S, Đ, S. Lúc 11 giờ, máy bay ở (150;686;9).
+% 2. Đ, Đ, S, Đ
+% 3. 105
+% 4. 2081
+% 5. 40,2
+% 6. 15
+% 7. 111
+% 8. 75,7
+% 9. 2,67
+% 10. 53,1
+% 11. 2,69
+% 12. 4,24
+% 13. 35
+% 14. 11,7 cm. Với A làm gốc, chọn AD, AB, AA' làm các hướng dương.
+% d^2(t)=400-100sqrt(2)t+19t^2. Đỉnh t=50sqrt(2)/19 thuộc [0;20sqrt(2)/3].
+% 15. 45
 \end{document}

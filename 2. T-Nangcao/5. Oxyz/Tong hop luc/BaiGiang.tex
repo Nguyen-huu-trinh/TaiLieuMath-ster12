@@ -1,0 +1,558 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+\titlebox{Oxyz}{Tổng hợp lực và cân bằng lực}{Oxyz: Tổng hợp lực và cân bằng lực}
+
+\subsection*{\color{amberorange}Kiến thức}
+\noindent
+\begin{minipage}[c]{.31\linewidth}\centering
+\begin{tikzpicture}[>=stealth,scale=.8]
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(1.5,1.1) node[right]{$\vec F_1$};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(-1.5,1.1) node[left]{$\vec F_2$};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(0,-1.55) node[right]{$\vec F_3$};
+\fill[amberorange] (0,0) circle(3pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+Hợp lực tác dụng lên vật:
+\[
+\vec F=\vec F_1+\vec F_2+\vec F_3.
+\]
+\end{minipage}
+\par\medskip
+\noindent Nếu vật đứng yên thì hợp lực tác dụng lên vật bằng $\vec0$:
+\[
+\vec F=\vec0.
+\]
+\subsection*{\color{amberorange}Cân bằng lực}
+\noindent\textbf{Nguyên tắc:} Chiếu tất cả các lực lên cùng một trục, các vectơ chiếu cân bằng nhau.
+\par\smallskip
+\noindent Chiếu phương trình cân bằng $\vec F=\vec0$ lên $Ox$ và $Oy$.
+\par\medskip\noindent
+\begin{minipage}[c]{.49\linewidth}\centering
+\begin{tikzpicture}[>=stealth,scale=.84]
+\coordinate (S) at (0,0);\coordinate (U) at (-1.55,1.95);\coordinate (V) at (1.55,.86);
+\draw[->,thick] (-2.5,0)--(3,0) node[right]{$x$};
+\draw[->,thick] (0,-2.5)--(0,2.65) node[above]{$y$};
+\draw[dashed,gray] (U)--(-1.55,0) (U)--(0,1.95) (V)--(1.55,0) (V)--(0,.86);
+\draw[->,>=stealth,very thick,deepblue] (S)--(U) node[above left]{$\vec F_1$};
+\draw[->,>=stealth,very thick,deepblue] (S)--(V) node[above right]{$\vec F_2$};
+\draw[->,>=stealth,very thick,deepblue] (S)--(0,-2.1) node[right]{$\vec F_3$};
+\fill[amberorange] (S) circle(2pt) node[below left]{$S$};
+\node[below] at (-1.55,0){$H$};\node[below] at (1.55,0){$K$};
+\node[left] at (0,.86){$M$};\node[right] at (0,1.95){$N$};
+\node[left] at (0,-2.1){$P$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+\textcolor{deepblue}{Chiếu $Ox$:}
+\[
+\sum F_{xi}=0
+\]
+\[
+\overrightarrow{SH}+\overrightarrow{SK}=\vec0.
+\]
+\par\medskip
+\textcolor{deepblue}{Chiếu $Oy$:}
+\[
+\sum F_{yi}=0
+\]
+\[
+\overrightarrow{SM}+\overrightarrow{SN}+\overrightarrow{SP}=\vec0.
+\]
+\end{minipage}
+\subsection*{\color{amberorange}Minh họa}
+\noindent
+\begin{minipage}[c]{.49\linewidth}\centering
+\begin{tikzpicture}[>=stealth,scale=.82]
+\draw[dashed,gray] (-2.65,0)--(2.9,0);
+\draw[gray] (0,-2.1)--(0,2.4);
+\draw[deepblue] (-1.85,1.9)--(0,0)--(2.25,1.25);
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(-1.45,1.49) node[pos=.6,left=5pt]{$\vec F_1$};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(1.8,1) node[pos=.65,below right=3pt]{$\vec F_2$};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(0,-1.85) node[right]{$\vec P$};
+\foreach \x/\y in {-1.85/1.9,2.25/1.25}{\draw[deepblue,thick] (\x-.3,\y)--(\x+.3,\y);\foreach \d in {-.25,-.1,.05,.2}{\draw[deepblue] (\x+\d,\y)--++(.12,.15);}}
+\draw[amberorange] (-.62,0) arc(180:134:.62);
+\node[amberorange] at (-.9,.28){$\alpha$};
+\draw[amberorange] (.65,0) arc(0:29:.65);
+\node[amberorange] at (.95,.22){$\beta$};
+\fill[amberorange] (0,0) circle(2.5pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+Chiếu theo phương ngang:
+\[
+|\vec F_1|\cos\alpha=|\vec F_2|\cos\beta.
+\]
+\par\medskip
+Chiếu theo phương dọc:
+\[
+|\vec F_1|\sin\alpha+|\vec F_2|\sin\beta=|\vec P|.
+\]
+\end{minipage}
+\par\medskip
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 1. Tổng hợp các lực}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Vẽ hợp lực.} Vẽ hai lực chung gốc, rồi lấy đường chéo hình bình hành xuất phát từ gốc chung.
+\[
+ R=\sqrt{F_1^2+F_2^2+2F_1F_2\cos\alpha},
+ \qquad \alpha=(\vec F_1,\vec F_2).
+\]
+\end{theorybox}
+\questionShortAnswer{0}{1}{%
+Hai đội dùng dây kéo cùng một kiện hàng tại một điểm gắn chung. Hai lực kéo nằm ngang, có độ lớn \(60\) N và \(80\) N, tạo với nhau một góc \(60^\circ\).
+\par\smallskip\noindent a) Vẽ hợp lực bằng quy tắc hình bình hành. Góc giữa hợp lực với lực \(60\) N hay với lực \(80\) N nhỏ hơn?
+\par\smallskip\noindent b) Tính độ lớn hợp lực, làm tròn đến hàng đơn vị.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Vẽ hình bình hành; phân biệt vectơ hợp lực với độ lớn hợp lực.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\fill[brown!18,rounded corners=2pt] (-1.35,-.5) rectangle (0,.5);
+\draw[brown!70!black,thick,rounded corners=2pt] (-1.35,-.5) rectangle (0,.5);
+\draw[brown!60] (-1.05,-.48)--(-1.05,.48) (-.28,-.48)--(-.28,.48);
+\node at (-.68,0){\footnotesize Kiện hàng};
+\fill (0,0) circle(1.6pt);
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(2.3,0) node[right]{\(60\,\mathrm N\)};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(60:3.06) node[above]{\(80\,\mathrm N\)};
+\draw (0.73,0) arc(0:60:.73);
+\node at (1.09,.52){\(60^\circ\)};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Ba lực đôi một vuông góc}
+\begin{theorybox}
+\textbf{Phương pháp.} Ba lực đôi một vuông góc:
+\[
+R=\sqrt{F_1^2+F_2^2+F_3^2}.
+\]
+\end{theorybox}
+\questionShortAnswer{0}{2}{%
+Một khớp chịu ba lực đôi một vuông góc, có độ lớn lần lượt là $8$ N, $9$ N và $22$ N. Tính độ lớn hợp lực, làm tròn đến hàng phần mười.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Cộng hai lực vuông góc trước; hợp lực đó tiếp tục vuông góc với lực thứ ba.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.25]
+\filldraw[fill=deepblue!4,draw=deepblue!25] (-2.2,-1.6)--(1.4,-1.6)--(3,1)--(-.6,1)--cycle;
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(-1.5,-1.2) node[below left]{$\vec F_1\ (8\,\mathrm N)$};
+\draw[->,>=stealth,very thick,deepblue] (0,0)--(2.2,0) node[right]{$\vec F_2\ (9\,\mathrm N)$};
+\draw[->,>=stealth,very thick,amberorange] (0,0)--(0,2.8) node[above]{$\vec F_3\ (22\,\mathrm N)$};
+\draw[gray] (-.22,-.18)--(0,-.18)--(.22,0);
+\fill (0,0) circle(2pt) node[below right]{$O$};
+\end{tikzpicture}
+\par\smallskip {\small Hai lực $\vec F_1,\vec F_2$ nằm trong mặt phẳng ngang; $\vec F_3$ thẳng đứng.}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Thêm một lực vuông góc}
+\questionShortAnswer{0}{3}{%
+Tại một khớp nối, hai dây nằm ngang kéo với lực \(25\) N và \(17\) N, tạo với nhau góc \(123^\circ\). Một dây thứ ba kéo khớp thẳng đứng lên với lực \(8\) N.
+\par\smallskip\noindent a) Tính độ lớn hợp lực của hai lực nằm ngang.
+\par\smallskip\noindent b) Hợp lực vừa tìm tạo góc bao nhiêu với lực thứ ba? Tính độ lớn hợp lực của cả ba lực. Làm tròn các độ lớn đến hàng phần mười.
+
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Gọi $\vec H=\vec F_1+\vec F_2$. Vì $\vec H$ nằm ngang nên $\vec H\perp\vec F_3$.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.55,x={(.128cm,.028cm)},y={(-.087cm,.063cm)},z={(0cm,.18cm)}]
+\pgfmathsetmacro{\fx}{17*cos(123)}
+\pgfmathsetmacro{\fy}{17*sin(123)}
+\pgfmathsetmacro{\hx}{25+\fx}
+\coordinate (O) at (0,0,0);
+\coordinate (X) at (25,0,0);
+\coordinate (Y) at (\fx,\fy,0);
+\coordinate (H) at (\hx,\fy,0);
+\coordinate (Z) at (0,0,8);
+\coordinate (R) at (\hx,\fy,8);
+\filldraw[fill=deepblue!5,draw=deepblue!32] (-14,-5,0)--(30,-5,0)--(30,21,0)--(-14,21,0)--cycle;
+\foreach \x in {-10,-5,...,25}{\draw[deepblue!8] (\x,-5,0)--(\x,21,0);}
+\foreach \y in {0,5,...,20}{\draw[deepblue!8] (-14,\y,0)--(30,\y,0);}
+\draw[deepblue!55,dashed] (X)--(H)--(Y) (H)--(R)--(Z);
+\draw[->,gray] (X)--(33,0,0) node[right,text=black]{\(x\)};
+\draw[->,gray] (O)--(0,24,0) node[above left,text=black]{\(y\)};
+\draw[->,gray] (Z)--(0,0,12) node[above,text=black]{\(z\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(X) node[right]{\(\vec F_1\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(Y) node[left]{\(\vec F_2\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(Z) node[above left]{\(\vec F_3\)};
+\draw[->,>=stealth,very thick,amberorange,dashed] (O)--(H) node[right=4pt]{\(H\)};
+\draw[->,>=stealth,very thick,amberorange] (O)--(R) node[above right]{\(\vec R\)};
+\fill (O) circle(1.7pt) node[below]{\(O\)};
+\end{tikzpicture}\par
+{\small \(\overrightarrow{OH}=\vec F_1+\vec F_2\), \quad \(\vec R=\overrightarrow{OH}+\vec F_3\). Góc giữa \(\vec F_1,\vec F_2\) trong mặt phẳng ngang là \(123^\circ\).}
+\end{center}
+}
+\drawdashlinesfull
+
+
+\subsection*{\color{deepblue}Khi đề đổi dữ kiện về hợp lực}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Tìm ngược góc.} Thay \(R,F_1,F_2\) vào công thức hai lực để tìm \(\cos\alpha\).
+
+\end{theorybox}
+\questionShortAnswer{0}{4}{%
+Hai dây kéo một khớp, mỗi lực có độ lớn $10$ N. Hợp lực có độ lớn $10\sqrt3$ N. Tính góc giữa hai lực.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Biết ba độ lớn $R,F_1,F_2$, tìm $\cos\alpha$ từ công thức hợp lực.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.15,x={(1.12cm,.15cm)},y={(-.54cm,.57cm)},z={(0cm,1cm)}]
+\foreach \offset/\panel in {0/a}{
+\begin{scope}[xshift=\offset cm]
+\coordinate (O) at (0,0,0);
+\coordinate (U) at (2.15,0,0);
+\coordinate (V) at (1.075,{2.15*sqrt(3)/2},0);
+\filldraw[fill=deepblue!5,draw=deepblue!30] (-.28,-.38,0)--(3.3,-.38,0)--(3.3,2.62,0)--(-.28,2.62,0)--cycle;
+
+
+\draw[->,gray] (O)--(3.55,0,0) node[right,text=black]{\(x\)};
+\draw[->,gray] (O)--(0,2.85,0) node[above left,text=black]{\(y\)};
+\draw[->,gray] (O)--(0,0,2.65) node[above,text=black]{\(z\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(U) node[below=4pt]{\(\vec F_1\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(V) node[above left=2pt]{\(\vec F_2\)};
+\fill (O) circle(1.7pt) node[below left]{\(O\)};
+
+\if\panel a
+    \coordinate (R) at (3.225,{2.15*sqrt(3)/2},0);
+    \draw[gray,dashed] (U)--(R)--(V);
+    \draw[->,>=stealth,very thick,amberorange] (O)--(R) node[right]{\(\vec R\)};
+    \draw[deepblue] plot[domain=0:60,samples=24] ({.69*cos(\x)},{.69*sin(\x)},0);
+    \node[deepblue] at (.93,.48,0){\(\alpha\)};
+    \node at (1.61,0,-1.10){Hai lực trong \((Oxy)\)};
+\else
+    \coordinate (W) at (1.075,{2.15/(2*sqrt(3))},{2.15*sqrt(2/3)});
+    \coordinate (H) at (1.075,{2.15/(2*sqrt(3))},0);
+    \draw[gray,dashed] (W)--(H);
+    \draw[amberorange] plot[domain=0:60,samples=25] ({.62*cos(\x)},{.62*sin(\x)},0);
+    \node[amberorange,fill=white,inner sep=1pt] at (.88,.28,0){\scriptsize $60^\circ$};
+    \draw[->,>=stealth,very thick,amberorange] (O)--(W) node[right]{\(\vec F_3\)};
+    \fill[gray] (H) circle(1.3pt) node[above right]{\(H\)};
+    \node at (1.61,0,-1.10){\textbf{b)} Ba lực trong không gian};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 2. Viết vectơ lực theo hướng dây}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Chọn chiều.} Lực dây tác dụng lên \(S\) hướng từ \(S\) đến \(A\).
+\par\smallskip
+\textbf{Lập vectơ lực.} Với lực căng \(T\),
+\[
+\vec F=\frac{T}{SA}\,\overrightarrow{SA}.
+\]
+\textbf{Đọc thành phần.} Nếu \(\vec F=(a;b;c)\), độ lớn theo hai phương là
+\[
+\text{Ngang}\ \ \sqrt{a^2+b^2}
+\qquad\qquad
+\text{Đứng}\ \ |c|.
+\]
+\end{theorybox}
+\questionShortAnswer{0}{5}{%
+Đỉnh cột \(S(0;0;6)\) được nối với điểm neo \(A(8;0;0)\) trên mặt đất. Tọa độ tính bằng mét. Dây căng với lực \(100\) N.
+\par\smallskip\noindent a) Vẽ lực dây tác dụng lên \textbf{đỉnh cột \(S\)}. Mũi tên hướng về đâu?
+\par\smallskip\noindent b) Viết tọa độ vectơ lực. Tìm độ lớn thành phần nằm ngang và thành phần thẳng đứng.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Lực tại $S$ hướng về $A$: tìm $\overrightarrow{SA}$, độ dài $SA$, rồi nhân với $T/SA$.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\fill[green!12] (-.8,-.28) rectangle (4.75,0);
+\draw[gray] (-.8,0)--(4.75,0);
+\fill[gray!30] (-.25,-.12) rectangle (.25,.14);
+\draw[gray,line width=3.2pt] (0,0)--(0,2.85);
+\draw[gray!70!black,thick] (0,2.55)--(4,0);
+\fill[deepblue] (0,2.55) circle(2pt) node[left]{\(S\)};
+\fill (4,0) circle(2pt) node[below]{Neo \(A\)};
+\node[below] at (0,-.1){\(O\)};
+\draw[<->,gray] (-.75,0)--(-.75,2.55) node[midway,left,text=black]{\(6\) m};
+\node[above right] at (2.4,1.03){Dây neo};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+
+\subsection*{\color{deepblue}Các lực dọc theo cạnh và đường chéo}
+\questionShortAnswer{0}{6}{%
+Cho hình lập phương \(ABCD.A'B'C'D'\). Tại \(A\) có ba lực lần lượt cùng hướng với \(\overrightarrow{AD},\overrightarrow{AC},\overrightarrow{AC'}\) và có độ lớn \(12,15,20\) N. Chọn hệ trục vuông góc có gốc tại \(A\), chiều dương lần lượt theo \(AB,AD,AA'\).
+\par\smallskip\noindent a) Đọc một vectơ chỉ hướng cho mỗi lực trên hình, rồi viết tọa độ ba lực.
+\par\smallskip\noindent b) Tính độ lớn hợp lực. Nếu cần cân bằng cả ba lực bằng một lực bổ sung, lực đó có vectơ bằng bao nhiêu?
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Lấy cạnh lập phương làm đơn vị để đọc hướng; chuẩn hóa mỗi vectơ hướng trước khi nhân độ lớn lực.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[scale=1.55,x={(1.05cm,0cm)},y={(.22cm,.56cm)},z={(0cm,.85cm)}]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);
+\coordinate (C) at (3,3,0);\coordinate (D) at (0,3,0);
+\coordinate (Ap) at (0,0,3);\coordinate (Bp) at (3,0,3);
+\coordinate (Cp) at (3,3,3);\coordinate (Dp) at (0,3,3);
+\draw[gray] (A)--(B)--(C)--(D)--cycle (Ap)--(Bp)--(Cp)--(Dp)--cycle (A)--(Ap) (B)--(Bp) (C)--(Cp) (D)--(Dp);
+\draw[->,>=stealth,very thick,amberorange] (A)--(D) node[pos=.55,left=3pt]{\(\vec F_1\)};
+\draw[->,>=stealth,very thick,deepblue,dashed] (A)--(C) node[pos=.65,below=3pt]{\(\vec F_2\)};
+\draw[->,>=stealth,very thick,deepblue] (A)--(Cp) node[pos=.65,above left=2pt]{\(\vec F_3\)};
+\node[below left] at (A){\(A\)};\node[below] at (B){\(B\)};
+\node[right] at (C){\(C\)};\node[above left] at (D){\(D\)};
+\node[left] at (Ap){\(A'\)};\node[below right] at (Bp){\(B'\)};
+\node[right] at (Cp){\(C'\)};\node[above] at (Dp){\(D'\)};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 3. Cân bằng và lực căng}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Vẽ lực.} Chọn vật đang xét và vẽ các lực tác dụng lên vật.
+\par\smallskip
+\textbf{Chiếu lực.} Khi vật đứng yên hoặc chuyển động thẳng đều, \(\sum\vec F=\vec 0\). Trong không gian, chiếu lên ba trục \(Ox,Oy,Oz\).
+\[
+\text{Ngang}\ \ T\cos\alpha
+\qquad\qquad
+\text{Đứng}\ \ T\sin\alpha
+\]
+Trong đó \(\alpha\) là góc giữa dây và phương ngang. Hai biểu thức trên là độ lớn; dấu của tọa độ lực phụ thuộc chiều đã chọn.
+\end{theorybox}
+\questionShortAnswer{0}{7}{%
+Một đèn có trọng lượng \(120\) N đứng yên, được treo bằng hai dây đối xứng. Mỗi dây tạo với phương ngang góc \(30^\circ\).
+\par\smallskip\noindent a) Vẽ ba lực tác dụng lên đèn. Vì sao hai lực căng có cùng độ lớn?
+\par\smallskip\noindent b) Tính lực căng của mỗi dây. Nếu đề chỉ cho góc giữa hai dây là \(120^\circ\), em xác định góc với phương ngang thế nào?
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Hai dây đối xứng nên hai lực căng bằng nhau. Thành phần ngang triệt tiêu; thành phần đứng đỡ trọng lượng đèn.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.13]
+\draw[thick,deepblue] (-3,1.3)--(3,1.3);
+\foreach \x in {-2.9,-2.55,...,2.8} {\draw[deepblue!45] (\x,1.3)--++(.2,.2);}
+\draw[thick,deepblue] (-2.25,1.3)--(0,0)--(2.25,1.3);
+\draw[->,>=stealth,very thick,amberorange] (0,0)--(-1.45,.838) node[above left]{\(\vec T_1\)};
+\draw[->,>=stealth,very thick,amberorange] (0,0)--(1.45,.838) node[above right]{\(\vec T_2\)};
+\draw[dashed,gray] (0,0)--(1.28,0);
+\draw[deepblue] (.64,0) arc (0:30:.64);
+\node[deepblue] at (1,.24){\(30^\circ\)};
+\filldraw[fill=amberorange!28,draw=deepblue] (-.14,-.07)--(.14,-.07)--(.4,-.45)--(-.4,-.45)--cycle;
+\draw[->,>=stealth,very thick,amberorange] (0,-.31)--(0,-1.18) node[right]{\(\vec P\)};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Cân bằng trong không gian: giá đỡ ba chân}
+\questionShortAnswer{0}{8}{%
+Một máy đo trọng lượng \(30\,\mathrm N\) đứng yên trên giá ba chân. Đỉnh giá là \(S(0;0;4)\), các chân chạm đất tại \(A(-2;0;0)\), \(B(1;\sqrt3;0)\), \(C(1;-\sqrt3;0)\). Tọa độ tính bằng mét. Trong mô hình này, lực máy truyền xuống mỗi chân có cùng độ lớn, cùng chiều từ đỉnh xuống từng chân và có tổng bằng \((0;0;-30)\,\mathrm N\).
+\par\smallskip\noindent a) Dựa vào hình, viết vectơ chỉ hướng của lực truyền xuống chân \(SA\). Nếu xét lực chân \(SA\) tác dụng ngược lên máy thì chiều lực đổi thế nào?
+\par\smallskip\noindent b) Tính độ lớn của mỗi lực truyền xuống chân và viết vectơ lực dọc \(SA\).
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Kiểm tra $OA=OB=OC=2$, $ABC$ đều và $SO\perp(Oxy)$. Ba chân nghiêng như nhau; cộng các thành phần đứng trước.
+\par\medskip
+\par\medskip\noindent
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (S) at (0,3.1);
+\coordinate (A) at (1.05,.47);
+\coordinate (B) at (.65,-.59);
+\coordinate (C) at (-1.73,-.15);
+\filldraw[fill=deepblue!5,draw=deepblue!45] (-2.65,-.36)--(-.52,1.04)--(2.65,.30)--(.62,-1.0)--cycle;
+\draw[gray,dashed] (S)--(O) (A)--(B)--(C)--cycle;
+\draw[very thick,deepblue] (A)--(S)--(B) (S)--(C);
+\foreach \dest in {A,B,C}{\draw[->,>=stealth,very thick,amberorange] ($(S)!.03!(\dest)$)--($(S)!.49!(\dest)$);}
+\filldraw[fill=amberorange!65,draw=deepblue,rounded corners=2pt] (-.34,3.24) rectangle (.34,3.66);
+\filldraw[fill=deepblue!15,draw=deepblue] (.44,3.45) circle(.10);
+\fill (S) circle(1.6pt) node[left=4pt]{\(S\)};
+\fill (O) circle(1.6pt) node[right]{\(O\)};
+\fill (A) circle(1.6pt) node[right]{\(A\)};
+\fill (B) circle(1.6pt) node[below]{\(B\)};
+\fill (C) circle(1.6pt) node[left]{\(C\)};
+\end{tikzpicture}
+\par\smallskip{\small\bfseries\color{deepblue} Sơ đồ lực dùng cho câu hỏi}
+\end{center}\par\medskip
+
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Bốn dây nâng kiện hàng}
+\questionShortAnswer{0}{9}{%
+Một kiện hàng trọng lượng \(2400\) N được giữ đứng yên bằng bốn dây \(AE,BE,CE,DE\). Bốn điểm gắn \(A,B,C,D\) là các đỉnh của hình chữ nhật nằm ngang. Móc \(E\) nằm thẳng đứng phía trên tâm \(O\) của hình chữ nhật. Bốn dây có cùng lực căng và mỗi dây tạo với mặt phẳng ngang góc \(30^\circ\).
+\par\smallskip\noindent a) Khi xét \textbf{kiện hàng}, lực do dây \(AE\) hướng từ đầu nào đến đầu nào? Giải thích vì sao các thành phần ngang triệt tiêu theo từng cặp dây đối diện.
+\par\smallskip\noindent b) Tính lực căng của mỗi dây.
+
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Xét lực tác dụng lên kiện hàng: bốn lực căng hướng lên. Thành phần ngang triệt tiêu theo hai cặp đối diện.
+\par\medskip
+\begin{center}
+
+\begin{tikzpicture}[scale=1.13]
+\coordinate (A) at (-2.05,-.33); \coordinate (B) at (1.4,-.7);
+\coordinate (C) at (2.4,.45); \coordinate (D) at (-1.05,.82);
+\coordinate (O) at (.175,.06); \coordinate (E) at (.175,2.65);
+\filldraw[fill=deepblue!8,draw=deepblue] (A)--(B)--++(0,-.65)--++(-3.45,.37)--cycle;
+\filldraw[fill=deepblue!24,draw=deepblue] (B)--(C)--++(0,-.65)--++(-1,-1.15)--cycle;
+\filldraw[fill=amberorange!12,draw=deepblue] (A)--(B)--(C)--(D)--cycle;
+\draw[dashed,gray] (A)--(C) (B)--(D) (O)--(E);
+\foreach \pt in {A,B,C,D}{\draw[thick,deepblue] (\pt)--(E);}
+\draw[->,>=stealth,very thick,amberorange] (A)--($(A)!.37!(E)$);
+\draw[->,>=stealth,very thick,amberorange] (B)--($(B)!.40!(E)$);
+\draw[->,>=stealth,very thick,amberorange] (C)--($(C)!.37!(E)$);
+\draw[->,>=stealth,very thick,amberorange] (D)--($(D)!.39!(E)$);
+\draw[thick,deepblue] (.175,3.28)--(.175,2.88) arc[start angle=90,end angle=445,radius=.11];
+\fill (E) circle(1.6pt) node[right]{\(E\)};
+\node[left] at (A){\(A\)};\node[below right] at (B){\(B\)};
+\node[right] at (C){\(C\)};\node[left] at (D){\(D\)};
+\draw[gray,dashed] (B)--(O);
+\draw[amberorange] ($(B)!.32!(O)$) to[bend left=12] ($(B)!.21!(E)$);
+\node[amberorange,fill=white,inner sep=1pt] at (.87,-.24){\small $\alpha$};
+\fill (O) circle(1.5pt) node[below left]{\(O\)};
+\draw[->,>=stealth,very thick,amberorange] (.175,-.81)--(.175,-1.65) node[right]{\(\vec P\)};
+\end{tikzpicture}
+\par\smallskip
+{\small Lực dây tác dụng lên kiện hàng hướng từ $A,B,C,D$ đến $E$.}
+\par {\small $\alpha=\widehat{EBO}=30^\circ$; $BO$ là hình chiếu của dây $BE$ lên mặt phẳng ngang.}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Phần 4. Tải trọng lớn nhất của hệ đối xứng}
+\questionShortAnswer{0}{10}{%
+Một vật đứng yên được treo bằng bốn dây đối xứng, có cùng lực căng. Mỗi dây nghiêng $30^\circ$ so với phương ngang và chịu được lực căng tối đa $1500$ N. Lấy $g=10\,\mathrm{m/s^2}$.
+\par\smallskip\noindent a) Viết điều kiện cân bằng theo phương thẳng đứng, liên hệ trọng lượng của vật với lực căng mỗi dây.
+\par\smallskip\noindent b) Tính khối lượng lớn nhất của vật mà hệ dây có thể giữ được.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Từ $4T\sin30^\circ=mg$, suy ra khối lượng lớn nhất khi mỗi dây đạt lực căng tối đa.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.35]
+\begin{scope}
+\coordinate (S4) at (0,0);
+\filldraw[fill=deepblue!5,draw=deepblue!40] (-2.6,1.9)--(-.8,3)--(2.6,2.25)--(.8,1.15)--cycle;
+\foreach \name/\xx/\yy in {A/-1.9/1.9,B/.65/1.45,C/1.9/2.22,D/-.65/2.7}{
+\coordinate (\name4) at (\xx,\yy);
+\draw[deepblue,thick] (S4)--(\name4);
+\draw[->,>=stealth,very thick,amberorange] ($(S4)!.05!(\name4)$)--($(S4)!.55!(\name4)$);
+\fill (\name4) circle(1.4pt);}
+\fill (S4) circle(1.6pt) node[right=4pt]{$S$};
+\draw[deepblue] (S4)--(0,-.5);
+\filldraw[fill=amberorange!25,draw=deepblue] (-.2,-.5) rectangle (.2,-.8);
+\draw[->,>=stealth,very thick,amberorange] (0,-.8)--(0,-1.3) node[right]{$\vec P$};
+\node[align=center] at (0,-1.95){\small Hệ bốn dây đối xứng\\\small Mỗi dây nghiêng $30^\circ$ với phương ngang};
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Nâng cao. Giới hạn lực căng khi các dây khác nhau}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Lập phương trình cân bằng.} Đặt \(\vec F_i=k_i\vec u_i\), với \(k_i\ge0\) và \(\vec u_i\) chỉ hướng dây.
+\par\smallskip
+\textbf{Kiểm tra giới hạn từng dây.}
+\[
+\sum_i k_i\vec u_i+\vec P=\vec 0, 
+\qquad
+k_i|\vec u_i|\le T_{\max}.
+\]
+\end{theorybox}
+\questionShortAnswer{0}{11}{%
+Nút \(S(0;0;0)\) đứng yên, chịu lực tải \(\vec P=(0;0;-P)\) N, với \(P>0\). Tọa độ tính bằng mét. Ba dây nối nút với \(A(4;0;3)\), \(B(0;4;3)\), \(C(-4;-4;3)\). Mỗi dây chịu được lực căng tối đa \(100\) N.
+\par\smallskip\noindent a) Viết ba vectơ lực căng dưới dạng \(k_A\overrightarrow{SA},k_B\overrightarrow{SB},k_C\overrightarrow{SC}\). Chiếu điều kiện cân bằng lên hai trục ngang để tìm quan hệ giữa \(k_A,k_B,k_C\).
+\par\smallskip\noindent b) Dây nào đạt giới hạn trước? Tính tải trọng \(P\) lớn nhất, làm tròn đến hàng phần mười.
+
+
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Cân bằng theo hai trục ngang để tìm các hệ số; sau đó so sánh độ lớn lực căng từng dây.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.10]
+\coordinate (S) at (0,0);
+\coordinate (A) at (1.58,2.12);
+\coordinate (B) at (.9,2.98);
+\coordinate (C) at (-2.10,2.26);
+\filldraw[fill=deepblue!5,draw=deepblue!45] (-3,2.1)--(-.7,3.58)--(2.9,2.78)--(.81,1.37)--cycle;
+\draw[very thick,deepblue] (A)--(S)--(B) (S)--(C);
+\foreach \dest in {A,B,C}{\draw[->,>=stealth,very thick,amberorange] ($(S)!.04!(\dest)$)--($(S)!.58!(\dest)$);}
+\fill (A) circle(1.6pt) node[right]{\(A\)};
+\fill (B) circle(1.6pt) node[above]{\(B\)};
+\fill (C) circle(1.6pt) node[left]{\(C\)};
+\fill (S) circle(1.6pt) node[right=4pt]{\(S\)};
+\draw[deepblue] (S)--(0,-.46);
+\filldraw[fill=amberorange!35,draw=deepblue] (-.19,-.46) rectangle (.19,-.8);
+\draw[->,>=stealth,very thick,amberorange] (0,-.80)--(0,-1.30) node[right]{\(\vec P\)};
+
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Nâng cao. Ba lực có các góc cho trước}
+\begin{theorybox}
+\textbf{Phương pháp}\par\smallskip
+\textbf{Cộng ba lực.} Xét đủ ba cặp, với \(\alpha_{ij}\) là góc giữa \(\vec F_i\) và \(\vec F_j\).
+\[
+\begin{aligned}
+R^2={}&F_1^2+F_2^2+F_3^2\\
+ &+2\bigl(F_1F_2\cos\alpha_{12}+F_1F_3\cos\alpha_{13}
+             +F_2F_3\cos\alpha_{23}\bigr).
+\end{aligned}
+\]
+\end{theorybox}
+\questionShortAnswer{0}{12}{%
+Ba dây kéo một khớp, mỗi lực có độ lớn $10$ N; hai lực bất kỳ hợp nhau góc $60^\circ$. Tính độ lớn hợp lực.
+\par\smallskip\noindent\textcolor{deepblue}{\textbf{Gợi ý.}} Liệt kê ba cặp $(\vec F_1,\vec F_2)$, $(\vec F_1,\vec F_3)$, $(\vec F_2,\vec F_3)$ trước khi thay số.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.15,x={(1.12cm,.15cm)},y={(-.54cm,.57cm)},z={(0cm,1cm)}]
+\foreach \offset/\panel in {0/b}{
+\begin{scope}[xshift=\offset cm]
+\coordinate (O) at (0,0,0);
+\coordinate (U) at (2.15,0,0);
+\coordinate (V) at (1.075,{2.15*sqrt(3)/2},0);
+\filldraw[fill=deepblue!5,draw=deepblue!30] (-.28,-.38,0)--(3.3,-.38,0)--(3.3,2.62,0)--(-.28,2.62,0)--cycle;
+
+
+\draw[->,gray] (O)--(3.55,0,0) node[right,text=black]{\(x\)};
+\draw[->,gray] (O)--(0,2.85,0) node[above left,text=black]{\(y\)};
+\draw[->,gray] (O)--(0,0,2.65) node[above,text=black]{\(z\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(U) node[below=4pt]{\(\vec F_1\)};
+\draw[->,>=stealth,very thick,deepblue] (O)--(V) node[above left=2pt]{\(\vec F_2\)};
+\fill (O) circle(1.7pt) node[below left]{\(O\)};
+
+\if\panel a
+    \coordinate (R) at (3.225,{2.15*sqrt(3)/2},0);
+    \draw[gray,dashed] (U)--(R)--(V);
+    \draw[->,>=stealth,very thick,amberorange] (O)--(R) node[right]{\(\vec R\)};
+    \draw[deepblue] plot[domain=0:60,samples=24] ({.69*cos(\x)},{.69*sin(\x)},0);
+    \node[deepblue] at (.93,.48,0){\(\alpha\)};
+    \node at (1.61,0,-1.10){\textbf{a)} Hai lực trong \((Oxy)\)};
+\else
+    \coordinate (W) at (1.075,{2.15/(2*sqrt(3))},{2.15*sqrt(2/3)});
+    \coordinate (H) at (1.075,{2.15/(2*sqrt(3))},0);
+    \draw[gray,dashed] (W)--(H);
+    \draw[amberorange] plot[domain=0:60,samples=25] ({.62*cos(\x)},{.62*sin(\x)},0);
+    \node[amberorange,fill=white,inner sep=1pt] at (.88,.28,0){\scriptsize $60^\circ$};
+    \draw[->,>=stealth,very thick,amberorange] (O)--(W) node[right]{\(\vec F_3\)};
+    \fill[gray] (H) circle(1.3pt) node[above right]{\(H\)};
+    \node at (1.61,0,-1.10){Ba lực trong không gian};
+\fi
+\end{scope}}
+\end{tikzpicture}\par\smallskip
+{\small Ở hình b), \(H\) là hình chiếu của đầu mũi tên \(\vec F_3\) xuống \((Oxy)\).
+\( (\vec F_1,\vec F_2)=(\vec F_1,\vec F_3)=(\vec F_2,\vec F_3)=60^\circ\).\par Hai góc có chứa \(\vec F_3\) không thể đọc đúng độ lớn trực tiếp từ hình phối cảnh.}
+\end{center}
+}
+\drawdashlinesfull
+
+% Đáp số theo tên bài (không phụ thuộc số trang):
+% Hai đội kéo: sqrt(14800) = 121,7 N, làm tròn 122 N.
+% Ba lực vuông góc: sqrt(629) = 25,1 N.
+% Thêm lực vuông góc: H = 21,2 N; góc 90 độ; R = 22,7 N.
+% Tìm ngược góc: 60 độ.
+% Dây neo: (80;0;-60) N, ngang 80 N, đứng 60 N.
+% Lập phương: R=(15/sqrt(2)+20/sqrt(3);12+15/sqrt(2)+20/sqrt(3);20/sqrt(3)). Lực cân bằng = -R.
+% Hai dây treo đèn: mỗi lực căng 120 N.
+% Giá ba chân: mỗi lực truyền xuống có độ lớn 5sqrt(5) N. Dọc SA: (-5;0;-10) N.
+% Nâng kiện hàng: lực AE hướng A tới E; mỗi dây 1200 N.
+% Bốn dây giới hạn: khối lượng tối đa 300 kg.
+% Ba dây giới hạn: kA=kB=kC; dây SC đạt giới hạn trước; Pmax=900/sqrt(41)=140,6 N.
+% Ba lực góc 60 độ: 10sqrt(6) N.
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc}
+\begin{document}
+\titlebox{Oxyz}{Góc nhị diện -- Góc và khoảng cách}{Oxyz: Góc nhị diện và khoảng cách}
+\subsection*{\color{deepblue}Góc nhị diện}
+\begin{center}
+\begin{tikzpicture}[scale=.78,>=stealth]
+\begin{scope}
+\coordinate (O) at (0,0);\coordinate (L) at (-.9,-1.1);\coordinate (U) at (.9,1.1);
+\coordinate (X) at (-2.15,1.1);\coordinate (Y) at (2.25,0);
+\filldraw[fill=amberorange!8,draw=deepblue,thick] (L)--(-3.05,0)--(-1.25,2.2)--(U)--cycle;
+\filldraw[fill=deepblue!4,draw=deepblue,thick] (L)--(1.85,-1.1)--(3.65,1.1)--(U)--cycle;
+\draw[very thick,deepblue] (-1.15,-1.4)--(1.15,1.4) node[above]{$d$};
+\draw[amberorange,very thick,->] (O)--(X);
+\draw[amberorange,very thick,->] (O)--(Y);
+\draw[amberorange] (.62,0) arc(0:153:.62);
+\draw[gray] (.17,.21)--(-.09,.34)--(-.26,.13);
+\draw[gray] (.17,.21)--(.43,.21)--(.26,0);
+\fill (O) circle(1.8pt) node[below right=2pt]{$O$};
+\node at (-2.4,.45){$(P)$};\node at (2.4,-.62){$(Q)$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\coordinate (O) at (0,0);\coordinate (L) at (-.85,-1.1);\coordinate (U) at (.85,1.1);
+\filldraw[fill=deepblue!4,draw=deepblue,thick] (L)--(1.85,-1.1)--(3.55,1.1)--(U)--cycle;
+\filldraw[fill=amberorange!8,draw=deepblue,thick] (L)--(-.48,1.85)--(1.22,4.05)--(U)--cycle;
+\draw[very thick,deepblue] (-1.08,-1.4)--(1.08,1.4) node[right]{$d$};
+\draw[amberorange,very thick,->] (O)--(.26,2.08);
+\draw[amberorange,very thick,->] (O)--(2.2,0);
+\draw[amberorange] (.68,0) arc(0:83:.68);
+\draw[gray] (.16,.21)--(.19,.45)--(.03,.24);
+\draw[gray] (.16,.21)--(.42,.21)--(.26,0);
+\fill (O) circle(1.8pt) node[below right]{$O$};
+\node at (.15,2.8){$(P)$};\node at (2.25,-.62){$(Q)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent Hai tia màu cam nằm trong hai mặt và cùng vuông góc với cạnh $d$.
+\begin{theorybox}
+\textbf{Công thức tính góc nhị diện trong $Oxyz$:}
+\par\smallskip
+\noindent $[S;BD;C]$: góc nhị diện giữa hai mặt $(SBD)$ và $(CBD)$, về phía $S$ và $C$.
+\[
+\boxed{\displaystyle
+\cos[S;BD;C]=
+\frac{[\overrightarrow{SB};\overrightarrow{SD}]\cdot
+      [\overrightarrow{CB};\overrightarrow{CD}]}
+{\bigl|[\overrightarrow{SB};\overrightarrow{SD}]\bigr|\,
+ \bigl|[\overrightarrow{CB};\overrightarrow{CD}]\bigr|}.}
+\]
+\noindent $[\vec u;\vec v]$ là tích có hướng. Giữ đúng thứ tự; \textbf{không lấy trị tuyệt đối ở tử}.
+\end{theorybox}
+\noindent\textbf{Lưu ý:} Góc nhị diện có số đo từ $0^\circ$ đến $180^\circ$.
+
+\par\smallskip
+\noindent\textbf{Minh họa:} Đáy $ABCD$ là hình vuông, $SA\perp(ABCD)$; $O=AC\cap BD$.
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=stealth]
+\coordinate (A) at (1.8,1.15);\coordinate (B) at (0,0);\coordinate (D) at (5.4,1.15);\coordinate (C) at (3.6,0);\coordinate (S) at (1.8,3.8);\coordinate (O) at (2.7,.575);
+
+
+\draw[thick,deepblue] (B)--(C)--(D)--(S)--(B) (S)--(C);
+\draw[dashed,deepblue] (B)--(A)--(D) (S)--(A);
+\draw[thick,deepblue] (B)--(D);
+\draw[gray,dashed] (A)--(C);
+\draw[amberorange,thick] (O)--(S) (O)--(C);
+\draw[deepblue,thick,dashed] (O)--(A);
+\draw[gray] (1.8,1.38)--(2.03,1.38)--(2.03,1.15);
+\draw[amberorange,thick] ($(O)+(-32.6:.79)$) arc(-32.6:105.6:.79);
+\node[amberorange,fill=white,inner sep=1pt] at ($(O)+(36.5:1.02)$){$\alpha$};
+\draw[deepblue,thick] ($(O)+(105.6:.48)$) arc(105.6:147.4:.48);
+\node[deepblue,fill=white,inner sep=1pt] at ($(O)+(126.5:.73)$){$\varphi$};
+\foreach \p/\pos in {A/above left,B/below left,C/below right,D/right,S/above}{\fill (\p) circle(1.6pt) node[\pos]{$\p$};}
+\fill (O) circle(1.6pt) node[below left=3pt]{$O$};
+\end{tikzpicture}
+\par\smallskip
+$\alpha=[S;BD;C]=\widehat{SOC}$;\quad
+$\varphi=\bigl((SBD),(CBD)\bigr)=\widehat{SOA}$.\par
+Trong hình này: $\alpha>90^\circ$, $\varphi<90^\circ$ và $\alpha+\varphi=180^\circ$.
+\end{center}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{1}{%
+Cho tứ diện $OABC$ có $OA,OB,OC$ đôi một vuông góc, $OA=2a$, $OB=3a$, $OC=4a$ ($a>0$).\par\smallskip Gắn hệ trục thích hợp, rồi thực hiện các yêu cầu sau.\par\smallskip a) Tính $\cos[A;BC;O]$.\par\smallskip b) Tính $d\bigl(O,(ABC)\bigr)$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (O) at (0,0);\coordinate (A) at (-1.8,-1.3);\coordinate (B) at (3.7,0);\coordinate (C) at (0,3.7);\draw[thick,deepblue] (A)--(B)--(C)--cycle;\draw[dashed,deepblue] (O)--(A) (O)--(B) (O)--(C);\node[below left] at (O){$O$};\node[below left] at(A){$A$};\node[right]at(B){$B$};\node[above]at(C){$C$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{2}{%
+Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $AB=3a$, $AD=4a$, $SA\perp(ABCD)$ và $SA=5a$ ($a>0$).\par\smallskip Gắn hệ trục thích hợp, rồi thực hiện các yêu cầu sau.\par\smallskip a) Tính $\cos[S;BC;A]$ và $d\bigl(A,(SBC)\bigr)$.\par\smallskip b) Tính khoảng cách giữa hai đường thẳng $SA$ và $BD$.
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+\coordinate (A) at (1.8,1.15);\coordinate (B) at (0,0);\coordinate (D) at (5.4,1.15);\coordinate (C) at (3.6,0);\coordinate (S) at (1.8,4.5);
+
+\draw[thick,deepblue] (B)--(C)--(D)--(S)--(B) (S)--(C);
+\draw[dashed,deepblue] (B)--(A)--(D) (S)--(A);
+\draw[gray] (1.8,1.4)--(2.05,1.4)--(2.05,1.15);
+\foreach \p/\pos in {A/above right,B/below left,C/below right,D/right,S/above}{\fill (\p) circle(1.6pt) node[\pos]{$\p$};}
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{3}{%
+Cho hình lập phương $ABCD.A\prime B\prime C\prime D\prime$ cạnh $a>0$.\par\smallskip Gắn hệ trục thích hợp.\par\smallskip a) Tính $\cos[A;BD;C\prime]$ và cho biết góc nhị diện này nhọn hay tù.\par\smallskip b) Tính góc giữa $A\prime C$ và $BD$, rồi tính $d(BD,A\prime C\prime)$.
+\begin{center}
+\begin{tikzpicture}[scale=1.17]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (D) at (1.3,1.15);\coordinate (C) at (4.7,1.15);
+\coordinate (Ap) at (0,3);\coordinate (Bp) at (3.4,3);\coordinate (Dp) at (1.3,4.15);\coordinate (Cp) at (4.7,4.15);
+
+\draw[thick,deepblue] (A)--(B)--(C)--(Cp)--(Dp)--(Ap)--cycle (Ap)--(Bp)--(B) (Bp)--(Cp);
+\draw[deepblue,dashed] (A)--(D)--(C) (D)--(Dp);
+\draw[amberorange,thick,dashed] (B)--(D) (A)--(Cp);
+\foreach \p/\txt/\pos in {A/A/below left,B/B/below,C/C/right,D/D/above left,Ap/A'/left,Bp/B'/below right,Cp/C'/right,Dp/D'/above}{\fill (\p) circle(1.4pt) node[\pos]{$\txt$};}
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{4}{%
+Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $2a$ ($a>0$). Mặt bên $SAB$ là tam giác đều và $(SAB)\perp(ABCD)$. Gọi $H$ là trung điểm $AB$.\par\smallskip Gắn hệ trục thích hợp, rồi thực hiện các yêu cầu sau.\par\smallskip a) Tính $\cos[S;CD;A]$ và $d\bigl(A,(SCD)\bigr)$.\par\smallskip b) Tính khoảng cách giữa hai đường thẳng $SA$ và $BD$.
+\begin{center}
+\begin{tikzpicture}[scale=1.13]
+\coordinate (A) at (1.3,1.35);\coordinate (B) at (5.7,1.35);
+\coordinate (D) at (0,0);\coordinate (C) at (4.4,0);
+\coordinate (H) at (3.5,1.35);\coordinate (S) at (3.5,4.65);
+
+
+\draw[thick,deepblue] (D)--(C)--(B)--(S)--(D) (S)--(C);
+\draw[dashed,deepblue] (D)--(A)--(B) (S)--(A);
+\draw[dashed,gray] (S)--(H);
+\draw[gray] (3.5,1.59)--(3.74,1.59)--(3.74,1.35);
+\foreach \p/\pos in {A/above left,B/right,C/below right,D/below left,S/above}{\fill (\p) circle(1.6pt) node[\pos]{$\p$};}
+\fill (H) circle(1.6pt) node[below left=3pt]{$H$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{5}{%
+Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $2a$ và chiều cao $SO=a\sqrt2$ ($a>0$), $O$ là tâm đáy.\par\smallskip Gắn hệ trục thích hợp, rồi thực hiện các yêu cầu sau.\par\smallskip a) Tính $\cos[A;SB;C]$.\par\smallskip b) Tính $d\bigl(O,(SAB)\bigr)$ và góc giữa $SA$ với mặt phẳng đáy.
+\begin{center}
+\begin{tikzpicture}[scale=1.13,>=stealth]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (D) at (1.3,1.25);\coordinate (C) at (5.3,1.25);\coordinate (O) at (2.65,.625);\coordinate (S) at (2.65,4.2);
+
+\draw[thick,deepblue] (A)--(B)--(C)--(S)--(A) (S)--(B);
+\draw[deepblue,dashed] (A)--(D)--(C) (S)--(D);
+\draw[dashed,gray] (A)--(C) (B)--(D) (S)--(O);\fill (O) circle(1.5pt) node[below=3pt]{$O$};\draw[gray] (2.65,.85)--(2.88,.85)--(2.88,.625);
+\foreach \p/\pos in {A/below left,B/below right,C/right,D/above left,S/above}{\fill (\p) circle(1.6pt) node[\pos]{$\p$};}
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn.
+% Câu 1: chọn O=(0;0;0), A=(2a;0;0), B=(0;3a;0), C=(0;0;4a).
+% a) cos[A;BC;O]=6/sqrt(61). b) d(O,(ABC))=12a/sqrt(61).
+% Câu 2: chọn A=(0;0;0), B=(3a;0;0), D=(0;4a;0), C=(3a;4a;0), S=(0;0;5a).
+% a) cos[S;BC;A]=3/sqrt(34); d(A,(SBC))=15a/sqrt(34). b) d(SA,BD)=12a/5.
+% Câu 3: chọn A=(0;0;0), B=(a;0;0), D=(0;a;0); các đỉnh trên có z=a.
+% a) cos[A;BD;C']=-1/sqrt(3), góc tù. b) góc(A'C,BD)=90 độ; d(BD,A'C')=a.
+% Câu 4: chọn H=(0;0;0), A=(-a;0;0), B=(a;0;0), D=(-a;2a;0), C=(a;2a;0), S=(0;0;sqrt(3)a).
+% a) cos[S;CD;A]=2/sqrt(7); d(A,(SCD))=2sqrt(21)a/7. b) d(SA,BD)=2sqrt(21)a/7.
+% Câu 5: chọn O=(0;0;0), A=(-a;-a;0), B=(a;-a;0), C=(a;a;0), D=(-a;a;0), S=(0;0;sqrt(2)a).
+% a) cos[A;SB;C]=-1/3. b) d(O,(SAB))=sqrt(6)a/3; góc(SA,(ABCD))=45 độ.
+\end{document}
