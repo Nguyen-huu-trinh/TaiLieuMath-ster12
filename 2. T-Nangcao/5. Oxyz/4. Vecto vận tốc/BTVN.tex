@@ -1,0 +1,130 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+
+\newcommand{\oxPlane}[2]{%
+\begin{scope}[shift={(#1)},x={(1cm,0cm)},y={(0cm,1cm)},rotate=#2]
+\filldraw[fill=deepblue!65,draw=white,line width=.45pt]
+(-.40,-.04)--(-.24,.02)--(-.36,.16)--(-.25,.16)--(-.09,.05)
+--(.02,.05)--(-.11,.26)--(.02,.26)--(.22,.06)--(.39,.04)
+.. controls (.48,.02) and (.48,-.06) .. (.36,-.075)
+--(.16,-.085)--(-.06,-.24)--(-.20,-.24)--(-.09,-.088)--cycle;
+\end{scope}}
+
+\newcommand{\oxAnt}[3]{%
+\begin{scope}[shift={(#1)},x={(1cm,0cm)},y={(0cm,1cm)},rotate=#2]
+\draw[#3,line width=.46pt,line cap=round]
+  (-.045,0)--(-.13,.075)--(-.17,.105)
+  (-.005,0)--(-.045,.092)--(-.02,.136)
+  (.032,0)--(.073,.087)--(.114,.106)
+  (-.045,0)--(-.13,-.075)--(-.17,-.105)
+  (-.005,0)--(-.045,-.092)--(-.02,-.136)
+  (.032,0)--(.073,-.087)--(.114,-.106)
+  (.11,.01)--(.18,.071)--(.226,.082)
+  (.11,-.01)--(.18,-.071)--(.226,-.082);
+\fill[#3] (-.102,0) ellipse (.072cm and .046cm)
+  (-.009,0) circle (.034cm) (.082,0) ellipse (.047cm and .036cm);
+\end{scope}}
+\begin{document}
+\titlebox{Oxyz}{Vectơ vận tốc và độ dời}{Oxyz: Vectơ vận tốc và độ dời}
+\questionTrueFalse{0}{1}{Hình dưới cho biết vị trí của máy bay lúc 9 giờ 30 phút. Tọa độ tính bằng km, \(Ox\) hướng Nam và \(Oy\) hướng Đông. Máy bay bay ngang về Đông với tốc độ \(750\,\mathrm{km/h}\) so với không khí. Gió thổi về Đông với tốc độ \(10\,\mathrm{m/s}\). Lúc 10 giờ 30 phút, gió ngừng và máy bay quay đầu, bay về Tây với tốc độ \(800\,\mathrm{km/h}\), giữ nguyên độ cao.
+\par\smallskip
+{\centering
+\begin{tikzpicture}[>=stealth,x={(-.53cm,-.38cm)},y={(1cm,0cm)},z={(0cm,.95cm)}]
+\shade[top color=cyan!6,bottom color=teal!24] (-.3,-.3,0)--(3.25,-.3,0)--(3.25,4.1,0)--(-.3,4.1,0)--cycle;
+\draw[->,deepblue] (0,0,0)--(3.4,0,0) node[below left] {\(x\) (Nam)};
+\draw[->,deepblue] (0,0,0)--(0,4.5,0) node[right] {\(y\) (Đông)};
+\draw[->,deepblue] (0,0,0)--(0,0,2.75) node[above] {\(z\)};
+\node[above left] at (0,0,0) {\(O\)};
+\draw[dashed,gray] (2.5,0,0) node[left,black]{\(150\)} -- (2.5,3.5,0) -- (0,3.5,0) node[above,black]{\(300\)};
+\draw[dashed,gray] (2.5,3.5,0)--(2.5,3.5,2)--(0,0,2) node[left,black]{\(9\)};
+\coordinate (Plane) at (2.5,3.5,2); \oxPlane{Plane}{8}
+\fill[deepblue] (2.5,3.5,2) circle (2pt) node[right]{Máy bay};
+\end{tikzpicture}\par}
+\smallskip}{
+a) & Lúc 9 giờ 30 phút, máy bay ở độ cao \(9\) km. & & \\ \hline
+b) & Tọa độ ban đầu của máy bay là \((300;150;9)\). & & \\ \hline
+c) & Lúc 10 giờ 30 phút, máy bay ở \((150;1086;9)\). & & \\ \hline
+d) & Lúc 11 giờ, máy bay ở \((686;150;9)\). & & \\ \hline
+}
+
+\questionTrueFalse{0}{2}{Flycam rời \(O\) và bay thẳng đều trong \(20\) giây. Mặt đất là \((Oxy)\), tọa độ tính bằng mét. Vận tốc flycam so với không khí là \((8;4;2)\,\mathrm{m/s}\); vận tốc gió so với đất là \((-2;4;0)\,\mathrm{m/s}\). Trạm điều khiển đặt tại \(I(150;50;0)\).}{
+a) & Tốc độ của flycam so với đất lớn hơn \(10\,\mathrm{m/s}\). & & \\ \hline
+b) & Sau \(15\) giây, flycam ở độ cao \(30\) m. & & \\ \hline
+c) & Góc giữa đường bay thực tế và mặt đất nhỏ hơn \(10^\circ\). & & \\ \hline
+d) & Trong \(20\) giây đầu, có lúc flycam cách trạm dưới \(100\) m. & & \\ \hline
+}
+
+\questionShortAnswer{0}{3}{Trong một chặng bay thẳng đều, ra đa ghi nhận máy bay lần lượt tại ba vị trí $D(1000;600;14)$, $H(a;b;c)$ và $K(1400;800;16)$. Tọa độ tính bằng kilômét. Máy bay mất $30$ phút để đi từ $D$ đến $H$ và thêm $10$ phút để đến $K$. Tính $a+b+2c$.}
+
+\questionShortAnswer{0}{4}{Flycam ở \(A(0;0;14)\) rồi hạ với vectơ vận tốc \((3;4;-2)\,\mathrm{m/s}\). Tới độ cao \(8\) m, nó chuyển sang bay ngang với vectơ vận tốc \((0;6;0)\,\mathrm{m/s}\). Tọa độ tính bằng mét. Tính tổng quãng đường flycam bay trong \(7\) giây đầu, làm tròn đến hàng phần mười (m).}
+
+\questionShortAnswer{0}{5}{Trong hệ \(Oxyz\) (đơn vị mét), cabin khởi hành từ \(A(10;3;0)\) và đi đều dọc đoạn cáp thẳng \(AD\) dài \(4050\) m, cùng phương với vectơ \((2;-2;1)\). Sau \(3\) phút, cabin đến điểm có hoành độ \(550\). Tính thời gian đi hết đoạn cáp theo phút.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,-.07cm)},y={(-.44cm,-.36cm)},z={(0cm,1.58cm)},font=\small,text=deepblue]
+\coordinate (A) at (0,0,0); \coordinate (D) at (4,-4,2);
+\coordinate (M) at ($(A)!.43!(D)$);
+\filldraw[draw=teal!40!black,fill=teal!13] (-.55,.58,-.22)--(4.55,.58,-.22)--(4.55,-4.55,-.22)--(-.55,-4.55,-.22)--cycle;
+\foreach \x/\y/\h in {0/0/0,4/-4/2}{
+ \filldraw[draw=deepblue!55,fill=deepblue!14] (\x-.16,\y,-.22)--(\x+.16,\y,-.22)--(\x+.16,\y,\h)--(\x-.16,\y,\h)--cycle;}
+\draw[deepblue,line width=1.12pt] (A)--(D);
+\draw[->,amberorange,line width=1.35pt] ($(A)!.63!(D)$)--($(A)!.80!(D)$);
+\begin{scope}[shift={(M)},x=1cm,y=1cm]
+\draw[deepblue,line width=.8pt] (0,0)--(0,-.38);
+\filldraw[draw=deepblue!80,fill=cyan!42,rounded corners=2pt] (-.43,-.37) rectangle (.43,-.99);
+\filldraw[draw=deepblue!65,fill=cyan!8] (-.34,-.47) rectangle (.33,-.72);
+\draw[deepblue!70] (0,-.47)--(0,-.72);
+\end{scope}
+\fill[deepblue] (A) circle(1.6pt) node[left]{$A$};
+\fill[deepblue] (D) circle(1.6pt) node[above]{$D$};
+\end{tikzpicture}\end{center}}
+
+\questionShortAnswer{0}{6}{Hai máy bay bay thẳng đều. Máy bay thứ nhất lần lượt qua \(A(0;0;5)\) và \(B(3;4;5)\). Máy bay thứ hai lần lượt qua \(C(10;10;7)\) và \(D(7;10;11)\). Tính góc giữa hai hướng bay, làm tròn đến độ.}
+
+\questionShortAnswer{0}{7}{Ca nô chạy \(5\,\mathrm{m/s}\) so với nước, từ bờ này sang điểm đối diện trên bờ kia của con sông rộng \(160\,\mathrm m\). Nước chảy dọc bờ với tốc độ \(3\,\mathrm{m/s}\). Tính góc nhọn giữa hướng mũi ca nô và bờ, làm tròn góc đến \(0{,}1^\circ\).}
+
+\questionShortAnswer{0}{8}{Khi bàn giao nhiệm vụ, flycam \(B\) cần bắt kịp flycam \(A\). Tại thời điểm bắt đầu tính, \(A\) ở \((0;60;25)\) và bay với vận tốc \((3;0;0)\,\mathrm{m/s}\). Flycam \(B\) ở \((0;0;25)\) và bay thẳng đều tới điểm hẹn sau \(20\) giây. Tọa độ tính bằng mét. Tính tốc độ của \(B\) so với mặt đất, làm tròn đến hàng phần trăm (m/s).}
+
+\questionShortAnswer{0}{9}{Một flycam kiểm tra đường dây xuất phát từ \(O\) và bay thẳng đều với vận tốc \((4;3;0)\,\mathrm{m/s}\). Trạm theo dõi đặt ở \(I(12;9;0)\), tọa độ tính bằng mét. Đội kỹ thuật cần trạm theo dõi flycam không gián đoạn trong \(10\) giây đầu. Hỏi bán kính quan sát nhỏ nhất của trạm là bao nhiêu mét?}
+
+\questionShortAnswer{0}{10}{Cho hình lập phương \(ABCD.A'B'C'D'\) cạnh \(20\,\mathrm{cm}\). Kiến vàng xuất phát từ \(A\), đi thẳng đều đến \(D'\) với tốc độ \(2\,\mathrm{cm/s}\). Cùng lúc đó, kiến đen xuất phát từ \(D\), đi thẳng đều đến \(B\) với tốc độ \(3\,\mathrm{cm/s}\).
+\par\smallskip
+{\centering
+\begin{tikzpicture}[>=stealth,x={(.58cm,0cm)},y={(-.25cm,-.18cm)},z={(0cm,.49cm)}]
+\coordinate (A) at (0,0,0); \coordinate (B) at (0,2,0);
+\coordinate (C) at (5,2,0); \coordinate (D) at (5,0,0);
+\coordinate (Ap) at (0,0,4); \coordinate (Bp) at (0,2,4);
+\coordinate (Cp) at (5,2,4); \coordinate (Dp) at (5,0,4);
+\fill[deepblue!8] (B)--(C)--(Cp)--(Bp)--cycle;
+\fill[deepblue!15] (C)--(D)--(Dp)--(Cp)--cycle;
+\fill[cyan!14] (Ap)--(Bp)--(Cp)--(Dp)--cycle;
+\draw[deepblue] (B)--(C)--(D)--(Dp)--(Ap)--(Bp)--(B)
+ (Bp)--(Cp)--(Dp) (Cp)--(C);
+\draw[gray,dashed] (B)--(A)--(D) (A)--(Ap);
+\draw[->,very thick,amberorange,dashed] (A)--(Dp);
+\draw[->,very thick,deepblue,dashed] (D)--(B);
+\coordinate (goldAnt) at ($(A)!.35!(Dp)$);
+\coordinate (darkAnt) at ($(D)!.525!(B)$);
+\oxAnt{goldAnt}{34}{orange!85!black}
+\oxAnt{darkAnt}{185}{black}
+
+\node[below] at (A){\(A\)}; \node[below left] at (B){\(B\)};
+\node[below right] at (C){\(C\)}; \node[right] at (D){\(D\)};
+\node[above] at (Ap){\(A'\)}; \node[left] at (Bp){\(B'\)};
+\node[right=3pt] at (Cp){\(C'\)}; \node[above=3pt] at (Dp){\(D'\)};
+\end{tikzpicture}\par}
+\smallskip
+Trong thời gian cả hai con kiến còn di chuyển, khoảng cách ngắn nhất giữa chúng là bao nhiêu xentimét? Làm tròn đến hàng phần mười.}
+
+% Đáp số dành cho giáo viên
+% 1. Đ, S, Đ, S. Lúc 11 giờ, máy bay ở (150;686;9).
+% 2. Đ, Đ, S, Đ
+% 3. 2081
+% 4. 40,2
+% 5. 15
+% 6. 111
+% 7. 53,1
+% 8. 4,24
+% 9. 35
+% 10. 11,7 cm. Với A làm gốc, chọn AD, AB, AA' làm các hướng dương.
+% d^2(t)=400-100sqrt(2)t+19t^2. Đỉnh t=50sqrt(2)/19 thuộc [0;20sqrt(2)/3].
+\end{document}

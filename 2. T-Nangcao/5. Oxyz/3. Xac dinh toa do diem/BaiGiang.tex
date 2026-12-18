@@ -1,0 +1,466 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc}
+\usetikzlibrary{arrows.meta}
+\tikzset{
+  every picture/.append style={color=deepblue},
+  td seam/.style={deepblue!45,line width=.6pt},
+  td surface/.style={fill=deepblue!5},
+  td axis/.style={-{Latex[length=2.6mm]},deepblue,line width=.85pt},
+  td edge/.style={deepblue,line width=.9pt},
+  td hidden/.style={deepblue!72,densely dashed,line width=.65pt},
+  td accent/.style={amberorange!90!deepblue,line width=1.25pt},
+  td measure/.style={Latex-Latex,deepblue!85,line width=.65pt},
+  td label/.style={inner sep=2pt,text=deepblue},
+  td space/.style={x={(-.58cm,-.38cm)},y={(1cm,0cm)},z={(0cm,1cm)}}
+}
+\begin{document}
+\titlebox{Oxyz}{Xác định tọa độ điểm}{Oxyz: Xác định tọa độ điểm}
+\subsection*{\color{deepblue}Vấn đề 1. Xác định tọa độ điểm trong không gian}
+\begin{theorybox}
+\textbf{Phương pháp}\par
+1. Chiếu $M$ xuống $(Oxy)$ tại $H$.\par
+2. Đọc $x,y$ từ $H(x;y;0)$.\par
+3. Đọc $z$ theo phương thẳng đứng.
+\end{theorybox}
+\begin{center}
+\begin{tikzpicture}[>=stealth,x={(.8cm,-.35cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+\draw[td axis] (0,0,0)--(3,0,0) node[right]{$x$};
+\draw[td axis] (0,0,0)--(0,4,0) node[right]{$y$};
+\draw[td axis] (0,0,0)--(0,0,2.9) node[above]{$z$};
+\draw[td hidden] (2,0,0) node[below]{$x_M$}--(2,2.6,0)--(0,2.6,0) node[above]{$y_M$};
+\draw[td accent] (2,2.6,0)--(2,2.6,2) node[midway,right] {Độ cao};
+\draw[td hidden] (2,2.6,2)--(0,0,2) node[left]{$z_M$};
+\fill (0,0,0) circle(2pt) node[left]{$O$};
+\fill (2,2.6,0) circle(2pt) node[below]{$H$};
+\fill (2,2.6,2) circle(2pt) node[above]{$M$};
+\end{tikzpicture}
+\end{center}
+
+\questionShortAnswer{0}{1}{%
+Tháp $OS$ cao $100$ m. Dây căng nối đỉnh $S$ với điểm neo $M$ trên mặt đất $(Oxy)$. Đọc tọa độ $S,M$ từ hình và tính chiều dài dây, làm tròn đến hàng phần mười.
+\begin{center}
+\begin{tikzpicture}[td space]
+
+\coordinate (O) at (0,0,0);
+\coordinate (S) at (0,0,3.55);
+\coordinate (M) at (3.3,-2.65,0);
+\fill[deepblue!5] (-.5,-3.45,0)--(4.1,-3.45,0)--(4.1,2.6,0)--(-.5,2.6,0)--cycle;
+\draw[td axis] (-1,0,0)--(4.6,0,0) node[below left]{$x$};
+\draw[td axis] (0,-3.65,0)--(0,3,0) node[right]{$y$};
+\draw[td axis] (O)--(0,0,4.2) node[above]{$z$};
+\draw[td hidden] (3.3,0,0)--(M)--(0,-2.65,0);
+\draw[td edge,fill=deepblue!12] (0,-.33,0)--(S)--(0,.33,0)--cycle;
+\foreach \t in {.2,.4,.6,.8}{
+  \draw[deepblue!60] ($(0,-.33,0)!\t!(S)$)--($(0,.33,0)!\t!(S)$);
+}
+\draw[td accent] (M)--(S) node[pos=.41,above left=3pt,text=deepblue]{Dây neo};
+\foreach \pt/\pos in {O/below right,S/right,M/below left}
+  \fill[deepblue] (\pt) circle(2pt) node[\pos]{$\pt$};
+\node[td label,left=3pt] at (S) {$100$};
+\node[td label,below right] at (3.3,0,0) {$75$};
+\node[td label,above] at (0,-2.65,0) {$-50$};
+\node[text=deepblue!85] at (3.7,1.8,0) {Mặt đất};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{2}{%
+Sân cầu lông dài $13{,}40$ m theo $Ox$, rộng $6{,}10$ m theo $Oy$. Lưới đặt giữa sân theo chiều dài. Chân trụ $A$ nằm trên biên có tung độ $6{,}10$ m. Đỉnh trụ $B$ nằm thẳng đứng trên $A$ và $AB=1{,}55$ m. Tìm tọa độ $A,B$.
+\begin{center}
+\begin{tikzpicture}[x={(1.12cm,0cm)},y={(.68cm,.60cm)},z={(0cm,1cm)}]
+
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (3.65,2.55,0);
+\coordinate (B) at (3.65,2.55,1.25);
+\filldraw[td edge,fill=deepblue!6] (O)--(7.3,0,0)--(7.3,2.55,0)--(0,2.55,0)--cycle;
+\foreach \u in {2.55,4.75}{\draw[deepblue!55] (\u,0,0)--(\u,2.55,0);}
+\draw[deepblue!55] (0,1.275,0)--(7.3,1.275,0);
+\draw[td axis] (7.3,0,0)--(8.6,0,0) node[right]{$x$};
+\draw[td axis] (0,2.55,0)--(0,3.55,0) node[right]{$y$};
+\draw[td axis] (O)--(0,0,2.3) node[above]{$z$};
+\filldraw[td edge,fill=deepblue!18] (3.65,0,.72)--(3.65,0,1.25)--(B)--(3.65,2.55,.72)--cycle;
+\foreach \v in {.15,.30,...,2.4}{\draw[deepblue!60] (3.65,\v,.72)--(3.65,\v,1.25);}
+\draw[deepblue!60] (3.65,0,.98)--(3.65,2.55,.98);
+\draw[td edge] (3.65,0,0)--(3.65,0,1.25);
+\draw[td accent] (A)--(B);
+\draw[deepblue!45] (0,0,0)--(0,-.85,0) (7.3,0,0)--(7.3,-.85,0);
+\draw[td measure] (0,-.74,0)--(7.3,-.74,0) node[midway,below] {$13{,}40$ m};
+\draw[deepblue!45] (7.3,0,0)--(8.05,0,0) (7.3,2.55,0)--(8.05,2.55,0);
+\draw[td measure] (7.9,0,0)--(7.9,2.55,0) node[midway,below right] {$6{,}10$ m};
+\draw[td measure] (4.0,2.76,0)--(4.0,2.76,1.25) node[midway,right,td label] {$1{,}55$ m};
+\foreach \pt/\pos in {O/left,A/below,B/above}
+  \fill[deepblue] (\pt) circle(2pt) node[\pos]{$\pt$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+\questionShortAnswer{0}{3}{%
+Một phòng học hình hộp chữ nhật dài $8$ m theo $Oy$, rộng $6$ m theo $Ox$, cao $3$ m theo $Oz$. Gốc $O$ là một góc sàn; các chiều dương hướng vào phòng và lên trên.\par\smallskip a) Điểm treo đèn $M$ nằm chính giữa trần nhà. Xác định tọa độ $M$.\par\smallskip b) Thiết bị $N$ cao $2{,}5$ m so với sàn, cách tường $(Oxz)$ là $1$ m và cách tường $(Oyz)$ là $1{,}5$ m. Xác định tọa độ $N$.
+\begin{center}
+\begin{tikzpicture}[td space,scale=.72]
+
+\fill[deepblue!5] (0,0,0)--(4,0,0)--(4,5,0)--(0,5,0)--cycle;
+\fill[deepblue!7] (0,0,0)--(4,0,0)--(4,0,2)--(0,0,2)--cycle;
+\fill[deepblue!10] (0,0,0)--(0,5,0)--(0,5,2)--(0,0,2)--cycle;
+\draw[td edge] (4,0,2)--(4,0,0)--(4,5,0)--(0,5,0)--(0,5,2)--(4,5,2)--(4,0,2)--(0,0,2)--(0,5,2)
+ (4,5,0)--(4,5,2);
+\draw[td hidden] (4,0,0)--(0,0,0)--(0,5,0) (0,0,0)--(0,0,2);
+\draw[td axis] (4,0,0)--({4+.75},0,0) node[below left]{$x$};
+\draw[td axis] (0,5,0)--(0,{5+.65},0) node[right]{$y$};
+\draw[td axis] (0,0,2)--(0,0,{2+.52}) node[above]{$z$};
+\fill[deepblue] (0,0,0) circle(2pt) node[below right]{$O$};
+
+\coordinate (M) at (2,2.5,2);
+\coordinate (H) at (2,2.5,0);
+\draw[td hidden] (4,0,2)--(0,5,2) (0,0,2)--(4,5,2)
+ (H)--(2,0,0) (H)--(0,2.5,0);
+\draw[td accent] (M)--(H);
+\fill[deepblue] (M) circle(2.2pt) node[td label,above=5pt]{$M$};
+\fill[deepblue] (H) circle(1.7pt) node[below]{$H$};
+\node[left] at (4,0,1) {$3$ m};
+\draw[td measure] (0,5.42,0)--(4,5.42,0) node[midway,below right] {$6$ m};
+\node[below] at (4,2.5,0) {$8$ m};
+\node at (4,2.5,-1.25) {a) Điểm treo đèn};
+\end{tikzpicture}\hspace{1.1cm}\begin{tikzpicture}[
+  x={(-.72cm,-.40cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=.82]
+
+\filldraw[td edge,fill=deepblue!5] (0,0,0)--(5.9,0,0)--(5.9,3.9,0)--(0,3.9,0)--cycle;
+\filldraw[td edge,fill=deepblue!9] (0,0,0)--(5.9,0,0)--(5.9,0,3)--(0,0,3)--cycle;
+\filldraw[td edge,fill=deepblue!14] (0,0,0)--(0,3.9,0)--(0,3.9,3)--(0,0,3)--cycle;
+\draw[td axis] (0,0,0)--(6.6,0,0) node[below left]{$x$};
+\draw[td axis] (0,0,0)--(0,4.6,0) node[right]{$y$};
+\draw[td axis] (0,0,0)--(0,0,3.55) node[above]{$z$};
+\node[td label] at (4.15,0,1.38) {$(Oxz)$};
+\node[td label] at (0,2.65,2.13) {$(Oyz)$};
+\fill[deepblue] (0,0,0) circle(2pt) node[below left]{$O$};
+
+% Mở khoảng trống giữa hình chiếu và gốc O để đặt hai số đo ngang.
+\coordinate (N) at (2.45,2.3,3);
+\coordinate (H) at (2.45,2.3,0);
+\coordinate (X) at (2.45,0,0);
+\coordinate (Y) at (0,2.3,0);
+\draw[td hidden] (X)--(H)--(Y);
+\draw[td accent] (N)--(H);
+\node[below] at ($(X)!.56!(H)$) {$1$ m};
+\node[above right=2pt] at ($(Y)!.62!(H)$) {$1{,}5$ m};
+\node[right=4pt] at ($(H)!.60!(N)$) {$2{,}5$ m};
+\fill[deepblue] (N) circle(2pt) node[above right]{$N$};
+\fill[deepblue] (H) circle(1.6pt) node[below right=2pt]{$H$};
+\node at (5.9,2.4,-.98) {b) Vị trí thiết bị};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{4}{%
+Phòng cao $3$ m, sàn là $(Oxy)$, hai tường là $(Oxz)$ và $(Oyz)$. Phòng nằm về phía tọa độ không âm. Thằn lằn $A$ bám trên $(Oxz)$, cách trần $1$ m và cách $(Oyz)$ $5$ m. Thằn lằn $B$ bám trên trần, cách mỗi tường $1$ m. Tìm tọa độ $A,B$ rồi tính tổng ba tọa độ của $\overrightarrow{AB}$.
+\begin{center}
+\begin{tikzpicture}[td space,scale=1.2]
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (5,0,2);
+\coordinate (B) at (1,1,3);
+\coordinate (F) at (6.2,0,0);
+\coordinate (R) at (0,4.5,0);
+\coordinate (S) at (6.2,4.5,0);
+\coordinate (U) at (0,0,3);
+\coordinate (V) at (6.2,0,3);
+\coordinate (W) at (0,4.5,3);
+\coordinate (T) at (6.2,4.5,3);
+% Vẽ nền trước để giữ trục và ký hiệu ở trên các mặt.
+  \fill[td surface] (O)--(F)--(S)--(R)--cycle;
+  \fill[deepblue!8] (O)--(F)--(V)--(U)--cycle;
+  \fill[deepblue!12] (O)--(R)--(W)--(U)--cycle;
+  \fill[amberorange!10] (U)--(V)--(T)--(W)--cycle;
+\draw[td edge] (V)--(F)--(S)--(R)--(W);
+\draw[td seam] (V)--(U)--(W)--(T);\draw[td seam,densely dashed] (T)--(V);
+\draw[td axis] (O)--(7,0,0) node[below left]{$x$};
+\draw[td axis] (O)--(0,5.2,0) node[right]{$y$};
+\draw[td axis] (O)--(0,0,3.7) node[above]{$z$};
+\draw[td hidden] (A)--(5,0,3) (B)--(1,0,3) (B)--(0,1,3);
+\draw[td measure] (6.2,-.48,0)--(6.2,-.48,3)
+  node[midway,left] {$3$ m};
+\draw[td accent,-{Latex[length=2.5mm]},shorten >=3pt] (A)--(B);
+\node[anchor=west] at (4.1,.25,1.12) {$(Oxz)$};
+\node[anchor=west] at (0,2.9,1.7) {$(Oyz)$};
+\node[anchor=west] at (3.1,3.15,3) {Trần};
+\fill (O) circle(1.8pt) node[below right]{$O$};
+\fill (A) circle(2.2pt) node[right=4pt]{$A$};
+\fill (B) circle(2.2pt) node[right=4pt]{$B$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{5}{%
+Thân nhà là hình hộp chữ nhật $OABC.DEFG$. Hai mái $DEHI$ và $FGIH$ là hình chữ nhật. Hệ trục và tọa độ một số điểm được cho trên hình.
+\par\smallskip a) Xác định tọa độ $F,G$.
+\par\smallskip b) Tính góc nhị diện $[H;FG;E]$.
+\begin{center}
+\begin{tikzpicture}[x={(-.45cm,-.37cm)},y={(1cm,0cm)},z={(0cm,.69cm)}]
+\coordinate (O) at (0,0,0); \coordinate (A) at (5,0,0);
+\coordinate (B) at (5,6,0); \coordinate (C) at (0,6,0);
+\coordinate (D) at (0,0,4); \coordinate (E) at (5,0,4);
+\coordinate (F) at (5,6,4); \coordinate (G) at (0,6,4);
+\coordinate (H) at (5,3,7); \coordinate (I) at (0,3,7);
+\fill[deepblue!5] (A)--(B)--(F)--(E)--cycle;
+\fill[deepblue!9] (B)--(C)--(G)--(F)--cycle;
+
+
+
+\draw[td hidden] (O)--(A) (O)--(C) (O)--(D) (D)--(G);
+\draw[td edge] (A)--(B)--(C)--(G)--(I)--(D)--(E)--(A)
+ (B)--(F)--(E)--(H)--(I) (H)--(F);
+\draw[td edge] (F)--(G);
+\draw[td axis] (A)--(6.2,0,0) node[below left]{$x$};
+\draw[td axis] (C)--(0,7.15,0) node[right]{$y$};
+\draw[td axis] (D)--(0,0,5.7) node[above]{$z$};
+\foreach \p/\loc/\lab in {
+ O/below/O,A/below/A,B/below/B,C/below right/{C(0;6;0)},
+ D/left/{D(0;0;4)},E/left/{E(5;0;4)},F/right/F,G/right/G,
+ I/above/{I(0;3;7)}}
+ {\fill[deepblue] (\p) circle(1.6pt) node[\loc]{$\lab$};}
+\fill[deepblue] (H) circle(1.6pt) node[right=8pt]{$H(5;3;7)$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\subsection*{\color{deepblue}Vấn đề 2. Xác định tọa độ điểm theo các hướng}
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.95]
+\begin{scope}
+\draw[td axis] (-2.25,0)--(2.3,0) node[right]{$x$ (Đông)};
+\draw[td axis] (0,-1.65)--(0,2.1) node[above]{$y$ (Bắc)};
+\node[above] at (-1.9,0){Tây};\node[right] at (0,-1.5){Nam};
+\fill[amberorange] (0,0) circle(2pt) node[below left]{$O$};
+\node[below] at (0,-2.1){Nhìn từ trên xuống};
+\end{scope}
+\begin{scope}[xshift=9cm,x={(1cm,0cm)},y={(.58cm,.60cm)},z={(0cm,1cm)}]
+\filldraw[fill=deepblue!3,draw=deepblue!25] (-1.2,-1.2,0)--(2.2,-1.2,0)--(2.2,2.7,0)--(-1.2,2.7,0)--cycle;
+\draw[td axis] (0,0,0)--(2.5,0,0) node[right]{$x$ (Đông)};
+\draw[td axis] (0,0,0)--(0,3,0) node[above right]{$y$ (Bắc)};
+\draw[td axis] (0,0,0)--(0,0,2.8) node[above]{$z$ (Lên)};
+\fill (0,0,0) circle(1.8pt) node[below right]{$O$};
+\node[deepblue!70] at (1.45,-.75,0){Mặt đất};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{theorybox}
+\textbf{Phương pháp khi biết các hướng}\par
+1. Ghi chiều dương của từng trục theo đề.\par
+2. Đổi các số đo về cùng đơn vị.\par
+3. Đọc $x,y,z$ theo thứ tự trục. Cùng chiều dương lấy dấu $+$, ngược chiều lấy dấu $-$.\par
+Nếu $(Oxy)$ là mặt đất và $Oz$ hướng lên, vật cao $h$ thì $z=h$.
+\end{theorybox}
+\noindent\textbf{Cách vẽ.} Nhìn từ trên xuống, đặt $+Ox$ sang phải, $+Oy$ hướng lên. Trên hình 3D, vẽ $+Oy$ chếch lên để phân biệt với $+Oz$. Ghi Đông, Tây, Nam, Bắc theo đề.
+\drawdashlinesfull
+
+\questionShortAnswer{0}{6}{%
+Chọn $Ox$ hướng Tây, $Oy$ hướng Nam, $Oz$ hướng lên; đơn vị là kilômét. Ra đa đặt tại $O$ trên mặt đất, có tầm phát hiện không quá $500$ km. Máy bay $A$ ở phía Đông $300$ km, phía Bắc $200$ km so với $O$, cao $10\,000$ m so với mặt đất.\par\smallskip a) Viết tọa độ $A$.\par\smallskip b) Tính $OA$, làm tròn đến hàng phần trăm. Ra đa có phát hiện được máy bay không?\par\smallskip c) Tính góc giữa đường ngắm $OA$ và mặt đất, làm tròn đến hàng phần mười của độ.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.58cm)},z={(0cm,1cm)}]
+\filldraw[fill=deepblue!5,draw=deepblue!20] (-3.7,-2.3,0)--(3.7,-2.3,0)--(3.7,2.3,0)--(-3.7,2.3,0)--cycle;
+\coordinate (A) at (-3.2,-1.65,2.8);
+\coordinate (HA) at (-3.2,-1.65,0);
+\draw[td hidden] (-3.2,0,0)--(HA)--(0,-1.65,0);
+\draw[td accent] (HA)--(A) node[pos=.65,left=4pt,text=deepblue] {$10\,000$ m};
+\fill (HA) circle(1.7pt) node[below=3pt] {$H$};
+\draw[td axis] (-4.05,0,0) node[left]{Đông}--(4.05,0,0) node[right]{$x$ (Tây)};
+\draw[td axis] (0,-2.65,0) node[below left]{Bắc}--(0,2.95,0) node[above right]{$y$ (Nam)};
+\draw[td axis] (0,0,0)--(0,0,3.5) node[above]{$z$};
+\fill (0,0,0) circle(1.8pt) node[below right=2pt]{$O$};
+\fill (A) circle(2pt) node[above right]{$A$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{7}{Hai khinh khí cầu cùng cất cánh tại một bãi đất trống. Tại thời điểm quan sát, chiếc thứ nhất ở vị trí $A$, cách điểm xuất phát $110$ km về phía Đông và $90$ km về phía Nam, đồng thời ở độ cao $2$ km. Chiếc thứ hai ở vị trí $B$, cách điểm xuất phát $80$ km về phía Bắc và $70$ km về phía Tây, đồng thời ở độ cao $800$ m. Chọn điểm xuất phát làm gốc $O$, mặt phẳng $(Oxy)$ trùng với mặt đất, $Ox$ hướng Bắc, $Oy$ hướng Tây, $Oz$ hướng lên. Đơn vị trên các trục là kilômét.\par\smallskip a) Xác định tọa độ vị trí của từng khinh khí cầu so với điểm xuất phát, đặc biệt chú ý đơn vị độ cao của chiếc thứ hai.
+\par\smallskip b) Chiếc thứ nhất cách điểm xuất phát bao nhiêu kilômét? Hai chiếc cách nhau bao nhiêu kilômét? Làm tròn mỗi kết quả đến hàng đơn vị.
+\begin{center}\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.58cm)},z={(0cm,1cm)}]
+\filldraw[fill=deepblue!5,draw=deepblue!20] (-3.7,-2.3,0)--(3.7,-2.3,0)--(3.7,2.3,0)--(-3.7,2.3,0)--cycle;
+\coordinate (A) at (-2.7,-2,3.05);
+\coordinate (HA) at (-2.7,-2,0);
+\draw[td hidden] (-2.7,0,0)--(HA)--(0,-2,0);
+\draw[td accent] (HA)--(A) node[pos=.65,left=4pt,text=deepblue] {$2$ km};
+\fill (HA) circle(1.7pt) node[below=3pt] {$H_A$};
+\coordinate (B) at (2.4,1.28,1.22);
+\coordinate (HB) at (2.4,1.28,0);
+\draw[td hidden] (2.4,0,0)--(HB)--(0,1.28,0);
+\draw[td accent] (HB)--(B) node[pos=.65,right=4pt,text=deepblue] {$800$ m};
+\fill (HB) circle(1.7pt) node[above=3pt] {$H_B$};
+\draw[td axis] (-4.05,0,0) node[left]{Nam}--(4.05,0,0) node[right]{$x$ (Bắc)};
+\draw[td axis] (0,-2.65,0) node[below left]{Đông}--(0,2.95,0) node[above right]{$y$ (Tây)};
+\draw[td axis] (0,0,0)--(0,0,3.5) node[above]{$z$};
+\fill (0,0,0) circle(1.8pt) node[below right=2pt]{$O$};
+\begin{scope}[shift={(A)},x=1cm,y=1cm]
+\filldraw[td edge,fill=amberorange!27] (0,.48) .. controls (-.30,.49) and (-.24,.24) .. (-.10,.13) -- (.10,.13) .. controls (.24,.24) and (.30,.49) .. (0,.48) -- cycle;
+\draw[deepblue!60] (0,.48) .. controls (-.11,.43) and (-.10,.23) .. (-.04,.13) (0,.48) .. controls (.11,.43) and (.10,.23) .. (.04,.13);
+\draw[deepblue] (-.08,.13)--(-.07,.06) (.08,.13)--(.07,.06);
+\filldraw[draw=deepblue,fill=deepblue!20] (-.075,.06) rectangle (.075,.01);
+\end{scope}
+\begin{scope}[shift={(B)},x=1cm,y=1cm]
+\filldraw[td edge,fill=amberorange!27] (0,.48) .. controls (-.30,.49) and (-.24,.24) .. (-.10,.13) -- (.10,.13) .. controls (.24,.24) and (.30,.49) .. (0,.48) -- cycle;
+\draw[deepblue!60] (0,.48) .. controls (-.11,.43) and (-.10,.23) .. (-.04,.13) (0,.48) .. controls (.11,.43) and (.10,.23) .. (.04,.13);
+\draw[deepblue] (-.08,.13)--(-.07,.06) (.08,.13)--(.07,.06);
+\filldraw[draw=deepblue,fill=deepblue!20] (-.075,.06) rectangle (.075,.01);
+\end{scope}
+\fill (A) circle(2pt) node[right=5pt]{$A$};
+\fill (B) circle(2pt) node[right=5pt]{$B$};
+\end{tikzpicture}
+\par\smallskip {\small Mặt đất là $(Oxy)$. Hình minh họa không theo tỉ lệ.}\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{8}{%
+Trong một buổi ghi hình, người điều khiển đứng tại $O$ trên mặt đất. Flycam thứ nhất ở vị trí $A$, cách người điều khiển $150$ m về phía Nam, $200$ m về phía Đông và cách mặt đất $50$ m. Flycam thứ hai ở vị trí $B$, cách người điều khiển $180$ m về phía Bắc, $240$ m về phía Tây và cách mặt đất $60$ m. Chọn $Ox$ hướng Nam, $Oy$ hướng Đông, $Oz$ hướng lên và $(Oxy)$ trùng với mặt đất. Đơn vị là mét.
+\par\smallskip a) Xác định tọa độ hai flycam so với vị trí người điều khiển.
+\par\smallskip b) Hai flycam cách nhau bao nhiêu mét? Làm tròn đến hàng đơn vị.
+\par\smallskip c) Xác định tọa độ trung điểm $I$ của đoạn nối hai flycam.
+\par\smallskip d) Người điều khiển cần đến vị trí nào trên mặt đất để tổng khoảng cách đến hai flycam nhỏ nhất?
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.58cm)},z={(0cm,1cm)}]
+\filldraw[fill=deepblue!5,draw=deepblue!20] (-3.7,-2.3,0)--(3.7,-2.3,0)--(3.7,2.3,0)--(-3.7,2.3,0)--cycle;
+\coordinate (A) at (2.35,1.45,1.75);
+\coordinate (HA) at (2.35,1.45,0);
+\draw[td hidden] (2.35,0,0)--(HA)--(0,1.45,0);
+\draw[td accent] (HA)--(A) node[pos=.56,right=7pt,text=deepblue] {$50$ m};
+\fill (HA) circle(1.7pt) node[below right=2pt] {$H_A$};
+\coordinate (B) at (-2.82,-1.74,2.1);
+\coordinate (HB) at (-2.82,-1.74,0);
+\draw[td hidden] (-2.82,0,0)--(HB)--(0,-1.74,0);
+\draw[td accent] (HB)--(B) node[pos=.65,left=4pt,text=deepblue] {$60$ m};
+\fill (HB) circle(1.7pt) node[below=3pt] {$H_B$};
+\draw[td axis] (-4.05,0,0) node[left]{Bắc}--(4.05,0,0) node[right]{$x$ (Nam)};
+\draw[td axis] (0,-2.65,0) node[below left]{Tây}--(0,3.15,0) node[above left=2pt]{$y$ (Đông)};
+\draw[td axis] (0,0,0)--(0,0,3.5) node[above]{$z$};
+\fill (0,0,0) circle(1.8pt) node[below right=2pt]{$O$};
+\fill (A) circle(2pt) node[above right]{$A$};
+\fill (B) circle(2pt) node[above right]{$B$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\begin{theorybox}
+\textbf{Phương pháp khi biết góc chỉ hướng}\par
+1. Nếu biết khoảng cách xiên $OM$ và góc nâng $\alpha$, tính $OH=OM\cos\alpha$ và độ cao $MH=OM\sin\alpha$.\par
+2. Trên mặt đất, thành phần theo trục làm mốc bằng $OH\cos\theta$, thành phần theo trục vuông góc bằng $OH\sin\theta$.\par
+3. Gắn dấu theo chiều trục rồi viết tọa độ.
+\end{theorybox}
+\questionShortAnswer{0}{9}{%
+Chọn $Ox$ hướng Đông, $Oy$ hướng Bắc, $Oz$ hướng lên; đơn vị là mét. Một thiết bị $A$ cao $20$ m. Hình chiếu $H$ của $A$ trên mặt đất cách $O$ một khoảng $100\sqrt2$ m và nằm theo hướng lệch $45^\circ$ từ Bắc về phía Đông.\par\smallskip a) Xác định tọa độ $H$, rồi suy ra tọa độ $A$.\par\smallskip b) Với $A(a;b;c)$, tính $a+b+c$.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.05]
+\coordinate (O) at (0,0);\coordinate (H) at (3,3);
+\draw[td axis] (0,0)--(4.4,0) node[right]{$x$ (Đông)};
+\draw[td axis] (0,0)--(0,4.2) node[above]{$y$ (Bắc)};
+\draw[td accent] (O)--(H) node[pos=.66,sloped,below=4pt,text=deepblue]{$100\sqrt2$ m};
+\draw[td hidden] (3,0)--(H)--(0,3);
+\draw[deepblue] (0,.9) arc(90:45:.9);
+\node[inner sep=1pt] at (.42,1.2){$45^\circ$};
+\fill (O) circle(1.8pt) node[below left]{$O$};\fill (H) circle(2pt) node[above right]{$H$};
+
+\node at (2,-.85){Hình chiếu trên mặt đất};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{10}{%
+Chọn $Ox$ hướng Đông, $Oy$ hướng Bắc, $Oz$ hướng lên; đơn vị là mét. Thiết bị $M$ cách $O$ một khoảng $100$ m. Gọi $H$ là hình chiếu của $M$ lên mặt đất. Tia $OH$ lệch $60^\circ$ từ Đông về phía Bắc; tia $OM$ tạo với $OH$ góc $45^\circ$ và $M$ ở phía trên mặt đất.\par\smallskip a) Tính $OH,MH$ rồi xác định tọa độ $M$.\par\smallskip b) Với $M(a;b;c)$, tính $a-b+c$, làm tròn đến hàng phần mười.
+
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.53cm,.49cm)},z={(0cm,.87cm)},font=\small,text=deepblue,scale=.84]
+\coordinate (O) at (0,0,0); \coordinate (H) at (1.6,2.77,0);
+\coordinate (M) at (1.6,2.77,3.2);
+\filldraw[fill=deepblue!5,draw=deepblue!25] (-.35,-.45,0)--(3.45,-.45,0)--(3.45,3.15,0)--(-.35,3.15,0)--cycle;
+\draw[td axis] (O)--(3.95,0,0) node[right]{$x$ (Đông)};
+\draw[td axis] (O)--(0,3.65,0) node[above right]{$y$ (Bắc)};
+\draw[td axis] (O)--(0,0,2.9) node[above]{$z$};
+\draw[td hidden] (1.6,0,0)--(H)--(0,2.77,0);
+\draw[td edge] (O)--(H) (H)--(M);
+\draw[td accent] (O)--(M) node[pos=.63,left=3pt,text=deepblue]{$100$ m};
+\fill (O) circle(1.7pt) node[below left]{$O$};
+\fill (H) circle(1.7pt) node[below right]{$H$};
+\fill (M) circle(2pt) node[above]{$M$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.95]
+\begin{scope}
+\coordinate (O) at (0,0);\coordinate (H) at (1.7,2.94);
+\draw[td axis] (0,0)--(3.5,0) node[right]{$x$ (Đông)};
+\draw[td axis] (0,0)--(0,3.7) node[above]{$y$ (Bắc)};
+\draw[td accent] (O)--(H) node[midway,right]{$OH$};
+\draw[td hidden] (1.7,0)--(H)--(0,2.94);
+\draw[deepblue] (.85,0) arc(0:60:.85);\node at (1.05,.59){$60^\circ$};
+\fill (O) circle(1.8pt) node[below left]{$O$};\fill (H) circle(1.8pt) node[above right]{$H$};
+\node at (1.3,-.85){Nhìn từ trên xuống};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\coordinate (O) at (0,0);\coordinate (H) at (3.2,0);\coordinate (M) at (3.2,3.2);
+\draw[deepblue,thick] (O)--(H)--(M);
+\draw[td accent] (O)--(M) node[midway,above left]{$100$ m};
+\draw[gray] (2.95,0)--(2.95,.25)--(3.2,.25);
+\draw[deepblue] (.85,0) arc(0:45:.85);\node at (1.2,.42){$45^\circ$};
+\fill (O) circle(1.8pt) node[below left]{$O$};\fill (H) circle(1.8pt) node[below]{$H$};\fill (M) circle(1.8pt) node[above right]{$M$};
+\node[below] at (1.6,0){$OH$};\node[right] at (3.2,1.5){$MH$};
+\node at (1.6,-.85){Mặt cắt thẳng đứng $OHM$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+\begin{theorybox}
+Đổi mỗi chặng thành một vectơ có dấu theo ba trục.\par
+$\text{Điểm cuối}=\text{điểm đầu}+\text{tổng các vectơ độ dời}$.
+\end{theorybox}
+\questionShortAnswer{0}{11}{%
+Chọn $Ox$ hướng Đông, $Oy$ hướng Bắc, $Oz$ hướng lên, đơn vị mét. Từ $O$, một drone bay lên $50$ m, bay ngang $300$ m theo hướng Đông Bắc (lệch $45^\circ$ từ Bắc về Đông), bay ngang $200$ m về Nam, rồi hạ $20$ m và dừng ở $A$. Tìm tọa độ $A$ và tính $OA$, làm tròn đến mét.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.55cm)},z={(0cm,1cm)}]
+\coordinate (O) at (0,0,0);
+\coordinate (P) at (0,0,2);
+\coordinate (Q) at (3,3,2);
+\coordinate (R) at (3,.172,2);
+\coordinate (A) at (3,.172,1.2);
+\draw[td axis] (O)--(5,0,0) node[right]{$x$ (Đông)};
+\draw[td axis] (O)--(0,3.7,0) node[left=2pt]{$y$ (Bắc)};
+\draw[td axis] (O)--(0,0,3.15) node[above]{$z$};
+\draw[td hidden] (A)--(3,.172,0);
+\draw[td accent,-{Latex}] (O)--(P) node[midway,left,text=deepblue]{$50$ m};
+\draw[td accent,-{Latex}] (P)--(Q) node[midway,above,sloped,text=deepblue]{$300$ m};
+\draw[td accent,-{Latex}] (Q)--(R) node[midway,right=3pt,text=deepblue]{$200$ m};
+\draw[td accent,-{Latex}] (R)--(A) node[midway,left=3pt,text=deepblue]{$20$ m};
+\fill (O) circle(1.8pt) node[below left]{$O$};
+\fill (A) circle(2pt) node[right]{$A$};
+\end{tikzpicture}
+\end{center}
+}
+\drawdashlinesfull
+
+% Câu 11: Cộng độ dời (0;0;50)+(150sqrt(2);150sqrt(2);0)+(0;-200;0)+(0;0;-20).
+% Câu 11: A=(150sqrt(2);150sqrt(2)-200;30), OA≈215 m.
+% ĐÁP ÁN — chỉ hiển thị trong mã nguồn.
+% Đối chiếu ảnh đã gửi: Câu 5 là bài mái nhà Tiết 2 Câu 12;
+% Câu 6 là bài ra đa 500 km; Câu 7 là hai khí cầu TB7; Câu 8 là bài hai flycam.
+% Câu 5: a) F=(5;6;4), G=(0;6;4). b) FH và FE cùng vuông góc FG; góc HFE=45 độ.
+% Câu 3: a) M=(3;4;3). b) N=(1,5;1;2,5).
+% Câu 6c: Góc bằng AOH, với H là hình chiếu của A. sin(AOH)=10/sqrt(130100), góc khoảng 1,6 độ.
+% Câu 6: a) A=(-300;-200;10) km. b) OA=sqrt(130100)=360,69 km; có phát hiện.
+% Câu 8: a) A=(150;200;50), B=(-180;-240;60) m.
+% Câu 8b) AB=sqrt(302600)=550,0909... m, làm tròn 550 m. c) I=(-15;-20;55).
+% Câu 8d) B'=(-180;-240;-60). Với M thuộc (Oxy), MA+MB=MA+MB'≥AB'.
+% Dấu bằng khi M thuộc đoạn AB'. Từ A đến B', z=50-110t nên t=5/11. Suy ra M=O(0;0;0).
+% Câu 9: a) H=(100;100;0), A=(100;100;20) m. b) a+b+c=220.
+% Câu 10: a) OH=MH=50sqrt(2); M=(25sqrt(2);25sqrt(6);50sqrt(2)) m.
+% Câu 10b) a-b+c=75sqrt(2)-25sqrt(6)=44,8287..., làm tròn 44,8.
+% Câu 7: Dấu tọa độ theo trục Bắc–Tây, đổi 800 m ra 0,8 km. Dùng độ dài vectơ AB để tính khoảng cách.
+% Câu 7: A=(-90;-110;2), B=(80;70;0,8). OA≈142 km, AB≈248 km.
+% Câu 1: S=(0;0;100), M=(75;-50;0). SM≈134,6 m.
+% Câu 2: A=(6,70;6,10;0), B=(6,70;6,10;1,55).
+% Câu 4: A=(5;0;2), B=(1;1;3). Tổng=-2.
+\end{document}

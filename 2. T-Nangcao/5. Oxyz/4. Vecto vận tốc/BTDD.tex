@@ -1,0 +1,103 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+
+\newcommand{\oxPlane}[2]{%
+\begin{scope}[shift={(#1)},x={(1cm,0cm)},y={(0cm,1cm)},rotate=#2]
+\filldraw[fill=deepblue!65,draw=white,line width=.45pt]
+(-.40,-.04)--(-.24,.02)--(-.36,.16)--(-.25,.16)--(-.09,.05)
+--(.02,.05)--(-.11,.26)--(.02,.26)--(.22,.06)--(.39,.04)
+.. controls (.48,.02) and (.48,-.06) .. (.36,-.075)
+--(.16,-.085)--(-.06,-.24)--(-.20,-.24)--(-.09,-.088)--cycle;
+\end{scope}}
+\begin{document}
+\titlebox{Oxyz}{Vectơ vận tốc và độ dời}{Oxyz: Vectơ vận tốc và độ dời}
+\questionTrueFalse{0}{1}{Trạm ra-đa đặt tại gốc \(O\). Một máy bay bay thẳng đều từ \(M(500;200;10)\) đến \(N(800;300;10)\) trong \(20\) phút. Tọa độ tính bằng kilômét. Giả sử máy bay giữ nguyên vận tốc sau khi qua \(N\).
+\begin{center}
+\begin{tikzpicture}[x={(1.04cm,-.11cm)},y={(.55cm,.49cm)},z={(0cm,.94cm)},text=deepblue]
+\coordinate (M) at (3.0,1.2,1.7); \coordinate (N) at (4.8,1.8,1.7);
+\shade[top color=cyan!5,bottom color=teal!24] (-.4,-.35,0)--(5.8,-.35,0)--(5.8,2.5,0)--(-.4,2.5,0)--cycle;
+\draw[->,deepblue] (0,0,0)--(6.15,0,0) node[right]{$x$};
+\draw[->,deepblue] (0,0,0)--(0,2.85,0) node[above]{$y$};
+\draw[->,deepblue] (0,0,0)--(0,0,2.15) node[above]{$z$};
+\draw[densely dashed,deepblue!65] (M)--(3,1.2,0) (N)--(4.8,1.8,0);
+\draw[->,line width=1.15pt,amberorange] (M)--(5.45,2.017,1.7);
+\oxPlane{N}{3}
+\fill[deepblue] (M) circle(1.5pt) node[above]{$M$};
+\fill[deepblue] (N) circle(1.4pt) node[above]{$N$};
+\fill[deepblue] (0,0,0) circle(1.4pt) node[below]{$O$};
+\end{tikzpicture}
+\end{center}}{
+a) & Trong chặng \(MN\), máy bay tiến lại gần trạm ra-đa. & & \\ \hline
+b) & Quãng đường bay từ \(M\) đến \(N\) là \(100\sqrt{10}\) km. & & \\ \hline
+c) & Tốc độ của máy bay là \(150\sqrt{10}\,\mathrm{km/h}\). & & \\ \hline
+d) & Bốn phút sau khi qua \(N\), tổng ba tọa độ của máy bay bằng \(1191\). & & \\ \hline
+}
+
+\questionTrueFalse{0}{2}{Hai bờ sông thẳng, song song và cách nhau \(240\) m. Nước chảy dọc bờ với tốc độ \(1{,}5\,\mathrm{m/s}\). Ca nô chạy với tốc độ \(4\,\mathrm{m/s}\) so với nước. Ban đầu người lái cho mũi ca nô vuông góc với bờ và giữ hướng này trong suốt lượt đi.}{
+a) & Thời gian sang bờ bên kia là \(60\) giây. & & \\ \hline
+b) & Tốc độ của ca nô so với bờ là \(4\,\mathrm{m/s}\). & & \\ \hline
+c) & Điểm cập bờ lệch \(90\) m về hạ lưu so với điểm đối diện. & & \\ \hline
+d) & Nếu muốn cập đúng điểm đối diện, người lái phải chĩa mũi chếch về hạ lưu. & & \\ \hline
+}
+
+\questionShortAnswer{0}{3}{Ra-đa theo dõi một máy bay đang bay thẳng đều. Máy bay qua \(A(100;50;5)\), rồi đến \(B(200;100;10)\) sau \(10\) phút. Tọa độ tính bằng km. Nếu giữ nguyên vận tốc, sau \(10\) phút kể từ lúc qua \(B\), máy bay tới \(C(x;y;z)\). Tính \(x+y+z\).}
+
+\questionShortAnswer{0}{4}{Một máy bay có vectơ vận tốc \((180;240;25)\,\mathrm{km/h}\). Mặt đất là \((Oxy)\). Tính góc giữa hướng bay và mặt đất, làm tròn đến \(0{,}1^\circ\).}
+
+\questionShortAnswer{0}{5}{Khinh khí cầu xuất phát tại \(A(-16;-10;10)\), bay trong \(10\) giờ với vận tốc không đổi \((4;3;-1)\,\mathrm{km/h}\). Tọa độ tính bằng km. Trạm kiểm soát đặt tại \(O\) và chỉ quan sát được các vật cách trạm không quá \(12\) km. Tính tổng thời gian khinh khí cầu nằm trong tầm quan sát của trạm trong chuyến bay này, theo phút.}
+
+\questionShortAnswer{0}{6}{Thiết bị khảo sát đáy biển đang lặn với vectơ vận tốc \((11;7;-4)\,\mathrm{km/h}\) so với nước. Hải lưu có vectơ vận tốc \((4;2;0)\,\mathrm{km/h}\) so với đáy biển. Bỏ qua các ảnh hưởng khác. Tìm tốc độ của thiết bị so với đáy biển, làm tròn đến hàng phần mười (km/h).}
+
+\questionShortAnswer{0}{7}{Thiết bị khảo sát lặn dọc theo hướng của vectơ \((2;-2;-1)\) với tốc độ \(18\,\mathrm{km/h}\). Hệ trục có \(Oz\) hướng lên. Gọi \((a;b;c)\) là tọa độ vectơ vận tốc theo km/h. Tính \(a+b+c\).}
+
+\questionShortAnswer{0}{8}{Đội bảo trì dùng một flycam quay dọc theo mặt bên của tòa nhà. Flycam bắt đầu tại \(A(0;0;4)\), bay thẳng đều với vận tốc \((3;0;4)\,\mathrm{m/s}\), tới độ cao \(20\) m thì chuyển sang bay ngang theo hướng \(Oy\) với tốc độ \(2\,\mathrm{m/s}\). Tọa độ tính bằng mét. Tính tổng quãng đường bay trong \(10\) giây đầu.
+\begin{center}
+\begin{tikzpicture}[x={(.34cm,-.115cm)},y={(.39cm,0cm)},z={(0cm,.155cm)},
+font=\small,text=deepblue,line join=round]
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (0,0,4);
+\coordinate (K) at (12,0,20);
+\coordinate (F) at (12,12,20);
+\fill[teal!8] (-2,-2,0)--(17,-2,0)--(17,16,0)--(-2,16,0)--cycle;
+% The visible walls are y=3 and x=12; their common edge joins the roof.
+\shadedraw[draw=deepblue!60,top color=white,bottom color=deepblue!13]
+ (0,3,0)--(12,3,0)--(12,3,25)--(0,3,25)--cycle;
+\shadedraw[draw=deepblue!60,top color=deepblue!11,bottom color=deepblue!24]
+ (12,3,0)--(12,12,0)--(12,12,25)--(12,3,25)--cycle;
+\filldraw[draw=deepblue!55,fill=deepblue!5]
+ (0,3,25)--(12,3,25)--(12,12,25)--(0,12,25)--cycle;
+\foreach \x in {2,5.7,9.4}{\foreach \z in {5,11,17}{
+ \fill[deepblue!22] (\x,3,\z)--++(1.6,0,0)--++(0,0,2.1)--++(-1.6,0,0)--cycle;}}
+\foreach \y in {5,8.7}{\foreach \z in {5,11,17}{
+ \fill[deepblue!28] (12,\y,\z)--++(0,1.5,0)--++(0,0,2.1)--++(0,-1.5,0)--cycle;}}
+\draw[deepblue!55,densely dashed] (A)--(O) (K)--(12,0,0);
+\draw[deepblue!80,->] (O)--(5,0,0) node[below]{$x$};
+\draw[deepblue!80,->] (O)--(0,2.45,0) node[right]{$y$};
+\draw[deepblue!80,->] (O)--(0,0,10) node[above]{$z$};
+\draw[white,line width=2.8pt] (A)--(K)--(F);
+\draw[amberorange,line width=1.45pt,->] (A)--(K);
+\draw[amberorange,line width=1.45pt,->] (K)--(F)
+ node[midway,above=4pt,text=deepblue,fill=white,inner sep=1pt]{Bay ngang theo \(+Oy\)};
+\fill[deepblue] (O) circle(1.5pt) node[below left]{$O$};
+\fill[deepblue] (A) circle(1.6pt) node[left=2pt]{$A$};
+\fill[deepblue] (K) circle(1.7pt) node[below left=3pt,fill=white,inner sep=1pt]{Đổi hướng};
+\draw[deepblue!70,<->] (12,13.2,0)--(12,13.2,20)
+ node[midway,right=2pt,fill=white,inner sep=1pt]{$20$ m};
+\end{tikzpicture}\end{center}}
+
+\questionShortAnswer{0}{9}{Một trạm cứu hộ điều tàu \(P\) rời cảng \(O\) theo hướng Đông với tốc độ \(12\,\mathrm{km/h}\). Cùng lúc đó, tàu \(Q\) ở vị trí cách cảng \(18\) km về Đông và \(6\) km về Nam, chuyển động với vectơ vận tốc \((3;3;0)\,\mathrm{km/h}\). Chọn \(Ox\) hướng Đông và \(Oy\) hướng Bắc. Sau bao nhiêu phút hai tàu gặp nhau?}
+
+\questionShortAnswer{0}{10}{Để khảo sát một sườn đồi, flycam bay lên theo đường thẳng với tốc độ \(72\,\mathrm{km/h}\). Đường bay tạo với mặt đất một góc \(30^\circ\). Camera được bật khi flycam lên cao thêm \(150\) m so với vị trí bắt đầu đoạn bay này. Sau bao nhiêu giây camera được bật?}
+
+% Đáp số dành cho giáo viên
+% 1. S, Đ, S, S
+% 2. Đ, S, Đ, S
+% 3. 465
+% 4. 4,8
+% 5. 240
+% 6. 17,9
+% 7. -6
+% 8. 32
+% 9. 120
+% 10. 15
+\end{document}

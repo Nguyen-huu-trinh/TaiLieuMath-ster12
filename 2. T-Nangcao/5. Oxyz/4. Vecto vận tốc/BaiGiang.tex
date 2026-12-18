@@ -43,6 +43,10 @@ Trong hệ trục \(Oxyz\), một flycam bay thẳng đều từ \(A(0;0;2)\) đ
 \\ c) Một flycam khác bay cùng hướng với \(\vec v\) nhưng có tốc độ \(34\,\mathrm{km/h}\). Tìm vectơ vận tốc của flycam này.}
 \drawdashlinesfull
 
+\subsection*{\color{deepblue}Lực cản khi máy bay tăng tốc}
+\lessonquestion{Trong một chặng bay, máy bay giữ nguyên hướng và tăng tốc từ $900$ km/h lên $920$ km/h. Giả sử lực cản của không khí luôn ngược hướng bay và có độ lớn tỉ lệ thuận với bình phương tốc độ. Gọi $\vec F_1,\vec F_2$ lần lượt là vectơ lực cản tại hai tốc độ trên. Biết $\vec F_1=k\vec F_2$, tính $k$, làm tròn đến hàng phần trăm.}
+\drawdashlinesfull
+
 \subsection*{\color{deepblue}Hai vật đi ngược hướng}
 \lessonquestion{Hai tàu cùng rời cảng \(O\) tại một thời điểm. Tàu \(A\) có vectơ vận tốc \((24;-18;0)\,\mathrm{km/h}\). Tàu \(B\) đi ngược hướng tàu \(A\) với tốc độ \(20\,\mathrm{km/h}\).
 \\ a) Tìm vectơ vận tốc của tàu \(B\).
@@ -72,13 +76,39 @@ Trong hệ trục \(Oxyz\), một flycam bay thẳng đều từ \(A(0;0;2)\) đ
 \\ b) Tại vị trí đó, flycam chuyển sang bay ngang với vectơ vận tốc \((0;6;0)\,\mathrm{m/s}\) để quay dọc sân. Tìm vị trí của flycam sau \(5\) giây kể từ lúc rời \(A\) và tính tổng quãng đường đã bay.}
 \drawdashlinesfull
 
+\subsection*{\color{deepblue}Flycam chạm sườn đồi}
+\lessonquestion{Một flycam đang khảo sát sườn đồi. Trong hệ tọa độ $Oxyz$ với đơn vị mét, sườn đồi được mô hình hóa bởi một phần của mặt phẳng $(P)\colon x+2y-4z+2=0$. Flycam ở $A(2;1;30)$ và bay thẳng đều với vectơ vận tốc $(3;4;-2)$ m/s về phía sườn đồi. Nếu flycam giữ nguyên vận tốc cho tới khi chạm sườn đồi, nó đã bay được bao nhiêu mét kể từ $A$? Làm tròn đến hàng phần mười.}
+\begin{center}
+\begin{tikzpicture}[x={(.16cm,0cm)},y={(.065cm,.087cm)},z={(0cm,.115cm)},>=stealth,font=\small,text=deepblue]
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (2,1,30);
+\coordinate (M) at (20,25,18);
+\coordinate (H) at (20,25,0);
+\draw[->,deepblue] (O)--(38,0,0) node[right]{$x$};
+\draw[->,deepblue] (O)--(0,40,0) node[above left]{$y$};
+\draw[->,deepblue] (O)--(0,0,37) node[above]{$z$};
+\draw[densely dashed,deepblue!60] (20,0,0)--(H)--(0,25,0) (H)--(M);
+\filldraw[draw=deepblue!65,fill=deepblue!8,fill opacity=.8]
+ (9,12,8.75)--(31,12,14.25)--(31,36,26.25)--(9,36,20.75)--cycle;
+\node[deepblue,right] at (31,26,21.25) {Sườn đồi $(P)$};
+\draw[very thick,amberorange] (A)--(M);
+\draw[->,very thick,amberorange] (A)--(9.2,10.6,25.2) node[pos=.65,above]{$\vec v$};
+\fill[deepblue] (A) circle(1.9pt) node[above right]{$A$};
+\fill[deepblue] (M) circle(1.9pt) node[below right]{$M$};
+\fill[deepblue] (H) circle(1.4pt) node[below right]{$H$};
+\fill[deepblue] (O) circle(1.5pt) node[below left]{$O$};
+\end{tikzpicture}
+\end{center}
+\drawdashlinesfull
+
 \subsection*{\color{deepblue}Tìm tốc độ từ một tọa độ}
 \lessonquestion{Cabin cáp treo đi đều từ \(A(20;10;0)\) theo hướng \((2;-1;2)\) trên một đoạn cáp thẳng dài \(2700\) m. Tọa độ tính bằng mét. Sau \(2\) phút, hoành độ cabin là \(420\). Tính tốc độ cabin theo m/phút và thời gian đi hết đoạn cáp.}
 \drawdashlinesfull
 
 \subsection*{\color{deepblue}Phần 2. Góc của hướng chuyển động}
 \begin{theorybox}
-vận dụng công thức tính góc trong Oxyz
+Góc giữa đường bay và mặt đất được tính từ thành phần đứng của vận tốc. Với $\vec v=(v_x;v_y;v_z)$, ta có $\sin\alpha=|v_z|/\|\vec v\|$.\par
+Góc đổi hướng là góc giữa hai vectơ vận tốc trước và sau khi đổi hướng. Giữ dấu của tích vô hướng khi tính côsin.
 \end{theorybox}
 \lessonquestion{Một máy bay có vectơ vận tốc \((240;180;40)\,\mathrm{km/h}\). Mặt đất là mặt phẳng \((Oxy)\).
 \\ a) Tính góc giữa đường bay và mặt đất.
@@ -88,11 +118,28 @@ vận dụng công thức tính góc trong Oxyz
 
 \subsection*{\color{deepblue}Phần 3. Khoảng cách theo thời gian}
 \begin{theorybox}
-vận dụng VTTD và khoảng cách trong Oxyz
+1. Viết tọa độ của vật theo thời gian $t$.\par
+2. Lập bình phương khoảng cách $d^2(t)$.\par
+3. Với ra đa, giải $d^2(t)\le R^2$. Khi tìm khoảng cách nhỏ nhất, xét cả hai đầu mút của khoảng thời gian.
 \end{theorybox}
-\lessonquestion{Trạm ra-đa đặt tại \(O\), có bán kính quan sát \(15\) km. Lúc \(t=0\), máy bay ở \(A(-18;9;0)\) và bay thẳng đều với vectơ vận tốc \((3;0;0)\,\text{km/phút}\). Trong \(8\) phút đầu:
+\lessonquestion{Một trạm kiểm soát không lưu đặt ra đa tại $O$ trên mặt đất, có tầm phát hiện $15$ km. Khi bắt đầu theo dõi, máy bay ở $A(-18;0;9)$ và bay ngang theo chiều dương $Ox$ với vận tốc $(3;0;0)$ km/phút. Tọa độ tính bằng kilômét. Trong $8$ phút đầu:
 \\ a) Máy bay được phát hiện trong bao lâu?
 \\ b) Máy bay gần trạm nhất vào phút thứ mấy? Khi đó, khoảng cách đến trạm là bao nhiêu?}
+\begin{center}
+\begin{tikzpicture}[x=.25cm,y=.25cm,>=stealth,font=\small]
+\fill[deepblue!5] (-15,0) arc[start angle=180,end angle=0,radius=15]--cycle;
+\draw[deepblue!70,dashed] (-15,0) arc[start angle=180,end angle=0,radius=15];
+\draw[deepblue] (-20,0)--(17,0) node[right]{Mặt đất};
+\draw[deepblue] (-18,9)--(14,9);
+\draw[very thick,amberorange,->] (-12,9)--(12,9);
+\draw[deepblue!65,dashed] (0,0)--(0,9);
+\fill[deepblue] (0,0) circle (1.8pt) node[below]{$O$};
+\fill[deepblue] (-18,9) circle (1.8pt) node[above left]{$A$};
+\fill[deepblue] (-12,9) circle (1.8pt) node[above right]{Vào vùng};
+\fill[deepblue] (12,9) circle (1.8pt) node[above right]{Ra vùng};
+\fill[deepblue] (0,9) circle (1.8pt) node[below right]{Gần nhất};
+\end{tikzpicture}
+\end{center}
 \drawdashlinesfull
 
 \subsection*{\color{deepblue}Khoảng cách giữa hai vật chuyển động}
@@ -134,7 +181,12 @@ vận dụng VTTD và khoảng cách trong Oxyz
 % Trang 1. Sau 1 giây vật ở trung điểm M(3;4;2). Độ dời AM = (3;4;0) m, hướng từ A đến B.
 % Chốt: vectơ vận tốc cùng hướng với độ dời, bằng độ dời chia cho thời gian.
 % Độ dài vectơ vận tốc là tốc độ, bằng 5 m/s trong ví dụ này.
-% Đáp số dành cho giáo viên
+% Bổ sung T36, câu lực cản. Hai vectơ lực cản cùng hướng vì máy bay giữ hướng bay.
+% k=|F1|/|F2|=(900/920)^2=2025/2116≈0,96.
+% Bổ sung T36, câu sườn đồi. Sau t giây, flycam ở (2+3t;1+4t;30-2t).
+% Thế vào phương trình (P) được -114+19t=0, nên t=6 giây, điểm chạm M=(20;25;18).
+% Tốc độ bằng sqrt(29) m/s; quãng đường là 6sqrt(29)≈32,3 m.
+% Đáp số các ví dụ còn lại (theo thứ tự cũ)
 % 1a. 17 km/h = 4,7 m/s (làm tròn). 1b. 8,5 km. 1c. (24;-18;16) km/h.
 % 2a. Tốc độ A = 30 km/h; v_B = -(20/30)v_A = (-16;12;0) km/h.
 % 2b. Hai tàu đi về hai phía của O: khoảng cách (30+20)*2 = 100 km.
@@ -146,7 +198,7 @@ vận dụng VTTD và khoảng cách trong Oxyz
 % 5. Độ dời sau 2 phút là 200(2;-1;2), dài 600 m. Tốc độ 300 m/phút, đi hết trong 9 phút.
 % 6a. arctan(40/300) ≈ 7,6 độ.
 % 6b. cos góc = 84800/91600 = 212/229, góc ≈ 22,2 độ.
-% 7a. Từ phút 2 đến phút 8, tổng cộng 6 phút. 7b. Phút 6, cách trạm 9 km.
+% 7a. d²(t)=(-18+3t)²+81. Từ phút 2 đến phút 8, tổng cộng 6 phút. 7b. Phút 6, cách trạm 9 km.
 % 8a. d^2=20t^2-88t+100; t=2,2 giờ, d=sqrt(3,2) km. 8b. 2 km tại t=2 giờ.
 % 9a. Vận tốc so với đất (3;3;1) m/s, tốc độ sqrt(19) m/s, vị trí (360;360;120) m.
 % 9b. Vận tốc cần có so với đất (5;3;1) m/s, cần đặt (7;0;1) m/s.

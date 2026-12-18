@@ -1,0 +1,306 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc,arrows.meta}
+\tikzset{
+ force edge/.style={draw=deepblue,line width=.85pt},
+ force hidden/.style={draw=deepblue!60,densely dashed},
+ force arrow/.style={-{Latex[length=2.7mm]},draw=amberorange,line width=1.35pt},
+ force body/.style={draw=deepblue,fill=deepblue!8,line width=.8pt},
+ force space/.style={x={(.91cm,0cm)},y={(.52cm,.47cm)},z={(0cm,.9cm)}}
+}
+
+
+\definecolor{liftSteel}{HTML}{536D83}
+\definecolor{liftEdge}{HTML}{263B4D}
+\definecolor{liftGold}{HTML}{BA7019}
+\tikzset{liftRig/.style={liftEdge,line width=1.15pt,line cap=round},
+liftLabel/.style={font=\sffamily\small,text=liftEdge,fill=white,inner sep=2pt}}
+\begin{document}
+
+\titlebox{Oxyz}{Bài tập về nhà -- Tổng hợp lực}{Oxyz: Tổng hợp lực và cân bằng lực}
+
+\questionTrueFalse{0}{1}{Một đội vận hành dùng khung sắt nằm ngang để nâng ô tô. Bốn dây cáp nối bốn góc của mặt trên $ABCD$ với móc $E$ phía trên tâm khung; mỗi dây hợp với mặt phẳng ngang góc $60^\circ$. Cả hai lượt nâng đều thẳng đứng đều. Lượt I, lực căng mỗi cáp là $500$ N và khung nặng $200$ N. Lượt II, lực căng mỗi cáp là $4700$ N và khung nặng $3000$ N. Bỏ qua khối lượng cáp và lực cản.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,-.09cm)},y={(.44cm,.40cm)},z={(0cm,1cm)},font=\small,text=deepblue]
+\coordinate (A) at (-2.12,-1.55,0); \coordinate (B) at (2.12,-1.55,0);
+\coordinate (C) at (2.12,1.55,0); \coordinate (D) at (-2.12,1.55,0);
+\coordinate (E) at (0,0,2.65);
+\foreach \p in {A,B,C,D}{\coordinate (\p p) at ($(\p)+(0,0,-1.74)$);}
+\shadedraw[force body,top color=deepblue!8,bottom color=deepblue!26] (Ap)--(Bp)--(Cp)--(Dp)--cycle;
+\filldraw[force body,fill=deepblue!17] (Ap)--(Bp)--++(0,0,-.19)--++(-4.24,0,0)--cycle;
+\draw[force hidden] (Dp)--(D);
+
+
+\begin{scope}[shift={(0,-.16,-1.71)},x=1cm,y=1cm]
+\shadedraw[force body,top color=cyan!12,bottom color=cyan!65!deepblue] (-1.12,.10)--(-1.05,.32)--(-.61,.39)--(-.27,.69)--(.42,.69)--(.72,.40)--(.99,.31)--(1.06,.10)--cycle;
+\filldraw[force edge,fill=cyan!10] (-.48,.40)--(-.22,.63)--(.39,.63)--(.58,.40)--cycle (.10,.40)--(.10,.63);
+\foreach \x in {-.70,.67}{\filldraw[draw=deepblue,fill=deepblue!75] (\x,.12) circle(3pt);}
+\end{scope}
+
+\draw[deepblue!67,line width=1.65pt] (A)--(Ap) (B)--(Bp) (C)--(Cp) (A)--(B)--(C)--(D)--cycle;
+\foreach \p/\pos in {A/left,B/right,C/right,D/above left}{
+ \draw[force edge] (\p)--(E);
+ \draw[force arrow] ($(\p)!.14!(E)$)--($(\p)!.55!(E)$);
+ \fill[deepblue] (\p) circle(1.5pt) node[\pos]{$\p$};
+}
+
+\begin{scope}[shift={(E)},x=1cm,y=1cm]
+\draw[deepblue,line width=1pt] (0,.32)--(0,.60);
+\draw[deepblue,line width=3.9pt,line cap=round] (0,.35)--(0,.24) .. controls (-.18,.15) and (-.11,-.03) .. (.04,.025) .. controls (.11,.05) and (.13,.11) .. (.09,.16);
+\draw[amberorange,line width=2.55pt,line cap=round] (0,.35)--(0,.24) .. controls (-.18,.15) and (-.11,-.03) .. (.04,.025) .. controls (.11,.05) and (.13,.11) .. (.09,.16);
+\end{scope}
+\fill (E) circle(1.65pt) node[right]{$E$};
+\draw[force arrow] (0,0,-1.74)--(0,0,-2.61) node[right]{$\vec P$};
+\end{tikzpicture}
+\end{center}\par Xác định đúng hoặc sai cho mỗi mệnh đề.}{
+\textbf{a)} & Tại mỗi lượt, các thành phần ngang của bốn lực căng triệt tiêu. & & \\\hline
+\textbf{b)} & Trọng lượng ô tô ở lượt I, làm tròn đến hàng đơn vị, là $1732$ N. & & \\\hline
+\textbf{c)} & Trọng lượng ô tô ở lượt I, làm tròn đến hàng đơn vị, là $1532$ N. & & \\\hline
+\textbf{d)} & Trọng lượng ô tô ở lượt II, làm tròn đến hàng đơn vị, là $13281$ N. & & \\\hline
+}
+
+\questionTrueFalse{0}{2}{Một đèn chùm khối lượng $10$ kg đứng yên. Đĩa đèn được giữ bởi bốn cáp nhẹ $SA,SB,SC,SD$ có cùng lực căng. Hình chóp $S.ABCD$ là hình chóp tứ giác đều, mặt đĩa nằm ngang. Lấy $g=10\,\mathrm{m/s^2}$ và bỏ qua các lực khác ngoài trọng lực và lực căng.
+\begin{center}
+\begin{tikzpicture}[x={(1.10cm,0cm)},y={(.45cm,.48cm)},z={(0cm,.97cm)},font=\small,text=deepblue]
+\coordinate (O) at (0,0,0);
+\coordinate (S) at (0,0,2.45);
+\filldraw[force body,fill=deepblue!16] plot[domain=0:360,samples=56] ({1.82*cos(\x)},{1.82*sin(\x)},-.13)--cycle;
+\filldraw[force body,fill=deepblue!5] plot[domain=0:360,samples=56] ({1.82*cos(\x)},{1.82*sin(\x)},0)--cycle;
+\draw[force hidden] (O)--(S);
+\coordinate (A) at (-1.7,0,0); \draw[force edge] (A)--(S); \draw[force arrow] ($(A)!.13!(S)$)--($(A)!.54!(S)$); \fill[deepblue] (A) circle(1.5pt) node[left]{$A$};
+\coordinate (B) at (0,-1.7,0); \draw[force edge] (B)--(S); \draw[force arrow] ($(B)!.13!(S)$)--($(B)!.54!(S)$); \fill[deepblue] (B) circle(1.5pt) node[below right]{$B$};
+\coordinate (C) at (1.7,0,0); \draw[force edge] (C)--(S); \draw[force arrow] ($(C)!.13!(S)$)--($(C)!.54!(S)$); \fill[deepblue] (C) circle(1.5pt) node[right]{$C$};
+\coordinate (D) at (0,1.7,0); \draw[force edge] (D)--(S); \draw[force arrow] ($(D)!.13!(S)$)--($(D)!.54!(S)$); \fill[deepblue] (D) circle(1.5pt) node[above left]{$D$};
+
+\draw[force edge] (S)--(0,0,2.75);
+\draw[force edge] (-.39,0,2.75)--(.39,0,2.75);
+\fill[deepblue] (S) circle(1.65pt) node[right=3pt]{$S$};
+\fill[deepblue] (O) circle(1.45pt);
+\draw[force arrow] (O)--(0,0,-1.23) node[right]{$\vec P$};
+\end{tikzpicture}
+\end{center}\par Xác định đúng hoặc sai cho mỗi mệnh đề.}{
+\textbf{a)} & Trọng lượng đèn bằng $100$ N. & & \\\hline
+\textbf{b)} & Chỉ cần biết khối lượng và tính đối xứng là xác định được duy nhất lực căng mỗi cáp. & & \\\hline
+\textbf{c)} & Nếu mỗi cáp nghiêng $30^\circ$ với mặt phẳng ngang, lực căng mỗi cáp là $50$ N. & & \\\hline
+\textbf{d)} & Nếu tăng góc nghiêng của mỗi cáp so với mặt phẳng ngang thì lực căng mỗi cáp tăng. & & \\\hline
+}
+
+\newpage
+\questionShortAnswer{0}{3}{Đĩa cân và vật đặt trên cân có tổng khối lượng $3$ kg. Đĩa cân giữ nằm ngang bằng bốn xích nhẹ $SA,SB,SC,SD$. Hình chóp $S.ABCD$ là hình chóp tứ giác đều, với $\widehat{ASC}=90^\circ$. Lấy $g=10\,\mathrm{m/s^2}$. Lực căng mỗi xích có dạng $a\sqrt2/4$ N. Tìm $a$.
+\begin{center}
+\begin{tikzpicture}[x={(1.05cm,0cm)},y={(.27cm,.40cm)},z={(0cm,1.05cm)},font=\small,text=deepblue,line join=round]
+\coordinate (S) at (0,0,1.57);
+\coordinate (A) at (-1.57,0,0); \coordinate (C) at (1.57,0,0);
+\coordinate (B) at (0,1.57,0); \coordinate (D) at (0,-1.57,0);
+\shadedraw[draw=deepblue!65,left color=deepblue!34,middle color=white,right color=deepblue!39]
+ plot[domain=180:360,samples=46] ({1.72*cos(\x)},{1.72*sin(\x)},0)
+ --plot[domain=360:180,samples=46] ({1.72*cos(\x)},{1.72*sin(\x)},-.16)--cycle;
+\shadedraw[draw=deepblue!66,top color=white,bottom color=deepblue!12]
+ plot[domain=0:360,samples=65] ({1.72*cos(\x)},{1.72*sin(\x)},0)--cycle;
+\draw[deepblue!45,densely dashed] (A)--(C);
+\shadedraw[draw=deepblue!56,left color=deepblue!19,right color=deepblue!45]
+ (-.43,-.23,0)--(.43,-.23,0)--(.43,-.23,.30)--(-.43,-.23,.30)--cycle;
+\filldraw[draw=deepblue!56,fill=deepblue!11] (-.43,-.23,.30)--(.43,-.23,.30)--(.43,.23,.30)--(-.43,.23,.30)--cycle;
+\filldraw[draw=deepblue!56,fill=deepblue!34] (.43,-.23,.30)--(.43,.23,.30)--(.43,.23,0)--(.43,-.23,0)--cycle;
+\foreach \V/\loc in {A/left,B/right,C/right,D/below left}{
+ \draw[deepblue!77,line width=.9pt] (S)--(\V);
+ \fill[deepblue] (\V) circle(1.5pt) node[\loc=2pt]{$\V$};
+}
+% Right-angle marker lies in the plane of the two opposite chains SA and SC.
+\draw[amberorange,line width=.8pt] ($(S)!.22!(A)$)--(0,0,.8792)--($(S)!.22!(C)$);
+\draw[deepblue!70,line width=1.5pt] (S)--(0,0,1.87);
+\fill[deepblue] (S) circle(1.6pt) node[above right=3pt]{$S$};
+\end{tikzpicture}\end{center}}
+
+\questionShortAnswer{0}{4}{Một đèn tròn nặng $27$ N, bán kính $50$ cm, được treo nằm ngang bằng ba dây nhẹ cùng chiều dài $L$. Các dây nối từ móc $O$ trên trần tới ba điểm cách đều nhau trên vành đèn. Mỗi dây chịu được lực căng tối đa $12$ N. Bỏ qua khối lượng dây. Hỏi mỗi dây phải dài ít nhất bao nhiêu xentimét? Làm tròn đến hàng phần mười.
+\begin{center}
+\begin{tikzpicture}[scale=.89,x={(1.22cm,0cm)},y={(0cm,.47cm)},z={(0cm,1.06cm)},
+font=\small,text=deepblue,line join=round]
+\def\R{1.82}
+\def\T{.34}
+\coordinate (O) at (0,0,2.15);
+\coordinate (A) at ({\R*cos(224)},{\R*sin(224)},0);
+\coordinate (B) at ({\R*cos(104)},{\R*sin(104)},0);
+\coordinate (C) at ({\R*cos(344)},{\R*sin(344)},0);
+% Both rims share the same radius and projection; the lower rim is translated along z.
+\shadedraw[draw=deepblue!62,left color=deepblue!31,middle color=white,right color=deepblue!35]
+ plot[domain=180:360,samples=65] ({\R*cos(\x)},{\R*sin(\x)},0)
+ -- plot[domain=360:180,samples=65] ({\R*cos(\x)},{\R*sin(\x)},{-\T})
+ --cycle;
+\shadedraw[draw=deepblue!62,top color=white,bottom color=deepblue!12]
+ plot[domain=0:360,samples=96] ({\R*cos(\x)},{\R*sin(\x)},0)--cycle;
+\draw[deepblue!77,line width=.9pt] (B)--(O) (A)--(O) (C)--(O);
+\foreach \V/\pos in {A/left,B/right,C/right}{
+ \filldraw[draw=white,line width=.45pt,fill=deepblue] (\V) circle(1.7pt)
+ node[\pos=3pt]{$\V$};
+}
+\filldraw[draw=deepblue!70,fill=deepblue!18,rounded corners=1pt]
+ (-.35,0,2.19)--(.35,0,2.19)--(.35,0,2.32)--(-.35,0,2.32)--cycle;
+\draw[deepblue,line width=.9pt] (0,0,2.19)--(O);
+\fill[deepblue] (O) circle(1.5pt) node[above right=4pt]{$O$};
+\end{tikzpicture}
+\end{center}}
+
+\questionShortAnswer{0}{5}{Một thùng thiết bị khối lượng $20$ kg đang trượt trên sàn ngang. Công nhân kéo dây với lực không đổi $100$ N, chếch lên $30^\circ$ so với phương ngang và có thành phần ngang cùng chiều chuyển động. Hệ số ma sát trượt là $0{,}20$, lấy $g=10\,\mathrm{m/s^2}$. Biết $f_{\mathrm{ms}}=\mu N$ và $\sum\vec F=m\vec a$. Tính độ lớn gia tốc của thùng theo $\mathrm{m/s^2}$, làm tròn đến hàng phần trăm.
+\begin{center}
+\begin{tikzpicture}[force space,x=1cm,y=1cm,font=\small,text=deepblue,scale=.85]
+\draw[force edge] (-2.25,0)--(2.25,0);
+\foreach \x in {-2.2,-1.95,...,2.1} {\draw[deepblue!35] (\x,0)--++(-.12,-.13);}
+\filldraw[force body,rounded corners=1pt] (-.65,0) rectangle (.65,.80);
+\draw[force arrow] (0,.40)--(0,1.58) node[above]{$\vec N$};
+\draw[force arrow] (0,.40)--(0,-.72) node[below]{$\vec P$};
+\draw[force arrow] (0,.40)--(-1.68,.40) node[left]{$\vec f_{\mathrm{ms}}$};
+\draw[force arrow] (0,.40)--(1.56,1.30) node[right]{$\vec T$};
+\draw[force hidden] (0,.40)--(1.60,.40);
+\draw[force edge] (.75,.40) arc(0:30:.75);
+\node at (1.06,.65) {$30^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\newpage
+\questionShortAnswer{0}{6}{Tại đỉnh $A$ của hình lập phương $ABCD.A'B'C'D'$, ba lực $\vec a,\vec b,\vec c$ lần lượt cùng hướng với $\overrightarrow{AD},\overrightarrow{AB},\overrightarrow{AC'}$, có độ lớn $12$ N, $15$ N, $20$ N. Tính độ lớn hợp lực (N), làm tròn đến hàng phần mười.
+\begin{center}
+\begin{tikzpicture}[x={(1.05cm,.16cm)},y={(-.66cm,.48cm)},z={(0cm,.96cm)},font=\small,text=deepblue]
+\coordinate (A) at (0,0,0); \coordinate (B) at (2.72,0,0);
+\coordinate (C) at (2.72,2.72,0); \coordinate (D) at (0,2.72,0);
+\coordinate (Ap) at (0,0,2.72); \coordinate (Bp) at (2.72,0,2.72);
+\coordinate (Cp) at (2.72,2.72,2.72); \coordinate (Dp) at (0,2.72,2.72);
+\fill[deepblue!5] (A)--(B)--(Bp)--(Ap)--cycle;
+\fill[deepblue!10] (A)--(D)--(Dp)--(Ap)--cycle;
+\fill[cyan!8] (Ap)--(Bp)--(Cp)--(Dp)--cycle;
+\draw[force hidden] (B)--(C)--(D) (C)--(Cp);
+\draw[force edge] (D)--(A)--(B)--(Bp)--(Cp)--(Dp)--(D)
+ (A)--(Ap)--(Dp) (Ap)--(Bp);
+\draw[deepblue!55,densely dashed] ($(A)!.86!(Cp)$)--(Cp);
+\draw[force arrow] (A)--($(A)!.66!(D)$) node[pos=.72,below left=2pt]{$\vec a$};
+\draw[force arrow] (A)--($(A)!.83!(B)$) node[pos=.68,below=3pt]{$\vec b$};
+\draw[force arrow] (A)--($(A)!.86!(Cp)$) node[pos=.59,right=4pt,fill=white,inner sep=1pt]{$\vec c$};
+\foreach \p/\pos/\t in {A/below/A,B/below right/B,C/right/C,D/left/D,Ap/above left/A',Bp/right/B',Cp/above/C',Dp/above left/D'}
+  \fill[deepblue] (\p) circle(1.3pt) node[\pos]{$\t$};
+\end{tikzpicture}
+\end{center}
+}
+
+\questionShortAnswer{0}{7}{Máy quay trọng lượng $60$ N đứng yên trên giá ba chân có đỉnh $S(0;0;5)$, các chân $A(0;1;0)$, $B(-\frac{\sqrt3}{2};-\frac12;0)$, $C(\frac{\sqrt3}{2};-\frac12;0)$ (m). Các lực máy truyền xuống chân lần lượt cùng hướng $\overrightarrow{SA},\overrightarrow{SB},\overrightarrow{SC}$, có tổng $(0;0;-60)$ N. Tính tổng độ lớn ba lực (N), làm tròn đến hàng phần mười.
+\begin{center}
+\begin{tikzpicture}[x={(.91cm,0cm)},y={(.23cm,.49cm)},z={(0cm,.9cm)},font=\small,text=deepblue]
+\coordinate (S) at (0,0,2.7);
+\coordinate (A) at (0,1.6,0); \coordinate (B) at (-1.386,-.8,0); \coordinate (C) at (1.386,-.8,0);
+\filldraw[fill=deepblue!5,draw=deepblue!25] (-2.3,-1.8,0)--(2.3,-1.8,0)--(2.3,2,0)--(-2.3,2,0)--cycle;
+\draw[force hidden] (A)--(B)--(C)--cycle (S)--(0,0,0);
+\foreach \p/\pos in {A/below left,B/above right,C/below right}{
+  \draw[force edge] (S)--(\p);
+  \draw[force arrow] ($(S)!.16!(\p)$)--($(S)!.62!(\p)$);
+  \fill[deepblue] (\p) circle(1.5pt) node[\pos]{$\p$};
+}
+
+\fill[deepblue] (S) circle(1.6pt) node[left=4pt]{$S$};
+
+\begin{scope}[shift={(S)},x=1cm,y=1cm]
+\shadedraw[draw=deepblue,top color=deepblue!42,bottom color=deepblue!80,rounded corners=.8pt] (-.33,.08) rectangle (.24,.36);
+\filldraw[draw=deepblue,fill=deepblue!63] (.24,.135)--(.44,.105)--(.44,.35)--(.24,.30)--cycle;
+\filldraw[draw=deepblue,fill=cyan!32] (.44,.225) ellipse (.05cm and .117cm);
+\draw[deepblue,line width=.75pt] (-.19,.38)--(-.19,.45)--(.09,.45)--(.09,.38);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+
+\questionShortAnswer{0}{8}{Một cụm gá chịu ba lực $\vec F_1,\vec F_2,\vec F_3$. Hai lực đầu có độ lớn $10$ N. Góc giữa $\vec F_1,\vec F_2$ và góc giữa $\vec F_2,\vec F_3$ đều bằng $60^\circ$, còn $\vec F_1\perp\vec F_3$. Cảm biến đo được độ lớn hợp lực là $10\sqrt5$ N. Tính độ lớn của $\vec F_3$ theo niutơn.
+\begin{center}
+\begin{tikzpicture}[x={(1.13cm,0cm)},y={(-.51cm,.48cm)},z={(0cm,1cm)},font=\small,text=deepblue]
+\coordinate (O) at (0,0,0); \coordinate (A) at (2.85,0,0);
+\coordinate (B) at (0,0,2.88);
+\coordinate (H) at (1.34,{1.34*sqrt(2)},0);
+\coordinate (W) at (1.34,{1.34*sqrt(2)},1.34);
+\filldraw[fill=deepblue!5,draw=deepblue!25] (-.26,-.25,0)--(3.2,-.25,0)--(3.2,2.55,0)--(-.26,2.55,0)--cycle;
+\draw[force hidden] (O)--(H)--(W) (H)--(1.34,0,0) (W)--(0,0,1.34);
+\draw[force arrow,draw=deepblue] (O)--(A) node[right]{$\vec F_1$};
+\draw[force arrow,draw=deepblue] (O)--(B) node[above]{$\vec F_3$};
+\draw[force arrow] (O)--(W) node[above right]{$\vec F_2$};
+\draw[force edge] (.25,0,0)--(.25,0,.25)--(0,0,.25);
+\fill[deepblue] (O) circle(1.7pt) node[below left]{$O$};
+\fill[deepblue] (H) circle(1.4pt) node[right=3pt]{$H$};
+\node[below right] at (2.05,2.15,0) {Mặt phẳng ngang};
+\end{tikzpicture}
+\end{center}}
+
+\newpage
+\questionShortAnswer{0}{9}{Nút $S(0;0;0)$ được giữ đứng yên bởi ba dây nhẹ nối đến $A(4;0;3)$, $B(0;4;3)$, $C(-4;-4;3)$ (m). Nút chịu tải thẳng đứng hướng xuống có độ lớn $P$. Dây $SA$ chịu được tối đa $60$ N, còn $SB$ và $SC$ mỗi dây chịu được tối đa $100$ N. Tính $P$ lớn nhất (N), làm tròn đến hàng phần mười.
+\begin{center}
+\begin{tikzpicture}[force space,font=\small,text=deepblue]
+\coordinate (S) at (0,0,0);
+\filldraw[fill=deepblue!6,draw=deepblue!30] (-2.5,-1.85,2.7)--(2.2,-1.85,2.7)--(2.2,1.85,2.7)--(-2.5,1.85,2.7)--cycle;
+\coordinate (A) at (1.6,0,2.7); \draw[force edge] (S)--(A); \draw[force arrow] ($(S)!.12!(A)$)--($(S)!.58!(A)$); \fill (A) circle(1.4pt) node[right]{$A$};
+\coordinate (B) at (0,1.45,2.7); \draw[force edge] (S)--(B); \draw[force arrow] ($(S)!.12!(B)$)--($(S)!.58!(B)$); \fill (B) circle(1.4pt) node[above]{$B$};
+\coordinate (C) at (-1.6,-1.4,2.7); \draw[force edge] (S)--(C); \draw[force arrow] ($(S)!.12!(C)$)--($(S)!.58!(C)$); \fill (C) circle(1.4pt) node[left]{$C$};
+
+\fill (S) circle(1.8pt) node[right]{$S$};
+\begin{scope}[shift={(S)},x=1cm,y=1cm]
+\draw[force edge] (0,0)--(0,-.27);
+\filldraw[force body,rounded corners=1pt] (-.26,-.60) rectangle (.26,-.27);
+\draw[force arrow] (0,-.60)--(0,-1.13) node[right]{$\vec P$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+
+\questionShortAnswer{0}{10}{Một tấm kim loại nặng $2000$ N được nâng thẳng đứng đều bằng ba cáp nhẹ $AB,AC,AD$. Ba điểm gắn $B,C,D$ tạo thành tam giác đều nằm ngang. Ba cáp dài bằng nhau và cùng nghiêng $30^\circ$ so với mặt phẳng tấm kim loại. Bỏ qua lực cản. Tính lực căng mỗi cáp theo niutơn, làm tròn đến hàng đơn vị.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.22,x={(1.42cm,-.20cm)},y={(.68cm,.54cm)},z={(0cm,1.52cm)}]
+% The anchor points are on a circle of radius 1.7, 120 degrees apart.
+\coordinate (B) at (0,-1.7,0);
+\coordinate (C) at ({.85*sqrt(3)},.85,0);
+\coordinate (D) at ({-.85*sqrt(3)},.85,0);
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (0,0,{1.7/sqrt(3)});
+\draw[liftEdge,fill=liftSteel!62,line join=round]
+(-2.12,-2.04,0)--(2.12,-2.04,0)--(2.12,-2.04,-.17)--(-2.12,-2.04,-.17)--cycle;
+\draw[liftEdge,fill=liftSteel!78,line join=round]
+(2.12,-2.04,0)--(2.12,1.24,0)--(2.12,1.24,-.17)--(2.12,-2.04,-.17)--cycle;
+\shade[top color=liftSteel!14,bottom color=liftSteel!34]
+(-2.12,-2.04,0)--(2.12,-2.04,0)--(2.12,1.24,0)--(-2.12,1.24,0)--cycle;
+\draw[liftEdge,line join=round]
+(-2.12,-2.04,0)--(2.12,-2.04,0)--(2.12,1.24,0)--(-2.12,1.24,0)--cycle;
+\draw[liftSteel!80,densely dashed] (B)--(C)--(D)--cycle;
+\draw[liftSteel,densely dashed] (O)--(A);
+\foreach \V in {B,C,D}{
+  \fill[liftSteel!80!black] (\V) ellipse[x radius=5pt,y radius=2.6pt];
+  \draw[white,line width=.6pt] (\V) ellipse[x radius=5pt,y radius=2.6pt];
+  \draw[liftRig] (\V)--(A);
+}
+\fill[liftEdge] (O) circle[radius=1.5pt] node[below right=1pt]{$O$};
+\path (B) node[left=5pt]{$B$}
+      (C) node[above right=2pt]{$C$}
+      (D) node[above left=2pt]{$D$};
+% Draw the shackle and lifting hook in the picture plane.
+\begin{scope}[shift={(A)},x={(1cm,0cm)},y={(0cm,1cm)}]
+\draw[liftRig] (0,.59)--(0,1.08);
+\draw[liftEdge,line width=5.3pt,line cap=round]
+ (0,.61)--(0,.40) .. controls (-.31,.20) and (-.09,-.01) .. (.085,.10)
+ .. controls (.15,.14) and (.15,.23) .. (.10,.27);
+\draw[liftGold,line width=3.7pt,line cap=round]
+ (0,.61)--(0,.40) .. controls (-.31,.20) and (-.09,-.01) .. (.085,.10)
+ .. controls (.15,.14) and (.15,.23) .. (.10,.27);
+\draw[liftEdge,line width=1.1pt,fill=white] (0,.035) circle[radius=3.1pt];
+\node[liftLabel,anchor=west] (hook) at (1.04,.32) {Móc cẩu \(A\)};
+\draw[liftSteel,line width=.55pt] (.18,.14)--(.55,.32)--(hook.west);
+\end{scope}
+\node[liftLabel] (plate) at (-1.3,-2.1,-.55) {Tấm thép nằm ngang};
+\draw[liftSteel,line width=.55pt] (plate.north)--(-1.3,-2.04,-.08);
+\end{tikzpicture}
+\end{center}}
+
+% ĐÁP ÁN DÀNH CHO GIÁO VIÊN
+% Câu 1: Đ, S, Đ, Đ. Hai trọng lượng ô tô lần lượt là 4*500*sin60°-200 và 4*4700*sin60°-3000.
+% Câu 2: Đ, S, Đ, S. T=100/(4sin(alpha)), cần biết góc alpha hoặc dữ kiện hình học tương đương.
+% Câu 3: 30. Mỗi xích nghiêng 45° với phương đứng; 4T cos45°=30.
+% Câu 4: 75,6. Ba dây đối xứng, mỗi dây đỡ 9 N theo phương đứng. Với h=OH và L=OA, T*h/L=9. Điều kiện T≤12 cho h/L≥3/4. Vì h²=L²-50², suy ra L≥200/sqrt(7)≈75,5929 cm.
+% Câu 5: 2,83. Chiếu đứng: N=200-100sin30°=150 N, nên ma sát 30 N. Chiếu ngang: a=(100cos30°-30)/20≈2,8301 m/s².
+% Câu 6: 37,3
+% Câu 7: 61,2
+% Câu 8: 10. Đặt x=|F3|. Khi đó R²=300+10x+x²=500. Chọn nghiệm x=10 vì x≥0.
+% Câu 9: 108. Chiếu ngang được kA=kB=kC=k; P=9k. Giới hạn k là min(60/5,100/5,100/sqrt(41))=12, nên SA đạt giới hạn trước.
+% Câu 10: 1333. Ba thành phần ngang triệt tiêu. 3T sin30°=2000 nên T=4000/3 N.
+\end{document}
