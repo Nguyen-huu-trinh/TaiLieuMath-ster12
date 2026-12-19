@@ -1,0 +1,180 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc,arrows.meta}
+\tikzset{
+  td space/.style={x={(.95cm,0cm)},y={(.48cm,.42cm)},z={(0cm,.76cm)}},
+  td edge/.style={deepblue,line width=.85pt},
+  td hidden/.style={deepblue!70,densely dashed,line width=.65pt},
+  td axis/.style={td edge,-{Latex[length=2.4mm]}},
+  td measure/.style={td edge,Latex-Latex},
+  td accent/.style={amberorange,line width=1.15pt}
+}
+
+\newcommand{\oxBalloon}[2]{%
+\begin{scope}[shift={(#1)},x={(1cm,0cm)},y={(0cm,1cm)}]
+\draw[deepblue!70] (-.10,.12)--(-.065,-.04) (.10,.12)--(.065,-.04);
+\shade[left color=#2!50,right color=#2!92!black]
+(0,.64) .. controls (-.45,.64) and (-.40,.28) .. (-.10,.12)
+--(.10,.12) .. controls (.40,.28) and (.45,.64) .. (0,.64);
+\draw[white,opacity=.65] (0,.62) .. controls (-.17,.56) and (-.16,.32) .. (-.045,.13)
+(0,.62) .. controls (.17,.56) and (.16,.32) .. (.045,.13);
+\fill[deepblue!80] (-.075,-.065) rectangle (.075,.025);
+\end{scope}}
+\begin{document}
+\titlebox{Oxyz}{Xác định tọa độ điểm}{Oxyz: Xác định tọa độ điểm}
+
+\questionTrueFalse{0}{1}{Một nhà kho có thân là hình hộp chữ nhật $OABC.EFGH$ và hai mái là các hình chữ nhật $PEHQ$, $PFGQ$. Trong hệ trục như hình, cho $B(4;5;0)$, $E(0;0;3)$, $P(2;0;4)$, đơn vị mét. Người ta định lắp đèn tại trung điểm $M$ của sống mái $PQ$ và kéo một đoạn dây thẳng từ $E$ đến $M$.\begin{center}\begin{tikzpicture}[td space,font=\small,text=deepblue]
+\coordinate (O) at (0,0,0); \coordinate (A) at (4,0,0);
+\coordinate (B) at (4,4.5,0); \coordinate (C) at (0,4.5,0);
+\coordinate (E) at (0,0,3); \coordinate (F) at (4,0,3);
+\coordinate (G) at (4,4.5,3); \coordinate (H) at (0,4.5,3);
+\coordinate (P) at (2,0,4.4); \coordinate (Q) at (2,4.5,4.4);
+\fill[deepblue!5] (O)--(A)--(F)--(E)--cycle;
+\draw[td hidden] (O)--(C)--(B) (C)--(H)--(G);
+\draw[td edge] (O)--(A)--(B)--(G)--(Q)--(H)--(E)--(O)
+ (A)--(F)--(G) (E)--(F)--(P)--(E) (P)--(Q);
+\draw[td axis] (A)--(4.8,0,0) node[right]{$x$};
+\draw[td axis,dashed] (C)--(0,5.6,0) node[above right]{$y$};
+\draw[td axis] (E)--(0,0,4.04) node[above]{$z$};
+\foreach \j/\l in {O/below left,A/below,B/right,C/below,H/left,E/left,F/right,G/right,P/above left,Q/above}
+  \fill (\j) circle(1.5pt) node[\l]{$\j$};
+\end{tikzpicture}\end{center}\par Xét tính đúng, sai của các mệnh đề sau.}{%
+\textbf{a)} & $F(4;0;3)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Đèn đặt tại điểm $M(2;5;4)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Chiều dài đoạn dây $EM$ bằng $\dfrac{3\sqrt5}{2}$ m. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Mặt mái $PFGQ$ tạo với mặt phẳng ngang góc $45^\circ$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+
+\questionTrueFalse{0}{2}{Hai khinh khí cầu cùng cất cánh tại một bãi đất trống. Tại thời điểm quan sát, chiếc thứ nhất ở vị trí $A$, cách điểm xuất phát $110$ km về phía Đông và $90$ km về phía Nam, đồng thời ở độ cao $2$ km. Chiếc thứ hai ở vị trí $B$, cách điểm xuất phát $80$ km về phía Bắc và $70$ km về phía Tây, đồng thời ở độ cao $800$ m. Chọn điểm xuất phát làm gốc $O$, mặt phẳng $(Oxy)$ trùng với mặt đất, $Ox$ hướng Bắc, $Oy$ hướng Tây, $Oz$ hướng lên. Đơn vị trên các trục là kilômét.
+\begin{center}\begin{tikzpicture}[td space,font=\small,text=deepblue]
+
+\shade[top color=cyan!5,bottom color=teal!23] (-3.8,-2.25,0)--(3.1,-2.25,0)--(3.1,2.2,0)--(-3.8,2.2,0)--cycle;
+\draw[teal!45!black,line width=.45pt] (-3.8,-2.25,0)--(3.1,-2.25,0)--(3.1,2.2,0)--(-3.8,2.2,0)--cycle;
+\coordinate (A) at (-2.65,-1.6,2.55); \coordinate (H) at (-2.65,-1.6,0);
+\draw[td hidden] (-2.65,0,0)--(H)--(0,-1.6,0);
+\draw[td axis] (-4,0,0) node[left]{Nam}--(3.8,0,0) node[right]{$x$ (Bắc)};
+\draw[td axis] (0,-2.55,0) node[below left]{Đông}--(0,2.858,0) node[above left=2pt]{$y$ (Tây)};
+\draw[td axis] (0,0,0)--(0,0,3.15) node[above]{$z$};
+\draw[td accent] (H)--(A) node[pos=.66,left=4pt,text=deepblue]{$2$ km};
+\coordinate (B) at (2,1.5,1.02);
+\coordinate (K) at (2,1.5,0);
+\draw[td hidden] (2,0,0)--(K)--(0,1.5,0);
+\draw[td accent] (K)--(B) node[midway,right=4pt,text=deepblue]{$800$ m};
+\fill (K) circle(1.6pt) node[below right]{$K$};
+\oxBalloon{B}{cyan}
+\fill (B) circle(2pt) node[above]{$B$};
+\oxBalloon{A}{amberorange}
+\fill (A) circle(2pt) node[above]{$A$};
+\fill (H) circle(1.6pt) node[below]{$H$};
+\fill (0,0,0) circle(1.6pt) node[below right]{$O$};
+
+\end{tikzpicture}\end{center}\par Xét tính đúng, sai của các mệnh đề sau.}{%
+\textbf{a)} & Tọa độ vị trí của khinh khí cầu thứ hai so với điểm xuất phát là $(80;70;800)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Tọa độ vị trí của khinh khí cầu thứ nhất so với điểm xuất phát là $(-90;-110;2)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Khinh khí cầu thứ nhất cách điểm xuất phát $142$ km, khi làm tròn đến hàng đơn vị. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Hai khinh khí cầu cách nhau $247$ km, khi làm tròn đến hàng đơn vị. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+
+\questionShortAnswer{0}{3}{Sân chữ nhật $ABCD$ có $AB=15$ m, $AD=25$ m. Chọn $O=A$, $Ox$ theo $AB$, $Oy$ theo $AD$ và $Oz$ hướng lên. Tại bốn đỉnh đặt bốn cột thẳng đứng cao lần lượt $3,4,6,h$ mét. Tấm bạt căng phẳng qua bốn đầu cột $A',B',C',D'$. Với $D'(a;b;h)$, tính $a-2b+h$.\begin{center}
+\begin{tikzpicture}[x={(-.55cm,-.38cm)},y={(.91cm,0cm)},z={(0cm,.90cm)},font=\small]
+
+\coordinate (A) at (0,0,0);
+\coordinate (B) at (4.4,0,0);
+\coordinate (C) at (4.4,5.6,0);
+\coordinate (D) at (0,5.6,0);
+\coordinate (At) at (0,0,1.35);
+\coordinate (Bt) at (4.4,0,1.8);
+\coordinate (Ct) at (4.4,5.6,2.7);
+\coordinate (Dt) at (0,5.6,2.25);
+\shade[top color=gray!6,bottom color=teal!19] (A)--(B)--(C)--(D)--cycle;
+\draw[td edge] (B)--(C)--(D);
+\draw[td axis] (A)--(5.4,0,0) node[below left]{$x$};
+\draw[td axis] (A)--(0,6.55,0) node[right]{$y$};
+\draw[td axis] (A)--(0,0,3.15) node[above]{$z$};
+\draw[deepblue!75,line width=1.6pt] (B)--(Bt) (C)--(Ct) (D)--(Dt);
+\draw[td hidden] (A)--(At);
+\shadedraw[td edge,top color=cyan!12,bottom color=cyan!48,opacity=.75] (At)--(Bt)--(Ct)--(Dt)--cycle;
+\draw[white,opacity=.7] ($(At)!.33!(Bt)$)--($(Dt)!.33!(Ct)$) ($(At)!.67!(Bt)$)--($(Dt)!.67!(Ct)$); \node[text=deepblue,fill=white,inner sep=1pt] at ($(At)!.5!(Ct)$) {Tấm bạt};
+\foreach \pt/\pos in {B/below,C/below right,D/below,At/left,Bt/left,Ct/right,Dt/above right}
+  \fill[deepblue] (\pt) circle(1.8pt);
+\node[below right] at (A) {$O=A$};
+\node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above right] at (D) {$D$};
+\node[left] at (At) {$A'$}; \node[left] at (Bt) {$B'$};
+\node[right] at (Ct) {$C'$}; \node[above right] at (Dt) {$D'$};
+\node[left] at ($(B)!.48!(Bt)$) {$4$ m};
+\node[right] at ($(C)!.48!(Ct)$) {$6$ m};
+\node[left] at ($(A)!.5!(At)$) {$3$ m};
+\node[right] at ($(D)!.55!(Dt)$) {$h$};
+\node[below] at ($(B)!.5!(C)$) {$25$ m};
+\node[below right] at ($(C)!.48!(D)$) {$15$ m};
+\end{tikzpicture}
+\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{4}{Ba drone đang đứng yên tại $A(20;40;30)$, $B(80;-20;20)$ và $C(-40;70;40)$, đơn vị mét. Một trạm sạc $M$ đặt trên mặt đất $(Oxy)$. Tìm tọa độ $M$ để $MA^2+MB^2+MC^2$ nhỏ nhất. Điền giá trị nhỏ nhất theo đơn vị nghìn mét vuông.\par\smallskip\textit{Bài vận dụng cho phần tâm tỉ cự.}}
+\drawdashlinesfull
+\questionShortAnswer{0}{5}{Ba máy bay không người lái cùng cất cánh tại một địa điểm. Sau một thời gian, chiếc thứ nhất cách nơi cất cánh $60$ km về phía Đông và $40$ km về phía Nam, ở độ cao $2$ km. Chiếc thứ hai cách nơi cất cánh $80$ km về phía Bắc và $50$ km về phía Tây, ở độ cao $4$ km. Chiếc thứ ba nằm chính giữa hai chiếc kia. Tính khoảng cách từ chiếc thứ ba đến điểm xuất phát chung, làm tròn đến hàng phần mười của kilômét.}
+
+\drawdashlinesfull
+\questionShortAnswer{0}{6}{Trong phòng cao $4$ m có bóng đèn $B$ treo bằng dây thẳng đứng dài $1$ m tính từ trần. Hình chiếu $H$ của $B$ xuống sàn $(Oxy)$ nằm trong góc phần tư $x>0,y>0$. Biết $OH$ hợp với tia $Oy$ góc $60^\circ$ và $H$ cách trục $Oy$ $5$ m. Với $B(a;b;c)$ theo mét, tính $a+b+c$, làm tròn đến hàng phần mười.}
+\drawdashlinesfull
+\questionShortAnswer{0}{7}{Một trung tâm kiểm soát không lưu theo dõi hành trình của một máy bay. Gốc tọa độ đặt tại trung tâm, mặt phẳng $(Oxy)$ trùng với mặt đất, $Ox$ hướng Tây, $Oy$ hướng Nam và $Oz$ hướng thẳng đứng lên. Khi đã đạt độ cao hành trình, máy bay giữ nguyên độ cao và bay thẳng về phía Nam với tốc độ $890$ km/h trong nửa giờ. Gọi $(a;b;c)$ là tọa độ vectơ độ dịch chuyển trong nửa giờ đó, tính theo kilômét. Xác định vectơ rồi điền $b$.}
+\drawdashlinesfull
+\questionShortAnswer{0}{8}{Hai thiết bị ở $A(-3;0;4)$ và $B(3;0;2)$, đơn vị mét. Cần đặt trạm $M$ trên mặt đất $(Oxy)$ sao cho khoảng cách lớn hơn trong hai khoảng cách $MA,MB$ nhỏ nhất. Tìm tọa độ $M$. Điền giá trị nhỏ nhất của khoảng cách lớn hơn, làm tròn đến hàng phần mười của mét.}
+
+\drawdashlinesfull
+\questionShortAnswer{0}{9}{Một xe tại $B$ kéo căng dây cáp $AB$ nối với móc $A$ trên cột thẳng đứng cao $10$ m. Gốc $O$ đặt ở chân cột, $Oz$ hướng lên và $(Oxy)$ là mặt đất. Xe nằm về phía $x>0,y>0$, cách chân cột $15$ m; tia $OB$ hợp với tia $Oy$ góc $30^\circ$. Với $\overrightarrow{AB}=(a;b;c)$ theo mét, tính $a+c$.
+\begin{center}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.55cm,.52cm)},z={(0cm,.82cm)},font=\small,text=deepblue]
+\coordinate (O) at (0,0,0);\coordinate (A) at (0,0,3);
+\coordinate (B) at (1.65,2.858,0);\coordinate (K) at (0,2.858,0);
+\shade[top color=cyan!5,bottom color=teal!23] (-.45,-.35,0)--(3.65,-.35,0)--(3.65,3.4,0)--(-.45,3.4,0)--cycle;
+\draw[teal!45!black,line width=.45pt] (-.45,-.35,0)--(3.65,-.35,0)--(3.65,3.4,0)--(-.45,3.4,0)--cycle;
+\draw[td axis] (O)--(4.1,0,0) node[right]{$x$};
+\draw[td axis] (O)--(0,3.95,0) node[above right]{$y$};
+\draw[td axis] (O)--(0,0,3.65) node[above]{$z$};
+\draw[td hidden] (1.65,0,0)--(B)--(K);
+\draw[td edge] (O)--(B) node[pos=.60,below right]{$15$ m};
+
+\begin{scope}[shift={(B)},x={(1cm,0cm)},y={(0cm,1cm)}]
+\shade[draw=deepblue,left color=cyan!15,right color=cyan!50!deepblue]
+(0,0)--(.06,.13)--(.44,.18)--(.57,.38)--(.98,.38)--(1.16,.17)--(1.38,.13)--(1.43,0)--cycle;
+\filldraw[fill=cyan!12,draw=deepblue] (.51,.18)--(.62,.33)--(.95,.33)--(1.09,.18)--cycle;
+\foreach \wheel in {.35,1.12}{
+ \fill[deepblue!85] (\wheel,0) circle(2.8pt);
+ \fill[gray!30] (\wheel,0) circle(1.0pt);}
+\end{scope}
+\draw[td accent] (A)--(B);
+
+\draw[td edge] (-.37,0,0)--(-.37,0,3) node[midway,left]{$10$ m};
+\draw[td edge] (O)--(K);
+\draw[td edge] plot[domain=60:90,samples=20] ({.97*cos(\x)},{.97*sin(\x)},0);
+\node at (.42,1.39,0) {$30^\circ$};
+\fill (O) circle(1.6pt) node[below left]{$O$};
+
+\draw[deepblue!80,line width=1.1pt] (O)--(A)--(0,0,3.44);
+\draw[deepblue!80,line width=2pt] (-1.02,0,3.44)--(.58,0,3.44);
+\foreach \h in {.4,.8,1.2,1.6,2,2.4,2.8}
+ {\draw[deepblue!50,line width=.5pt] (-.20,0,\h)--(0,0,{\h+.34});}
+\draw[deepblue!80] (-.20,0,0)--(-.20,0,3.44);
+\fill (A) circle(1.8pt) node[above right]{$A$};
+
+\fill (B) circle(1.8pt) node[below left]{$B$};
+\end{tikzpicture}
+\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{10}{Hai drone chở hàng cứu trợ cùng bay lên từ một điểm tập kết trên mặt đất. Tại thời điểm cần tiếp tế, chiếc thứ nhất ở phía Nam $2{,}5$ km, phía Đông $1{,}5$ km so với điểm tập kết và ở độ cao $60$ m. Chiếc thứ hai ở phía Bắc $3$ km, phía Tây $2{,}5$ km so với điểm tập kết và ở độ cao $40$ m. Đội cứu trợ cần chọn một điểm trên mặt đất sao cho tổng khoảng cách từ điểm đó đến hai drone nhỏ nhất. Điểm ấy cách nơi xuất phát $a$ km về phía Bắc và $b$ km về phía Tây. Tính $a+b$.}
+\drawdashlinesfull
+% ĐÁP ÁN
+% Câu 1: Đ, S, Đ, S. M=(2;2,5;4), EM=sqrt(45)/2, tan(góc dốc)=1/2.
+% Câu 2: S, Đ, Đ, S. B=(80;70;0,8), A=(-90;-110;2). OA=sqrt(20204)≈142,14; AB=sqrt(61301,44)≈247,59 km, làm tròn thành 248 km.
+% Câu 3: -45. h=5, D'=(0;25;5).
+% Câu 4: 14,3 nghìn m² (14300 m²). Trọng tâm G=(20;30;30). Định lý trọng tâm cho MA²+MB²+MC²=3MG²+GA²+GB²+GC². MG nhỏ nhất tại hình chiếu M=(20;30;0); khi đó ba bình phương khoảng cách lần lượt là 1000, 6500, 6800.
+% Câu 5: 20,8 km; giá trị chính xác là sqrt(434) km. C=(5;20;3), OC=sqrt(434).
+% Câu 6: 10,9. B=(5;5/sqrt(3);3).
+% Câu 7: 445. Vectơ độ dịch chuyển là (0;445;0) km. Nửa giờ đi được 890/2=445 km theo chiều dương Oy, nên độ dời là (0;445;0).
+% Câu 8: 4,5 m. Với M=(x;y;0), bỏ y làm cả hai bình phương khoảng cách không tăng. Trên Ox, MA²=(x+3)²+16 và MB²=(x-3)²+4 bằng nhau tại x=-1. Với x≥-1 thì MA²≥20; với x≤-1 thì MB²≥20. Tại M=(-1;0;0), giá trị cần tìm là sqrt(20).
+% Câu 9: -2,5. A=(0;0;10), B=(15sin30°;15cos30°;0), nên a+c=7,5-10.
+% Câu 10: 1,7. Ox hướng Đông, Oy hướng Bắc. A=(1,5;-2,5;0,06), B'=(-2,5;3;-0,04). Trên AB', z=0 tại t=0,6 tính từ A, nên M=(-0,9;0,8;0), a=0,8 và b=0,9.
+\end{document}

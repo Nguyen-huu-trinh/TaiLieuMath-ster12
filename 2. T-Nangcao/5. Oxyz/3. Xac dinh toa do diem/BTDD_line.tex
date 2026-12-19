@@ -1,0 +1,204 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\usetikzlibrary{calc,arrows.meta,intersections}
+\tikzset{
+  td space/.style={x={(.95cm,0cm)},y={(.48cm,.42cm)},z={(0cm,.76cm)}},
+  td edge/.style={deepblue,line width=.85pt},
+  td hidden/.style={deepblue!70,densely dashed,line width=.65pt},
+  td axis/.style={td edge,-{Latex[length=2.4mm]}},
+  td measure/.style={td edge,Latex-Latex},
+  td accent/.style={amberorange,line width=1.15pt}
+}
+
+\newcommand{\oxPlane}[2]{%
+\begin{scope}[shift={(#1)},x={(1cm,0cm)},y={(0cm,1cm)},rotate=#2]
+\filldraw[fill=deepblue!65,draw=white,line width=.45pt]
+(-.40,-.04)--(-.24,.02)--(-.36,.16)--(-.25,.16)--(-.09,.05)
+--(.02,.05)--(-.11,.26)--(.02,.26)--(.22,.06)--(.39,.04)
+.. controls (.48,.02) and (.48,-.06) .. (.36,-.075)
+--(.16,-.085)--(-.06,-.24)--(-.20,-.24)--(-.09,-.088)--cycle;
+\end{scope}}
+\begin{document}
+\titlebox{Oxyz}{Xác định tọa độ điểm}{Oxyz: Xác định tọa độ điểm}
+
+\questionTrueFalse{0}{1}{Một trạm kiểm soát không lưu đặt ra đa tại $O$ trên mặt đất, với tầm phát hiện không quá $500$ km. Chọn hệ trục $Oxyz$ có $Ox$ hướng Tây, $Oy$ hướng Nam, $Oz$ hướng thẳng đứng lên và đơn vị là kilômét. Tại thời điểm quan sát, hình chiếu của máy bay $A$ trên mặt đất nằm cách $O$ $300$ km về phía Đông và $200$ km về phía Bắc. Máy bay ở độ cao $10$ km.\begin{center}\begin{tikzpicture}[td space,font=\small,text=deepblue]
+
+\shade[top color=cyan!5,bottom color=teal!23] (-3.8,-2.25,0)--(3.1,-2.25,0)--(3.1,2.2,0)--(-3.8,2.2,0)--cycle;
+\draw[teal!45!black,line width=.45pt] (-3.8,-2.25,0)--(3.1,-2.25,0)--(3.1,2.2,0)--(-3.8,2.2,0)--cycle;
+\coordinate (A) at (-2.65,-1.6,2.55); \coordinate (H) at (-2.65,-1.6,0);
+\draw[td hidden] (-2.65,0,0)--(H)--(0,-1.6,0);
+\draw[td axis] (-4,0,0) node[left]{Đông}--(3.8,0,0) node[right]{$x$ (Tây)};
+\draw[td axis] (0,-2.55,0) node[below left]{Bắc}--(0,2.65,0) node[above right]{$y$ (Nam)};
+\draw[td axis] (0,0,0)--(0,0,3.15) node[above]{$z$};
+\draw[td hidden] (0,0,0)--(A);\draw[td accent] (H)--(A) node[pos=.66,left=4pt,text=deepblue]{$10$ km};
+\oxPlane{A}{11}
+\fill (A) circle(1.2pt) node[above]{$A$};
+\fill (H) circle(1.6pt) node[below]{$H$};
+\fill (0,0,0) circle(1.6pt) node[below right]{$O$};
+
+\end{tikzpicture}\end{center}\par Xét tính đúng, sai của các mệnh đề sau.}{%
+\textbf{a)} & Máy bay có tọa độ $A(300;200;10)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Ra đa đặt tại điểm có tọa độ $(0;0;0)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Khoảng cách từ máy bay đến ra đa là $360{,}69$ km, làm tròn đến hàng phần trăm. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Ra đa không phát hiện được máy bay tại $A$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+\drawdashlinesfull
+
+\questionTrueFalse{0}{2}{Ra đa đặt ở $O$ trên mặt đất. Chọn $Ox$ hướng Đông, $Oy$ hướng Bắc, $Oz$ hướng lên, đơn vị kilômét. Ra đa ghi nhận hai máy bay tại $A$ và $B$ với $OA=20$ km, $OB=10$ km. Cả hai đường ngắm có góc nâng $30^\circ$. Hình chiếu ngang của tia $OA$ lệch $60^\circ$ từ Bắc về Đông, còn hình chiếu ngang của tia $OB$ lệch $45^\circ$ từ Bắc về Tây. Gọi $H_A,H_B$ lần lượt là hình chiếu của $A,B$ xuống mặt đất.
+\begin{center}\begin{tikzpicture}[td space,font=\small,text=deepblue]
+\coordinate (O) at (0,0,0); \coordinate (H) at (4.2,2.425,0);
+\coordinate (K) at (-1.715,1.715,0);
+\coordinate (A) at (4.2,2.425,3.3); \coordinate (B) at (-1.715,1.715,1.65);
+\shade[top color=cyan!5,bottom color=teal!23] (-3.6,-1.05,0)--(5.15,-1.05,0)--(5.15,3.2,0)--(-3.6,3.2,0)--cycle;
+\draw[teal!45!black,line width=.45pt] (-3.6,-1.05,0)--(5.15,-1.05,0)--(5.15,3.2,0)--(-3.6,3.2,0)--cycle;
+\draw[td axis] (-3.75,0,0)--(5.65,0,0) node[right]{$x$ (Đông)};
+\draw[td axis] (0,-1.2,0)--(0,3.6,0) node[above right]{$y$ (Bắc)};
+\draw[td axis] (O)--(0,0,3.72) node[above]{$z$};
+\draw[td hidden] (A)--(H)--(O)--(K)--(B) (A)--(O)--(B);
+\draw[td accent] (A)--(B);
+\fill (O) circle(1.8pt) node[below right]{$O$};
+\oxPlane{A}{11}
+\fill (A) circle(1.2pt) node[above right]{$A$};
+\oxPlane{B}{-12}
+\fill (B) circle(1.2pt) node[above left]{$B$};
+\fill (H) circle(1.6pt) node[below right]{$H_A$};
+\fill (K) circle(1.6pt) node[above left]{$H_B$};
+\end{tikzpicture}\end{center}
+\par Xét tính đúng, sai của các mệnh đề sau.}{%
+\textbf{a)} & Máy bay ở $A$ có độ cao $10$ km. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{b)} & Máy bay ở $A$ có tọa độ $(15;5\sqrt3;10)$. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{c)} & Khoảng cách từ $H_B$ đến $O$ bằng $5$ km. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+\textbf{d)} & Khoảng cách giữa hai máy bay lớn hơn $22$ km. & \textcolor{amberorange}{$\bigcirc$} & \textcolor{amberorange}{$\bigcirc$} \\\hline
+}
+
+\drawdashlinesfull
+\questionShortAnswer{0}{3}{Tháp $OS$ thẳng đứng, dây neo nối đỉnh $S$ với điểm $P$ trên mặt đất. Đọc tọa độ theo hình rồi tính độ dài $SP$ theo mét.
+\begin{center}\begin{tikzpicture}[td space,font=\small,text=deepblue]
+
+\coordinate (S) at (0,0,2.8); \coordinate (P) at (2.8,-1.9,0);
+
+\shade[top color=teal!5,bottom color=teal!21] (-.56,-2.35,0)--(3.66,-2.35,0)--(3.66,1.5,0)--(-.56,1.5,0)--cycle;
+\filldraw[fill=deepblue!12,draw=deepblue!45] (-.30,-.28,0)--(.30,-.28,0)--(.30,.28,0)--(-.30,.28,0)--cycle;
+\draw[deepblue!70,line width=1pt] (-.16,0,0)--(S)--(.16,0,0);
+\foreach \h/\j in {0/.56,.56/1.12,1.12/1.68,1.68/2.24,2.24/2.8}
+  \draw[deepblue!58,line width=.4pt] ({-.16*(1-\h/2.8)},0,\h)--({.16*(1-\j/2.8)},0,\j);
+\draw[td axis] (-.6,0,0)--(4.1,0,0) node[right]{$x$};
+\draw[td axis] (0,-2.4,0)--(0,2.0,0) node[above right]{$y$};
+\draw[td axis] (0,0,0)--(0,0,3.65) node[above]{$z$};
+\draw[td hidden] (2.8,0,0)--(P)--(0,-1.9,0);
+\draw[td accent] (S)--(P);
+\fill (S) circle(2pt) node[above right]{$S$};
+\fill (P) circle(2pt) node[below right]{$P$};
+\fill (0,0,0) circle(1.8pt) node[below right]{$O$};
+\node[above] at (2.8,0,0) {$12$};
+\node[above left] at (0,-1.9,0) {$-9$};
+\node[left] at (S) {$20$};
+
+\end{tikzpicture}\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{4}{Sân cầu lông có kích thước như hình. Lưới căng ngang tại giữa chiều dài sân, $P$ là đỉnh trụ ở biên đối diện với $Ox$. Với $P(p;q;r)$, tính $p+q+r$ theo mét, làm tròn đến hàng phần mười.
+\begin{center}\begin{tikzpicture}[x={(.64cm,-.045cm)},y={(.32cm,.32cm)},z={(0cm,.96cm)},
+font=\small,text=deepblue,line join=round]
+\coordinate (O) at (0,0,0);
+\coordinate (P) at (6.7,6.1,1.55);
+\coordinate (Q) at (6.7,0,1.55);
+% Court dimensions and line markings use metres in one projection.
+\fill[teal!37!black] (0,0,-.11)--(13.4,0,-.11)--(13.4,0,0)--(O)--cycle;
+\fill[teal!28!black] (13.4,0,-.11)--(13.4,6.1,-.11)--(13.4,6.1,0)--(13.4,0,0)--cycle;
+\shade[top color=teal!52,bottom color=teal!67!black]
+ (O)--(13.4,0,0)--(13.4,6.1,0)--(0,6.1,0)--cycle;
+\draw[white,line width=.8pt] (O)--(13.4,0,0)--(13.4,6.1,0)--(0,6.1,0)--cycle;
+\foreach \y in {.46,5.64} \draw[white,line width=.52pt] (0,\y,0)--(13.4,\y,0);
+\foreach \x in {.76,4.72,8.68,12.64} \draw[white,line width=.52pt] (\x,0,0)--(\x,6.1,0);
+\draw[white,line width=.52pt] (0,3.05,0)--(4.72,3.05,0) (8.68,3.05,0)--(13.4,3.05,0);
+% Net band and mesh behind the two end posts.
+\fill[deepblue!40,opacity=.22] (Q)--(P)--(6.7,6.1,.79)--(6.7,0,.79)--cycle;
+\foreach \y in {0,.20,...,6.0}
+ \draw[deepblue!78,line width=.18pt] (6.7,\y,.79)--(6.7,\y,1.55);
+\foreach \z in {.79,.90,1.01,1.12,1.23,1.34,1.45}
+ \draw[deepblue!78,line width=.18pt] (6.7,0,\z)--(6.7,6.1,\z);
+\draw[deepblue,line width=2.2pt] (6.7,6.1,0)--(P) (6.7,0,0)--(Q);
+\draw[deepblue!75,line width=1.7pt] (Q)--(P);
+\draw[white,line width=.75pt] (Q)--(P);
+\draw[td axis] (13.4,0,0)--(14.45,0,0) node[right]{$x$};
+\draw[td axis] (0,6.1,0)--(0,7.35,0) node[above right]{$y$};
+\draw[td axis] (O)--(0,0,2.30) node[above]{$z$};
+\draw[td measure] (0,-.89,0)--(13.4,-.89,0) node[midway,below]{$13{,}40$ m};
+\draw[td measure] (14.35,0,0)--(14.35,6.1,0) node[midway,right,inner sep=2pt]{$6{,}10$ m};
+\draw[td measure] (7.18,6.1,0)--(7.18,6.1,1.55) node[midway,right]{$1{,}55$ m};
+\fill[deepblue] (O) circle(1.6pt) node[left]{$O$};
+\fill[deepblue] (P) circle(1.7pt) node[above=3pt]{$P$};
+\end{tikzpicture}\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{5}{Một trạm ra đa có tầm phát hiện $5$ km. Chọn gốc tọa độ ở chân trạm, mặt phẳng $(Oxy)$ là mặt đất và trục $Oz$ hướng lên. Ăng-ten đặt tại $I(0;0;0{,}05)$. Một thiết bị ở $M(3;0;h)$ với $h\ge0$. Các tọa độ tính bằng kilômét. Xác định khoảng độ cao mà trạm phát hiện được thiết bị. Điền độ cao lớn nhất, tính theo kilômét.}
+\drawdashlinesfull
+\questionShortAnswer{0}{6}{Một khinh khí cầu bay lên từ một địa điểm trên mặt đất. Sau một thời gian, chiếc khinh khí cầu ở vị trí cách điểm xuất phát $10$ km về phía Đông, $5$ km về phía Nam và cách mặt đất $400$ m. Chọn gốc tọa độ tại điểm xuất phát, mặt phẳng $(Oxy)$ trùng với mặt đất, $Ox$ hướng Nam, $Oy$ hướng Đông và $Oz$ hướng lên. Đơn vị trên các trục là kilômét. Lúc này khinh khí cầu cách điểm xuất phát bao nhiêu kilômét? Làm tròn đến hàng phần mười.}
+\drawdashlinesfull
+\questionShortAnswer{0}{7}{Từ $O$ trên mặt đất, người điều khiển đo được khoảng cách thẳng đến drone $A$ là $200$ m, với góc nâng $30^\circ$. Hình chiếu ngang của tia $OA$ lệch $60^\circ$ từ Đông về Bắc. Chọn $Ox$ hướng Đông, $Oy$ hướng Bắc và $Oz$ hướng lên, đơn vị mét. Xác định tọa độ $A(a;b;c)$ rồi tính $a+b+c$, làm tròn đến hàng đơn vị.}
+\drawdashlinesfull
+\questionShortAnswer{0}{8}{Ra đa đặt tại $O$ có tầm phát hiện $10$ km. Một máy bay bay thẳng từ $A(-12;-3;5)$ đến $B(12;9;5)$, với tọa độ tính bằng kilômét. Tính độ dài đoạn bay được ra đa phát hiện, làm tròn đến hàng phần mười của kilômét.
+\begin{center}
+
+\begin{tikzpicture}[x=.28cm,y=.28cm,font=\small,text=deepblue]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-12.0747671,5.6745044); \coordinate (B) at (14.7580487,5.6745044);
+\coordinate (M) at (-8.2340755,5.6745044); \coordinate (N) at (8.2340755,5.6745044);
+\shade[top color=cyan!4,bottom color=teal!18]
+ (-15,-5.65)--(14,-5.65)--(17,6)--(-12,6)--cycle;
+\fill[cyan!16] (-10,0) arc[start angle=180,end angle=0,radius=10]
+ arc[start angle=0,end angle=-180,x radius=10,y radius=4.7286624]--cycle;
+\draw[teal!60!black] (-10,0) arc[start angle=180,end angle=0,radius=10]
+ arc[start angle=0,end angle=-180,x radius=10,y radius=4.7286624];
+\draw[teal!45!black,densely dashed] (-10,0)
+ arc[start angle=180,end angle=0,x radius=10,y radius=4.7286624];
+\draw[td hidden] (A)--(-12.0747671,1.2688333) (B)--(14.7580487,1.2688333);
+\draw[td edge] (A)--(B);
+\draw[td accent,line width=1.7pt] (M)--(N);
+\oxPlane{B}{0}
+\foreach \pt/\pos in {A/left,B/right,O/below,M/above left,N/above right}
+  \fill (\pt) circle(1.5pt) node[\pos]{$\pt$};
+\end{tikzpicture}
+\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{9}{Thân nhà là hình hộp chữ nhật $OABC.DEFG$. Hai mái $DEHI$ và $FGIH$ là hình chữ nhật. Hệ trục và tọa độ một số điểm được cho trên hình, đơn vị mét. Tính khoảng cách từ $H$ đến đường thẳng $FG$, làm tròn đến hàng phần trăm của mét.
+\begin{center}\begin{tikzpicture}[x={(-.45cm,-.37cm)},y={(1cm,0cm)},z={(0cm,.69cm)}]
+\coordinate (O) at (0,0,0); \coordinate (A) at (5,0,0);
+\coordinate (B) at (5,6,0); \coordinate (C) at (0,6,0);
+\coordinate (D) at (0,0,4); \coordinate (E) at (5,0,4);
+\coordinate (F) at (5,6,4); \coordinate (G) at (0,6,4);
+\coordinate (H) at (5,3,7); \coordinate (I) at (0,3,7);
+\fill[deepblue!5] (A)--(B)--(F)--(E)--cycle;
+\fill[deepblue!9] (B)--(C)--(G)--(F)--cycle;
+
+
+
+\draw[td hidden] (O)--(A) (O)--(C) (O)--(D) (D)--(G);
+\draw[td edge] (A)--(B)--(C)--(G)--(I)--(D)--(E)--(A)
+ (B)--(F)--(E)--(H)--(I) (H)--(F);
+\draw[td edge] (F)--(G);
+\draw[td axis] (A)--(6.2,0,0) node[below left]{$x$};
+\draw[td axis] (C)--(0,7.15,0) node[right]{$y$};
+\draw[td axis] (D)--(0,0,5.7) node[above]{$z$};
+\foreach \p/\loc/\lab in {
+ O/below/O,A/below/A,B/below/B,C/below right/{C(0;6;0)},
+ D/left/{D(0;0;4)},E/left/{E(5;0;4)},F/right/F,G/right/G,
+ I/above/{I(0;3;7)}}
+ {\fill[deepblue] (\p) circle(1.6pt) node[\loc]{$\lab$};}
+\fill[deepblue] (H) circle(1.6pt) node[right=8pt]{$H(5;3;7)$};
+\end{tikzpicture}\end{center}}
+\drawdashlinesfull
+\questionShortAnswer{0}{10}{Hai chiếc đèn trời được thả từ cùng một địa điểm. Sau một thời gian, đèn thứ nhất ở phía Đông $200$ m, phía Nam $200$ m so với điểm thả và cao $50$ m. Đèn thứ hai ở phía Tây $100$ m, phía Bắc $100$ m so với điểm thả và cao $40$ m. Một người đứng trên mặt đất tại vị trí có tổng khoảng cách đến hai đèn nhỏ nhất. Người đó đứng cách điểm thả bao nhiêu mét? Làm tròn đến hàng đơn vị.}
+\drawdashlinesfull
+% ĐÁP ÁN
+% Câu 1: S, Đ, Đ, S. A=(-300;-200;10), OA=sqrt(130100)≈360,69 km < 500 km.
+% Câu 2: Đ, Đ, S, S. A=(15;5sqrt(3);10), B=(-5sqrt(6)/2;5sqrt(6)/2;5).
+% OH_B=5sqrt(3); AB²=400+75sqrt(6)-75sqrt(2)≈477,65, AB≈21,86 km.
+% Câu 3: S=(0;0;20), P=(12;-9;0); SP=sqrt(12²+9²+20²)=25 m.
+% Câu 4: 14,4. Tổng trước khi làm tròn là 14,35. Hoành độ là 13,40/2; tung độ 6,10; cao độ 1,55.
+% Câu 5: 0≤h≤4,05 km. IM²=9+(h-0,05)²; IM≤5 tương đương |h-0,05|≤4. Với h≥0, khoảng được phát hiện là [0;4,05].
+% Câu 6: 11,2 km. Đổi 400 m=0,4 km, khí cầu có tọa độ (5;10;0,4), khoảng cách sqrt(125,16).
+% Câu 7: 337. A=(50sqrt(3);150;100) m. Gọi H là hình chiếu của A. AH=100, OH=100sqrt(3); a=50sqrt(3), b=150, c=100.
+% Câu 8: 16,5 km. Trong mặt phẳng z=5, đường tròn tâm K=(0;0;5) có bán kính sqrt(75). Đường bay có phương trình y=x/2+3, cách K một đoạn 6/sqrt(5). Nửa dây cung dài sqrt(75-36/5)=sqrt(67,8); A và B nằm hai phía của dây cung nên lấy trọn MN.
+% Câu 9: 4,24 m. F=(5;6;4) và HF vuông góc FG, nên d(H,FG)=HF=3sqrt(2).
+% Câu 10: 47 m. Lấy Ox hướng Đông, Oy hướng Bắc. A=(200;-200;50), B'=(-100;100;-40) đối xứng B qua mặt đất. MA+MB=MA+MB'≥AB'. Giao điểm AB' với z=0 ứng với t=5/9 từ A sang B', nên M=(100/3;-100/3;0) và OM=100sqrt(2)/3.
+\end{document}
