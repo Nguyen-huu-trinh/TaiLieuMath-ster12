@@ -1,0 +1,108 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{../../../myconfig}
+\newcommand{\vt}[2]{\overrightarrow{#1#2}}
+\newcommand{\muc}[1]{\subsection*{\color{deepblue}#1}}
+\newcommand{\vd}[1]{\par\medskip\noindent\textbf{\textcolor{deepblue}{Ví dụ #1.}}\enspace}
+\newcommand{\doidai}[1]{\left|#1\right|}
+\begin{document}
+\titlebox{Oxyz}{Tâm tỉ cự}{Oxyz: Tâm tỉ cự}
+
+\muc{Hoạt động 1. Tìm tọa độ điểm}
+Trong không gian \(Oxyz\), cho \(A(1;1;1)\), \(B(2;-1;3)\) và \(C(0;0;-1)\).
+
+\medskip\noindent\textbf{a)} Tìm \(M\) thỏa mãn \(\vt MA+2\vt MB=\vec0\).
+% M(5/3;-1/3;7/3).
+
+\medskip\noindent\textbf{b)} Tìm \(N\) thỏa mãn \(\vt NA-\vt NB+\vt NC=\vec0\).
+% N(-1;2;-3).
+
+\medskip\noindent\textbf{c)} Tìm \(P\) thỏa mãn \(2\vt PA+4\vt PB-3\vt PC=\vec0\).
+% P(10/3;-2/3;17/3).
+
+\drawdashlinesfull
+
+\clearpage
+\muc{Vận dụng 1. Tổng vectơ}
+\begin{theorybox}
+Cho điểm \(I\) thỏa mãn \(a\vt IA+b\vt IB+c\vt IC=\vec0\), với \(a+b+c\ne0\).
+Với mọi điểm \(M\), ta có
+\[
+a\vt MA+b\vt MB+c\vt MC=(a+b+c)\vt MI.
+\]
+\end{theorybox}
+\begin{center}
+\begin{tikzpicture}[scale=1.06,>=stealth,font=\small]
+\foreach \x/\y/\p/\pos in {0/0/M/below,1/2.6/A/above,3.9/2.5/B/above,4.5/.45/C/right}{
+ \coordinate (\p) at (\x,\y);
+ \node[\pos] at (\p){\(\p\)};
+}
+\draw[->,thick,teal!70!black] (M)--(A);
+\draw[->,thick,deepblue] (M)--(B);
+\draw[->,thick,violet] (M)--(C);
+\foreach \p in {M,A,B,C}\fill[deepblue] (\p) circle(1.8pt);
+\begin{scope}[xshift=6.6cm]
+\coordinate (MR) at (0,0);
+\coordinate (AR) at (1,2.6);
+\coordinate (BR) at (3.9,2.5);
+\coordinate (CR) at (4.5,.45);
+\coordinate (IR) at (3.1333,1.85);
+\foreach \p in {AR,BR,CR}\draw[dashed,gray] (IR)--(\p);
+\draw[->,very thick,amberorange] (MR)--(IR) node[midway,below right] {\(\vt MI\)};
+\foreach \p/\labeltext/\pos in {MR/M/below,AR/A/above,BR/B/above,CR/C/right,IR/I/right}
+ \fill[deepblue] (\p) circle(1.8pt) node[\pos]{\(\labeltext\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\drawdashlinesfull
+\clearpage
+\muc{Chứng minh tính chất 1}
+\drawdashlinesfull
+
+\clearpage
+\vd{1} Cho \(A(1;2;0)\), \(B(2;1;0)\), \(C(-1;3;4)\).
+Tìm \(M\in(Oxy)\) sao cho \(\doidai{\vt MA+3\vt MB-5\vt MC}\) nhỏ nhất. Tính giá trị nhỏ nhất.
+\drawdashlinesfull
+% s=-1, I(-12;10;20), M(-12;10;0), min=20.
+
+\clearpage
+\vd{2} Cho \(A(2;3;4)\), \(B(3;4;5)\), \(C(0;3;1)\) và \(D(-2;-1;-7)\).
+Tìm \(M\in(Oyz)\) sao cho \(\doidai{\vt MA+\vt MB-11\vt MC+10\vt MD}\) nhỏ nhất.
+\drawdashlinesfull
+% s=1, I(-15;-36;-72), M(0;-36;-72), min=15.
+
+\clearpage
+\muc{Vận dụng 2. Tổng bình phương khoảng cách}
+\begin{theorybox}
+Cho điểm \(I\) thỏa mãn \(a\vt IA+b\vt IB+c\vt IC=\vec0\), với \(a+b+c\ne0\).
+Với mọi điểm \(M\), ta có
+\[
+aMA^2+bMB^2+cMC^2=(a+b+c)MI^2+aIA^2+bIB^2+cIC^2.
+\]
+\end{theorybox}
+\drawdashlinesfull
+
+\clearpage
+\vd{1} Cho \(A(0;0;0)\), \(B(6;0;0)\). Tìm \(M\) để \(MA^2+2MB^2\) nhỏ nhất. Tính giá trị nhỏ nhất.
+\drawdashlinesfull
+% I=M(4;0;0), min=24.
+
+\clearpage
+\vd{2} Cho \(A(0;1;2)\), \(B(2;-1;0)\) và \(C(0;4;3)\).
+
+\medskip\noindent\textbf{a)} Tìm giá trị nhỏ nhất của \(MA^2+MB^2+2MC^2\).
+
+\medskip\noindent\textbf{b)} Tìm giá trị lớn nhất của \(2MA^2-6MB^2+3MC^2\).
+
+\medskip\noindent\textbf{c)} Biết \(M\in Oz\), tìm giá trị lớn nhất của \(MA^2-3MB^2+MC^2\).
+\drawdashlinesfull
+% a) Min 27 tại M(1/2;2;2).
+% b) Max 768 tại M(12;-20;-13).
+% c) Max 40 tại M(0;0;-5).
+
+\clearpage
+\vd{3} Trong không gian \(Oxyz\), cho hai điểm \(A(-2;2;-2)\), \(B(3;-3;3)\).
+Xét điểm \(M\) thay đổi nhưng luôn thỏa mãn \(3MA=2MB\). Tìm giá trị lớn nhất của \(OM^2\).
+\drawdashlinesfull
+% 9MA^2-4MB^2=5MI^2-540, với I(-6;6;-6).
+% MI=OI=6sqrt(3). GTLN OM^2=432, đạt tại M(-12;12;-12).
+\end{document}
